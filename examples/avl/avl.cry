@@ -1,0 +1,1957 @@
+# Copyright (C) 2025 Yaroslav Granowski
+#
+# This file is part of Crystallect.
+# Crystallect is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published
+# by the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+# Crystallect is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty
+# of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+# You should have received a copy of the GNU General Public License along
+# with Crystallect. If not, see <https://www.gnu.org/licenses/>.
+<options font_height=28 focus=4>
+<FuncDefdeps>
+    lt(in, const) = out
+    rt(in, const) = out
+</FuncDefdeps>
+<axioms>
+<index id=1 ><pattern n_vars=1 n_tabs=1 tabs={null(0,1,1)}>null() = 0</pattern></index>
+<index id=2 ><pattern n_vars=2 n_tabs=1 tabs={null(0,1,2)}>null() = 0;null() = 1</pattern></index>
+<index id=3 ><pattern n_vars=1 n_tabs=1 tabs={enum_side(1,0,1)}>enum_side(0)</pattern></index>
+<index id=4 ><pattern n_vars=1 n_tabs=1 tabs={enum_side_lt(0,1,1)}>enum_side_lt() = 0</pattern></index>
+<index id=5 ><pattern n_vars=1 n_tabs=1 tabs={enum_side_rt(0,1,1)}>enum_side_rt() = 0</pattern></index>
+<index id=6 ><pattern n_vars=2 n_tabs=1 tabs={enum_side_invert(1,1,1)}>enum_side_invert(0) = 1</pattern></index>
+<index id=7 ><pattern n_vars=1 n_tabs=1 tabs={node(1,0,1)}>node(0)</pattern></index>
+<index id=8 ><pattern n_vars=2 n_tabs=1 tabs={node_cmp(1,1,1)}>node_cmp(0) = 1</pattern></index>
+<index id=9 ><pattern n_vars=2 n_tabs=2 tabs={enum_side(1,0,1),node(1,0,1)}>enum_side(0);node(1)</pattern></index>
+<index id=10 ><pattern n_vars=3 n_tabs=1 tabs={lt(2,1,1)}>lt(1, 0) = 2</pattern></index>
+<index id=11 ><pattern n_vars=3 n_tabs=1 tabs={rt(2,1,1)}>rt(1, 0) = 2</pattern></index>
+<index id=12 ><pattern n_vars=4 n_tabs=4 tabs={lt(2,1,1),next_depth(2,0,2),rt(2,1,1),same_depth(2,0,2)}>lt(1, 0) = 2;next_depth(2, 1);next_depth(3, 1);rt(1, 0) = 3;same_depth(2, 3);same_depth(3, 2)</pattern></index>
+<index id=13 ><pattern n_vars=4 n_tabs=3 tabs={lt(2,1,1),next_depth(2,0,2),rt(2,1,1)}>lt(1, 0) = 2;next_depth(3, 2);next_depth(2, 1);rt(1, 0) = 3</pattern></index>
+<index id=14 ><pattern n_vars=4 n_tabs=3 tabs={lt(2,1,1),next_depth(2,0,2),rt(2,1,1)}>lt(1, 0) = 2;next_depth(2, 3);next_depth(3, 1);rt(1, 0) = 3</pattern></index>
+<index id=15 ><pattern n_vars=4 n_tabs=2 tabs={enum_side(1,0,1),node_cmp(1,1,2)}>enum_side(3);node_cmp(0) = 2;node_cmp(1) = 2</pattern></index>
+<index id=16 ><pattern n_vars=3 n_tabs=1 tabs={same_cmp(3,0,2)}>same_cmp(0, 1, 2);same_cmp(1, 0, 2)</pattern></index>
+<index id=17 ><pattern n_vars=4 n_tabs=1 tabs={less_cmp_side(4,0,1)}>less_cmp_side(0, 1, 2, 3)</pattern></index>
+<index id=18 ><pattern n_vars=2 n_tabs=1 tabs={contain(2,0,1)}>contain(0, 1)</pattern></index>
+<index id=19 ><pattern n_vars=4 n_tabs=2 tabs={erase_insert(4,0,1),same_depth(2,0,1)}>erase_insert(0, 1, 2, 3);same_depth(0, 2)</pattern></index>
+<index id=20 ><pattern n_vars=4 n_tabs=2 tabs={erase_insert(4,0,1),next_depth(2,0,1)}>erase_insert(0, 1, 2, 3);next_depth(0, 2)</pattern></index>
+<index id=21 ><pattern n_vars=3 n_tabs=1 tabs={node_cmp(1,1,2)}>node_cmp(0) = 2;node_cmp(1) = 2</pattern></index>
+<index id=22 ><pattern n_vars=2 n_tabs=1 tabs={containno(2,0,1)}>containno(0, 1)</pattern></index>
+<index id=23 ><pattern n_vars=1 n_tabs=1 tabs={contain(2,0,1)}>contain(0, 0)</pattern></index>
+<index id=24 ><pattern n_vars=4 n_tabs=2 tabs={contain(2,0,1),same_cmp(3,0,1)}>contain(0, 1);same_cmp(1, 2, 3)</pattern></index>
+<index id=25 ><pattern n_vars=1 n_tabs=1 tabs={tree(1,0,1)}>tree(0)</pattern></index>
+<index id=26 ><pattern n_vars=5 n_tabs=2 tabs={enum_side_invert(1,1,1),less_cmp_side(4,0,1)}>enum_side_invert(3) = 4;less_cmp_side(0, 1, 2, 3)</pattern></index>
+<index id=27 ><pattern n_vars=2 n_tabs=2 tabs={node(1,0,1),null(0,1,1)}>node(1);null() = 0</pattern></index>
+<index id=28 ><pattern n_vars=3 n_tabs=1 tabs={erase_insert(4,0,1)}>erase_insert(0, 1, 2, 2)</pattern></index>
+<index id=29 ><pattern n_vars=3 n_tabs=2 tabs={erase_insert(4,0,1),null(0,1,1)}>erase_insert(0, 1, 2, 2);null() = 0</pattern></index>
+<index id=30 ><pattern n_vars=2 n_tabs=1 tabs={next_depth(2,0,1)}>next_depth(0, 1)</pattern></index>
+<index id=31 ><pattern n_vars=2 n_tabs=1 tabs={same_depth(2,0,1)}>same_depth(0, 1)</pattern></index>
+<index id=32 ><pattern n_vars=3 n_tabs=1 tabs={same_depth(2,0,2)}>same_depth(0, 1);same_depth(1, 2)</pattern></index>
+<index id=33 ><pattern n_vars=3 n_tabs=2 tabs={next_depth(2,0,1),same_depth(2,0,1)}>next_depth(0, 1);same_depth(0, 2)</pattern></index>
+<index id=34 ><pattern n_vars=3 n_tabs=2 tabs={next_depth(2,0,1),same_depth(2,0,1)}>next_depth(0, 1);same_depth(1, 2)</pattern></index>
+<index id=35 ><pattern n_vars=3 n_tabs=1 tabs={next_depth(2,0,2)}>next_depth(0, 1);next_depth(0, 2)</pattern></index>
+<index id=36 ><pattern n_vars=3 n_tabs=1 tabs={next_depth(2,0,2)}>next_depth(0, 2);next_depth(1, 2)</pattern></index>
+<index id=37 ><pattern n_vars=4 n_tabs=1 tabs={less_tree_node_cmp_side(4,0,1)}>less_tree_node_cmp_side(2, 1, 3, 0)</pattern></index>
+<index id=38 ><pattern n_vars=4 n_tabs=1 tabs={less_node_tree_cmp_side(4,0,1)}>less_node_tree_cmp_side(1, 2, 3, 0)</pattern></index>
+<index id=39 ><pattern n_vars=4 n_tabs=2 tabs={lt(2,1,1),node_cmp(1,1,1)}>lt(0, 1) = 2;node_cmp(0) = 3</pattern></index>
+<index id=40 ><pattern n_vars=4 n_tabs=2 tabs={node_cmp(1,1,1),rt(2,1,1)}>node_cmp(0) = 3;rt(0, 1) = 2</pattern></index>
+<index id=41 ><pattern n_vars=5 n_tabs=2 tabs={contain(2,0,1),noless_cmp_side(4,0,1)}>contain(1, 4);noless_cmp_side(0, 4, 2, 3)</pattern></index>
+<index id=42 ><pattern n_vars=5 n_tabs=2 tabs={contain(2,0,1),noless_cmp_side(4,0,1)}>contain(0, 4);noless_cmp_side(4, 1, 2, 3)</pattern></index>
+<index id=43 ><pattern n_vars=4 n_tabs=1 tabs={noless_cmp_side(4,0,1)}>noless_cmp_side(0, 1, 2, 3)</pattern></index>
+<index id=44 ><pattern n_vars=4 n_tabs=1 tabs={erase_insert(4,0,1)}>erase_insert(0, 1, 2, 3)</pattern></index>
+<index id=45 ><pattern n_vars=5 n_tabs=2 tabs={erase_insert(4,0,1),node_cmp(1,1,1)}>erase_insert(0, 1, 2, 3);node_cmp(1) = 4</pattern></index>
+<index id=46 ><pattern n_vars=3 n_tabs=1 tabs={same_cmp(3,0,1)}>same_cmp(0, 1, 2)</pattern></index>
+<index id=47 ><pattern n_vars=5 n_tabs=2 tabs={erase_insert(4,0,1),node_cmp(1,1,1)}>erase_insert(0, 1, 2, 3);node_cmp(3) = 4</pattern></index>
+<index id=48 ><pattern n_vars=3 n_tabs=2 tabs={contain(2,0,1),node_cmp(1,1,1)}>contain(0, 1);node_cmp(0) = 2</pattern></index>
+<index id=49 ><pattern n_vars=4 n_tabs=3 tabs={enum_side(1,0,1),erase_insert(4,0,1),null(0,1,1)}>enum_side(3);erase_insert(0, 1, 2, 2);null() = 0</pattern></index>
+<index id=50 ><pattern n_vars=4 n_tabs=3 tabs={contain(2,0,1),enum_side(1,0,1),node_cmp(1,1,1)}>contain(0, 1);enum_side(3);node_cmp(0) = 2</pattern></index>
+<index id=51 ><pattern n_vars=4 n_tabs=2 tabs={contain(2,0,1),lt(2,1,1)}>contain(3, 1);lt(0, 2) = 3</pattern></index>
+<index id=52 ><pattern n_vars=4 n_tabs=2 tabs={contain(2,0,1),rt(2,1,1)}>contain(3, 1);rt(0, 2) = 3</pattern></index>
+<index id=53 ><pattern n_vars=4 n_tabs=1 tabs={same_cmp(3,0,2)}>same_cmp(0, 1, 3);same_cmp(1, 2, 3)</pattern></index>
+<index id=54 ><pattern n_vars=5 n_tabs=2 tabs={less_cmp_side(4,0,1),same_cmp(3,0,1)}>less_cmp_side(1, 2, 3, 4);same_cmp(0, 1, 3)</pattern></index>
+<index id=55 ><pattern n_vars=5 n_tabs=2 tabs={less_cmp_side(4,0,1),same_cmp(3,0,1)}>less_cmp_side(2, 1, 3, 4);same_cmp(0, 1, 3)</pattern></index>
+<index id=56 ><pattern n_vars=5 n_tabs=1 tabs={less_cmp_side(4,0,2)}>less_cmp_side(0, 1, 3, 4);less_cmp_side(1, 2, 3, 4)</pattern></index>
+<index id=57 ><pattern n_vars=4 n_tabs=1 tabs={lt(2,1,2)}>lt(0, 1) = 2;lt(0, 1) = 3</pattern></index>
+<index id=58 ><pattern n_vars=4 n_tabs=1 tabs={rt(2,1,2)}>rt(0, 1) = 2;rt(0, 1) = 3</pattern></index>
+<index id=59 ><pattern n_vars=5 n_tabs=3 tabs={less_node_tree_cmp_side(4,0,1),less_tree_node_cmp_side(4,0,1),same_depth(2,0,1)}>less_node_tree_cmp_side(0, 2, 3, 4);less_tree_node_cmp_side(1, 0, 3, 4);same_depth(1, 2)</pattern></index>
+<index id=60 ><pattern n_vars=6 n_tabs=4 tabs={lt(2,1,1),next_depth(2,0,1),rt(2,1,1),same_cmp(3,0,1)}>lt(5, 4) = 1;next_depth(1, 5);rt(5, 4) = 2;same_cmp(0, 5, 3)</pattern></index>
+<index id=61 ><pattern n_vars=5 n_tabs=3 tabs={less_node_tree_cmp_side(4,0,1),less_tree_node_cmp_side(4,0,1),next_depth(2,0,1)}>less_node_tree_cmp_side(0, 2, 3, 4);less_tree_node_cmp_side(1, 0, 3, 4);next_depth(2, 1)</pattern></index>
+<index id=62 ><pattern n_vars=5 n_tabs=3 tabs={less_node_tree_cmp_side(4,0,1),less_tree_node_cmp_side(4,0,1),next_depth(2,0,1)}>less_node_tree_cmp_side(0, 2, 3, 4);less_tree_node_cmp_side(1, 0, 3, 4);next_depth(1, 2)</pattern></index>
+<index id=63 ><pattern n_vars=6 n_tabs=4 tabs={lt(2,1,1),next_depth(2,0,1),rt(2,1,1),same_cmp(3,0,1)}>lt(5, 4) = 1;next_depth(2, 5);rt(5, 4) = 2;same_cmp(0, 5, 3)</pattern></index>
+<index id=64 ><pattern n_vars=3 n_tabs=2 tabs={next_depth(2,0,1),same_depth(2,0,1)}>next_depth(1, 2);same_depth(0, 1)</pattern></index>
+<index id=65 ><pattern n_vars=5 n_tabs=4 tabs={contain(2,0,1),containno(2,0,1),node_cmp(1,1,1),same_cmp(3,0,1)}>contain(2, 3);containno(0, 1);node_cmp(0) = 4;same_cmp(1, 3, 4)</pattern></index>
+<index id=66 ><pattern n_vars=3 n_tabs=2 tabs={contain(2,0,1),containno(2,0,1)}>contain(0, 2);containno(1, 2)</pattern></index>
+<index id=67 ><pattern n_vars=5 n_tabs=3 tabs={contain(2,0,1),containno(2,0,1),diff_cmp(3,0,1)}>contain(2, 4);containno(0, 4);diff_cmp(1, 4, 3)</pattern></index>
+<index id=68 ><pattern n_vars=3 n_tabs=1 tabs={diff_cmp(3,0,1)}>diff_cmp(0, 1, 2)</pattern></index>
+<index id=69 ><pattern n_vars=3 n_tabs=2 tabs={contain(2,0,1),node_cmp(1,1,1)}>contain(0, 1);node_cmp(1) = 2</pattern></index>
+<index id=70 ><pattern n_vars=5 n_tabs=3 tabs={contain(2,0,1),lt(2,1,1),node_cmp(1,1,1)}>contain(1, 2);lt(0, 4) = 1;node_cmp(0) = 3</pattern></index>
+<index id=71 ><pattern n_vars=5 n_tabs=3 tabs={contain(2,0,1),node_cmp(1,1,1),rt(2,1,1)}>contain(1, 2);node_cmp(0) = 3;rt(0, 4) = 1</pattern></index>
+<index id=72 ><pattern n_vars=5 n_tabs=2 tabs={contain(2,0,1),erase_insert(4,0,1)}>contain(0, 4);erase_insert(0, 1, 2, 3)</pattern></index>
+<index id=73 ><pattern n_vars=5 n_tabs=2 tabs={containno(2,0,1),erase_insert(4,0,1)}>containno(2, 4);erase_insert(0, 1, 2, 3)</pattern></index>
+<index id=74 ><pattern n_vars=6 n_tabs=3 tabs={contain(2,0,1),erase_insert(4,0,1),node_cmp(1,1,1)}>contain(2, 4);erase_insert(0, 1, 2, 3);node_cmp(2) = 5</pattern></index>
+<index id=75 ><pattern n_vars=6 n_tabs=3 tabs={containno(2,0,1),erase_insert(4,0,1),node_cmp(1,1,1)}>containno(0, 4);erase_insert(0, 1, 2, 3);node_cmp(1) = 5</pattern></index>
+<index id=76 ><pattern n_vars=4 n_tabs=3 tabs={enum_side(1,0,1),node_cmp(1,1,1),null(0,1,1)}>enum_side(3);node_cmp(1) = 2;null() = 0</pattern></index>
+<index id=77 ><pattern n_vars=2 n_tabs=1 tabs={subtree(2,0,1)}>subtree(0, 1)</pattern></index>
+<index id=78 ><pattern n_vars=3 n_tabs=1 tabs={subtree(2,0,2)}>subtree(0, 1);subtree(1, 2)</pattern></index>
+<index id=79 ><pattern n_vars=5 n_tabs=2 tabs={less_tree_node_cmp_side(4,0,1),subtree(2,0,1)}>less_tree_node_cmp_side(0, 1, 2, 3);subtree(0, 4)</pattern></index>
+<index id=80 ><pattern n_vars=5 n_tabs=2 tabs={less_node_tree_cmp_side(4,0,1),subtree(2,0,1)}>less_node_tree_cmp_side(0, 1, 2, 3);subtree(1, 4)</pattern></index>
+<index id=81 ><pattern n_vars=4 n_tabs=2 tabs={erase_insert(4,0,1),same_depth(2,0,1)}>erase_insert(2, 3, 0, 1);same_depth(0, 2)</pattern></index>
+<index id=82 ><pattern n_vars=3 n_tabs=2 tabs={enum_side(1,0,1),node_cmp(1,1,1)}>enum_side(2);node_cmp(0) = 1</pattern></index>
+<index id=83 ><pattern n_vars=6 n_tabs=3 tabs={erase_insert(4,0,1),less_tree_node_cmp_side(4,0,1),same_depth(2,0,1)}>erase_insert(3, 4, 0, 5);less_tree_node_cmp_side(3, 4, 1, 2);same_depth(3, 0)</pattern></index>
+<index id=84 ><pattern n_vars=6 n_tabs=3 tabs={erase_insert(4,0,1),less_tree_node_cmp_side(4,0,1),next_depth(2,0,1)}>erase_insert(3, 4, 0, 5);less_tree_node_cmp_side(3, 4, 1, 2);next_depth(3, 0)</pattern></index>
+<index id=85 ><pattern n_vars=4 n_tabs=2 tabs={enum_side_invert(1,1,1),lt(2,1,1)}>enum_side_invert(2) = 3;lt(0, 2) = 1</pattern></index>
+<index id=86 ><pattern n_vars=4 n_tabs=2 tabs={enum_side_invert(1,1,1),rt(2,1,1)}>enum_side_invert(2) = 3;rt(0, 2) = 1</pattern></index>
+<index id=87 ><pattern n_vars=5 n_tabs=2 tabs={less_tree_node_cmp_side(4,0,1),same_cmp(3,0,1)}>less_tree_node_cmp_side(0, 1, 2, 3);same_cmp(1, 4, 2)</pattern></index>
+<index id=88 ><pattern n_vars=5 n_tabs=2 tabs={less_cmp_side(4,0,1),less_tree_node_cmp_side(4,0,1)}>less_cmp_side(1, 4, 2, 3);less_tree_node_cmp_side(0, 1, 2, 3)</pattern></index>
+<index id=89 ><pattern n_vars=5 n_tabs=2 tabs={less_node_tree_cmp_side(4,0,1),same_cmp(3,0,1)}>less_node_tree_cmp_side(0, 1, 2, 3);same_cmp(0, 4, 2)</pattern></index>
+<index id=90 ><pattern n_vars=5 n_tabs=2 tabs={less_cmp_side(4,0,1),less_node_tree_cmp_side(4,0,1)}>less_cmp_side(4, 0, 2, 3);less_node_tree_cmp_side(0, 1, 2, 3)</pattern></index>
+<index id=91 ><pattern n_vars=4 n_tabs=2 tabs={null(0,1,1),same_cmp(3,0,1)}>null() = 0;same_cmp(1, 2, 3)</pattern></index>
+<index id=92 ><pattern n_vars=4 n_tabs=2 tabs={containno(2,0,1),same_cmp(3,0,1)}>containno(0, 1);same_cmp(1, 2, 3)</pattern></index>
+<index id=93 ><pattern n_vars=4 n_tabs=2 tabs={diff_cmp(3,0,1),same_cmp(3,0,1)}>diff_cmp(0, 1, 3);same_cmp(1, 2, 3)</pattern></index>
+<index id=94 ><pattern n_vars=5 n_tabs=4 tabs={contain(2,0,1),containno(2,0,1),node_cmp(1,1,1),same_cmp(3,0,1)}>contain(2, 3);containno(0, 1);node_cmp(2) = 4;same_cmp(1, 3, 4)</pattern></index>
+<index id=95 ><pattern n_vars=3 n_tabs=2 tabs={contain(2,0,1),subtree(2,0,1)}>contain(1, 2);subtree(0, 1)</pattern></index>
+<index id=96 ><pattern n_vars=5 n_tabs=2 tabs={contain(2,0,1),less_cmp_side(4,0,1)}>contain(0, 4);less_cmp_side(1, 4, 2, 3)</pattern></index>
+<index id=97 ><pattern n_vars=4 n_tabs=3 tabs={enum_side(1,0,1),node_cmp(1,1,1),subtree(2,0,1)}>enum_side(3);node_cmp(0) = 2;subtree(0, 1)</pattern></index>
+<index id=98 ><pattern n_vars=3 n_tabs=1 tabs={last_sided(2,1,1)}>last_sided(0, 2) = 1</pattern></index>
+<index id=99 ><pattern n_vars=1 n_tabs=1 tabs={subtree(2,0,1)}>subtree(0, 0)</pattern></index>
+<index id=100 ><pattern n_vars=4 n_tabs=2 tabs={last_sided(2,1,1),node_cmp(1,1,1)}>last_sided(0, 3) = 1;node_cmp(0) = 2</pattern></index>
+<index id=101 ><pattern n_vars=5 n_tabs=3 tabs={contain(2,0,1),last_sided(2,1,1),node_cmp(1,1,1)}>contain(0, 2);last_sided(0, 4) = 1;node_cmp(0) = 3</pattern></index>
+<fork id=0 src=0 n_vars=1 n_branches=1>
+    <branch dst=1 n_vars=1 srcdst={0}>
+<fork id=1 src=2 n_vars=2 n_branches=1>
+    <branch dst=0 n_vars=1 srcdst={0,0}>
+<fork id=2 src=3 n_vars=1 n_branches=2>
+    <branch dst=4 n_vars=1 srcdst={0}>
+    <branch dst=5 n_vars=1 srcdst={0}>
+<fork id=3 src=3 n_vars=2 n_branches=1>
+    <branch dst=6 n_vars=2 srcdst={0,1}>
+    <port name=InvertSide del_defined={0} del_defunct={0} abstract={0}>
+<PortCode size=0x000A>
+*_1=_0^1;
+
+</PortCode>
+<fork id=4 src=4 n_vars=1 n_branches=1>
+    <branch dst=3 n_vars=1 srcdst={0}>
+<fork id=5 src=5 n_vars=1 n_branches=1>
+    <branch dst=3 n_vars=1 srcdst={0}>
+<fork id=6 src=6 n_vars=2 n_branches=1>
+    <branch dst=3 n_vars=2 srcdst={0,1}>
+<fork id=7 src=6 n_vars=2 n_branches=1>
+    <branch dst=3 n_vars=2 srcdst={1,0}>
+<fork id=8 src=6 n_vars=2 n_branches=1>
+    <branch dst=6 n_vars=2 srcdst={1,0}>
+<fork id=9 src=7 n_vars=2 n_branches=1>
+    <branch dst=8 n_vars=2 srcdst={0,1}>
+<fork id=10 src=7 n_vars=1 n_branches=1>
+    <branch dst=23 n_vars=1 srcdst={0}>
+<fork id=11 src=7 n_vars=1 n_branches=1>
+    <branch dst=25 n_vars=1 srcdst={0}>
+<fork id=12 src=8 n_vars=2 n_branches=1>
+    <branch dst=7 n_vars=2 srcdst={0,1}>
+<fork id=13 src=9 n_vars=3 n_branches=1>
+    <branch dst=10 n_vars=3 srcdst={0,1,2}>
+    <port name=GetSidedLt del_defined={0} del_defunct={0} abstract={0}>
+<fork id=14 src=9 n_vars=3 n_branches=1>
+    <branch dst=11 n_vars=3 srcdst={0,1,2}>
+    <port name=GetSidedRt del_defined={0} del_defunct={0} abstract={0}>
+<PortCode size=0x0052>
+assert(0==(_1&3));
+Node* node=(Node*)_1;
+*_2=(_0&1?node->lt&~size_t(3):node->rt);
+
+</PortCode>
+<fork id=15 src=9 n_vars=4 n_branches=3>
+    <branch dst=12 n_vars=4 srcdst={0,1,2,3}>
+    <branch dst=13 n_vars=4 srcdst={0,1,2,3}>
+    <branch dst=14 n_vars=4 srcdst={0,1,2,3}>
+    <port name=GetSidedNodeData del_defined={0,0,0} del_defunct={0,0,0} abstract={0,0,0}>
+<PortCode size=0x00AD>
+Node* node=(Node*)_1;
+*(_0&1?_3:_2)=node->lt&~(size_t)3;
+*(_0&1?_2:_3)=node->rt;
+switch(node->lt&3){
+case 1: return _0&1?2:1;
+case 2: return _0&1?1:2;
+default: return 0;
+};
+
+</PortCode>
+<fork id=16 src=9 n_vars=3 n_branches=1>
+    <branch dst=98 n_vars=3 srcdst={2,0,1}>
+    <port name=GetLastSided del_defined={0} del_defunct={0} abstract={0}>
+<fork id=17 src=10 n_vars=3 n_branches=1>
+    <branch dst=25 n_vars=3 srcdst={1,2,0}>
+<fork id=18 src=10 n_vars=3 n_branches=1>
+    <branch dst=77 n_vars=3 srcdst={2,0,1}>
+<fork id=19 src=11 n_vars=3 n_branches=1>
+    <branch dst=25 n_vars=3 srcdst={1,2,0}>
+<fork id=20 src=11 n_vars=3 n_branches=1>
+    <branch dst=77 n_vars=3 srcdst={2,0,1}>
+<fork id=21 src=15 n_vars=4 n_branches=3>
+    <branch dst=16 n_vars=4 srcdst={0,1,2,3}>
+    <branch dst=17 n_vars=4 srcdst={0,1,2,3}>
+    <branch dst=17 n_vars=4 srcdst={1,0,2,3}>
+    <port name=CompareSided del_defined={0,0,0} del_defunct={0,0,0} abstract={0,0,0}>
+<PortCode size=0x00C3>
+typedef int (*cmp_t)(Node*,Node*);
+cmp_t cmp=(cmp_t)_2;
+Node* lt=(Node*)_0;
+Node* rt=(Node*)_1;
+int res=(*cmp)(lt,rt);
+if(_3&1)res=-res;
+if(res<0)return 1;
+else if(res>0)return 2;
+else return 0;
+
+</PortCode>
+<fork id=22 src=15 n_vars=6 n_branches=3>
+    <branch dst=18 n_vars=4 srcdst={0,1,2,3,-1,-1}>
+    <branch dst=19 n_vars=6 srcdst={0,1,4,5,2,3}>
+    <branch dst=20 n_vars=6 srcdst={0,1,4,5,2,3}>
+    <port name=Insert del_defined={0,3,3} del_defunct={0,0,0} abstract={0,0,0}>
+<fork id=23 src=15 n_vars=5 n_branches=2>
+    <branch dst=38 n_vars=4 srcdst={1,2,3,0,-1}>
+    <branch dst=41 n_vars=5 srcdst={0,1,2,3,4}>
+<fork id=24 src=15 n_vars=5 n_branches=2>
+    <branch dst=37 n_vars=4 srcdst={2,1,3,0,-1}>
+    <branch dst=42 n_vars=5 srcdst={0,1,2,3,4}>
+<fork id=25 src=15 n_vars=4 n_branches=2>
+    <branch dst=17 n_vars=4 srcdst={0,1,2,3}>
+    <branch dst=43 n_vars=4 srcdst={0,1,2,3}>
+<fork id=26 src=15 n_vars=6 n_branches=3>
+    <branch dst=22 n_vars=4 srcdst={0,1,2,3,-1,-1}>
+    <branch dst=81 n_vars=6 srcdst={0,1,4,5,2,3}>
+    <branch dst=20 n_vars=6 srcdst={2,3,4,5,0,1}>
+    <port name=Erase del_defined={0,3,3} del_defunct={0,0,0} abstract={0,0,0}>
+<fork id=27 src=17 n_vars=4 n_branches=1>
+    <branch dst=68 n_vars=4 srcdst={0,1,2,3}>
+<fork id=28 src=17 n_vars=4 n_branches=1>
+    <branch dst=68 n_vars=4 srcdst={1,0,2,3}>
+<fork id=29 src=17 n_vars=4 n_branches=1>
+    <branch dst=8 n_vars=4 srcdst={0,2,1,3}>
+<fork id=30 src=17 n_vars=4 n_branches=1>
+    <branch dst=8 n_vars=4 srcdst={2,0,1,3}>
+<fork id=31 src=18 n_vars=2 n_branches=1>
+    <branch dst=7 n_vars=2 srcdst={0,1}>
+<fork id=32 src=18 n_vars=2 n_branches=1>
+    <branch dst=7 n_vars=2 srcdst={1,0}>
+<fork id=33 src=21 n_vars=3 n_branches=2>
+    <branch dst=18 n_vars=3 srcdst={0,1,2}>
+    <branch dst=22 n_vars=3 srcdst={0,1,2}>
+<fork id=34 src=21 n_vars=3 n_branches=2>
+    <branch dst=46 n_vars=3 srcdst={0,1,2}>
+    <branch dst=68 n_vars=3 srcdst={0,1,2}>
+<fork id=35 src=24 n_vars=4 n_branches=1>
+    <branch dst=18 n_vars=4 srcdst={0,2,1,3}>
+<fork id=36 src=25 n_vars=1 n_branches=2>
+    <branch dst=1 n_vars=1 srcdst={0}>
+    <branch dst=7 n_vars=1 srcdst={0}>
+    <port name=IsNotNull del_defined={0,0} del_defunct={0,0} abstract={0,0}>
+<PortCode size=0x0012>
+return _0==0?0:1;
+
+</PortCode>
+<fork id=37 src=25 n_vars=2 n_branches=2>
+    <branch dst=1 n_vars=1 srcdst={0,-1}>
+    <branch dst=30 n_vars=2 srcdst={1,0}>
+<fork id=38 src=25 n_vars=1 n_branches=1>
+    <branch dst=99 n_vars=1 srcdst={0}>
+<fork id=39 src=26 n_vars=5 n_branches=1>
+    <branch dst=17 n_vars=5 srcdst={1,0,2,4,3}>
+<fork id=40 src=27 n_vars=3 n_branches=1>
+    <branch dst=28 n_vars=3 srcdst={0,1,2}>
+    <port name=InitLeaf del_defined={2} del_defunct={0} abstract={1}>
+<PortCode size=0x0036>
+*_2=_1;
+Node* node=(Node*)_1;
+node->lt=0;
+node->rt=0;
+
+</PortCode>
+<fork id=41 src=27 n_vars=2 n_branches=1>
+    <branch dst=22 n_vars=2 srcdst={0,1}>
+<fork id=42 src=29 n_vars=3 n_branches=1>
+    <branch dst=30 n_vars=3 srcdst={0,2,1}>
+<fork id=43 src=30 n_vars=3 n_branches=2>
+    <branch dst=1 n_vars=2 srcdst={0,1,-1}>
+    <branch dst=30 n_vars=3 srcdst={1,2,0}>
+<fork id=44 src=31 n_vars=2 n_branches=1>
+    <branch dst=31 n_vars=2 srcdst={1,0}>
+<fork id=45 src=32 n_vars=3 n_branches=1>
+    <branch dst=31 n_vars=3 srcdst={0,2,1}>
+<fork id=46 src=33 n_vars=3 n_branches=1>
+    <branch dst=30 n_vars=3 srcdst={2,1,0}>
+<fork id=47 src=34 n_vars=3 n_branches=1>
+    <branch dst=30 n_vars=3 srcdst={0,2,1}>
+<fork id=48 src=35 n_vars=3 n_branches=1>
+    <branch dst=31 n_vars=3 srcdst={2,0,1}>
+<fork id=49 src=36 n_vars=3 n_branches=1>
+    <branch dst=31 n_vars=3 srcdst={0,1,2}>
+<fork id=50 src=39 n_vars=4 n_branches=1>
+    <branch dst=37 n_vars=4 srcdst={1,0,2,3}>
+<fork id=51 src=40 n_vars=4 n_branches=1>
+    <branch dst=38 n_vars=4 srcdst={1,0,2,3}>
+<fork id=52 src=44 n_vars=4 n_branches=1>
+    <branch dst=18 n_vars=4 srcdst={2,3,0,1}>
+<fork id=53 src=44 n_vars=4 n_branches=1>
+    <branch dst=22 n_vars=4 srcdst={0,1,2,3}>
+<fork id=54 src=45 n_vars=5 n_branches=1>
+    <branch dst=46 n_vars=5 srcdst={3,0,4,1,2}>
+<fork id=55 src=45 n_vars=5 n_branches=1>
+    <branch dst=8 n_vars=5 srcdst={2,3,0,4,1}>
+<fork id=56 src=46 n_vars=3 n_branches=1>
+    <branch dst=8 n_vars=3 srcdst={2,0,1}>
+<fork id=57 src=46 n_vars=3 n_branches=1>
+    <branch dst=8 n_vars=3 srcdst={0,2,1}>
+<fork id=58 src=46 n_vars=3 n_branches=1>
+    <branch dst=46 n_vars=3 srcdst={1,0,2}>
+<fork id=59 src=47 n_vars=5 n_branches=1>
+    <branch dst=46 n_vars=5 srcdst={3,0,4,1,2}>
+<fork id=60 src=47 n_vars=5 n_branches=2>
+    <branch dst=8 n_vars=5 srcdst={0,2,3,4,1}>
+    <branch dst=91 n_vars=5 srcdst={0,4,1,2,3}>
+<fork id=61 src=48 n_vars=3 n_branches=1>
+    <branch dst=8 n_vars=3 srcdst={2,0,1}>
+<fork id=62 src=49 n_vars=4 n_branches=1>
+    <branch dst=10 n_vars=4 srcdst={2,3,1,0}>
+<fork id=63 src=49 n_vars=4 n_branches=1>
+    <branch dst=11 n_vars=4 srcdst={2,3,1,0}>
+<fork id=64 src=50 n_vars=5 n_branches=3>
+    <branch dst=46 n_vars=4 srcdst={0,1,2,3,-1}>
+    <branch dst=51 n_vars=5 srcdst={0,1,4,2,3}>
+    <branch dst=52 n_vars=5 srcdst={0,1,4,2,3}>
+<fork id=65 src=51 n_vars=4 n_branches=1>
+    <branch dst=18 n_vars=4 srcdst={0,1,2,3}>
+<fork id=66 src=52 n_vars=4 n_branches=1>
+    <branch dst=18 n_vars=4 srcdst={0,1,2,3}>
+<fork id=67 src=53 n_vars=4 n_branches=1>
+    <branch dst=46 n_vars=4 srcdst={0,3,1,2}>
+<fork id=68 src=53 n_vars=4 n_branches=1>
+    <branch dst=46 n_vars=4 srcdst={1,3,0,2}>
+<fork id=69 src=54 n_vars=5 n_branches=1>
+    <branch dst=17 n_vars=5 srcdst={0,4,1,2,3}>
+<fork id=70 src=55 n_vars=5 n_branches=1>
+    <branch dst=17 n_vars=5 srcdst={1,4,0,2,3}>
+<fork id=71 src=56 n_vars=5 n_branches=1>
+    <branch dst=17 n_vars=5 srcdst={0,4,1,2,3}>
+<fork id=72 src=57 n_vars=4 n_branches=1>
+    <branch dst=0 n_vars=3 srcdst={1,2,0,0}>
+<fork id=73 src=58 n_vars=4 n_branches=1>
+    <branch dst=0 n_vars=3 srcdst={1,2,0,0}>
+<fork id=74 src=59 n_vars=6 n_branches=1>
+    <branch dst=60 n_vars=6 srcdst={0,1,2,3,4,5}>
+    <port name=RenodeEq del_defined={1} del_defunct={1} abstract={8}>
+<PortCode size=0x005C>
+Node* node=(Node*)_0;
+node->lt=(size_t)(_4&1?_2:_1);
+node->rt=(size_t)(_4&1?_1:_2);
+*_5=_0;
+
+</PortCode>
+<fork id=75 src=61 n_vars=6 n_branches=1>
+    <branch dst=60 n_vars=6 srcdst={0,1,2,3,4,5}>
+    <port name=RenodeLt del_defined={1} del_defunct={1} abstract={8}>
+<PortCode size=0x0050>
+Node* node=(Node*)_0;
+node->lt=(_4&1?_2|2:_1|1);
+node->rt=(_4&1?_1:_2);
+*_5=_0;
+
+</PortCode>
+<fork id=76 src=62 n_vars=6 n_branches=1>
+    <branch dst=63 n_vars=6 srcdst={0,1,2,3,4,5}>
+    <port name=RenodeRt del_defined={1} del_defunct={1} abstract={8}>
+<PortCode size=0x0050>
+Node* node=(Node*)_0;
+node->lt=(_4&1?_2|1:_1|2);
+node->rt=(_4&1?_1:_2);
+*_5=_0;
+
+</PortCode>
+<fork id=77 src=64 n_vars=3 n_branches=1>
+    <branch dst=30 n_vars=3 srcdst={0,2,1}>
+<fork id=78 src=65 n_vars=6 n_branches=3>
+    <branch dst=44 n_vars=5 srcdst={0,1,2,3,4,-1}>
+    <branch dst=66 n_vars=6 srcdst={0,3,1,4,5,2}>
+    <branch dst=67 n_vars=6 srcdst={0,1,2,5,3,4}>
+<fork id=79 src=68 n_vars=3 n_branches=1>
+    <branch dst=68 n_vars=3 srcdst={1,0,2}>
+<fork id=80 src=69 n_vars=3 n_branches=1>
+    <branch dst=8 n_vars=3 srcdst={0,2,1}>
+<fork id=81 src=70 n_vars=5 n_branches=1>
+    <branch dst=17 n_vars=5 srcdst={1,4,0,2,3}>
+<fork id=82 src=71 n_vars=5 n_branches=1>
+    <branch dst=17 n_vars=5 srcdst={0,4,1,2,3}>
+<fork id=83 src=72 n_vars=5 n_branches=1>
+    <branch dst=18 n_vars=5 srcdst={2,3,0,4,1}>
+<fork id=84 src=73 n_vars=5 n_branches=1>
+    <branch dst=22 n_vars=5 srcdst={0,2,3,4,1}>
+<fork id=85 src=74 n_vars=6 n_branches=2>
+    <branch dst=18 n_vars=6 srcdst={0,2,3,4,1,5}>
+    <branch dst=46 n_vars=6 srcdst={3,4,5,0,1,2}>
+<fork id=86 src=75 n_vars=6 n_branches=2>
+    <branch dst=22 n_vars=6 srcdst={2,3,0,4,1,5}>
+    <branch dst=46 n_vars=6 srcdst={3,0,4,5,1,2}>
+<fork id=87 src=76 n_vars=4 n_branches=1>
+    <branch dst=37 n_vars=4 srcdst={2,1,3,0}>
+<fork id=88 src=76 n_vars=4 n_branches=1>
+    <branch dst=38 n_vars=4 srcdst={2,1,3,0}>
+<fork id=89 src=77 n_vars=2 n_branches=1>
+    <branch dst=7 n_vars=2 srcdst={0,1}>
+<fork id=90 src=78 n_vars=3 n_branches=1>
+    <branch dst=77 n_vars=3 srcdst={0,2,1}>
+<fork id=91 src=79 n_vars=5 n_branches=1>
+    <branch dst=37 n_vars=5 srcdst={4,1,3,0,2}>
+<fork id=92 src=80 n_vars=5 n_branches=1>
+    <branch dst=38 n_vars=5 srcdst={1,4,3,0,2}>
+<fork id=93 src=82 n_vars=6 n_branches=2>
+    <branch dst=83 n_vars=6 srcdst={0,1,2,3,4,5}>
+    <branch dst=84 n_vars=6 srcdst={0,1,2,3,4,5}>
+    <port name=EraseLast del_defined={1,1} del_defunct={0,0} abstract={32,32}>
+    <port name=EraseLast1 del_defined={1,1} del_defunct={0,0} abstract={34,34}>
+<fork id=94 src=85 n_vars=4 n_branches=1>
+    <branch dst=11 n_vars=4 srcdst={1,2,3,0}>
+<fork id=95 src=86 n_vars=4 n_branches=1>
+    <branch dst=10 n_vars=4 srcdst={1,2,3,0}>
+<fork id=96 src=87 n_vars=5 n_branches=1>
+    <branch dst=37 n_vars=5 srcdst={2,4,3,0,1}>
+<fork id=97 src=88 n_vars=5 n_branches=1>
+    <branch dst=37 n_vars=5 srcdst={2,4,3,0,1}>
+<fork id=98 src=89 n_vars=5 n_branches=1>
+    <branch dst=38 n_vars=5 srcdst={1,4,3,0,2}>
+<fork id=99 src=90 n_vars=5 n_branches=1>
+    <branch dst=38 n_vars=5 srcdst={4,2,3,0,1}>
+<fork id=100 src=92 n_vars=4 n_branches=1>
+    <branch dst=22 n_vars=4 srcdst={0,2,1,3}>
+<fork id=101 src=93 n_vars=4 n_branches=1>
+    <branch dst=68 n_vars=4 srcdst={0,3,1,2}>
+<fork id=102 src=94 n_vars=6 n_branches=3>
+    <branch dst=44 n_vars=5 srcdst={0,1,2,3,4,-1}>
+    <branch dst=66 n_vars=6 srcdst={0,3,1,4,5,2}>
+    <branch dst=67 n_vars=6 srcdst={0,1,2,5,3,4}>
+<fork id=103 src=95 n_vars=3 n_branches=1>
+    <branch dst=18 n_vars=3 srcdst={0,2,1}>
+<fork id=104 src=97 n_vars=5 n_branches=2>
+    <branch dst=98 n_vars=4 srcdst={0,1,3,2,-1}>
+    <branch dst=96 n_vars=5 srcdst={0,1,2,3,4}>
+<fork id=105 src=98 n_vars=3 n_branches=1>
+    <branch dst=77 n_vars=3 srcdst={0,1,2}>
+<fork id=106 src=100 n_vars=4 n_branches=1>
+    <branch dst=8 n_vars=4 srcdst={2,0,1,3}>
+<fork id=107 src=101 n_vars=5 n_branches=1>
+    <branch dst=43 n_vars=5 srcdst={4,0,1,2,3}>
+</axioms>
+<AggregatorHistory port=GetLastSided>
+    <SrcUpgrade id=0 enum_side(0); node(1)>
+    <Assume id=1 node=0 new_fork=0 new_nodes={1,2} last_sided(1, 0) = 2>
+    <Return id=2 vars={0,1,2} nodes={1}>
+    <Rename id=3 node=0 old=0 new=side>
+    <Rename id=4 node=0 old=1 new=tree>
+    <Rename id=5 node=0 old=2 new=item>
+    <Fork id=6 node=0 infork=14 port=GetSidedRt branch=0 com_vars={side,tree,0}>
+    <Rename id=7 node=0 old=0 new=rt>
+    <Fork id=8 node=0 infork=19 branch=0 com_vars={side,tree,rt}>
+    <Fork id=9 node=0 infork=36 port=IsNotNull new_fork=1 new_nodes={3,4} com_vars={rt}>
+    <Rename id=10 node=3 old=tree new=item alias>
+    <Fork id=11 node=4 infork=16 port=GetLastSided branch=0 com_vars={side,rt,1}>
+    <Rename id=12 node=4 old=1 new=item>
+    <Fork id=13 node=0 infork=9 branch=0 com_vars={tree,0}>
+    <Rename id=14 node=0 old=0 new=cmp>
+    <Fork id=15 node=0 infork=11 branch=0 com_vars={tree}>
+    <Fork id=16 node=0 infork=38 branch=0 com_vars={tree}>
+    <Fork id=17 node=3 infork=104 new_fork=2 new_nodes={5,6} com_vars={tree,tree,cmp,side,1}>
+    <Fork id=18 node=6 infork=64 new_fork=3 new_nodes={7,8,9} com_vars={tree,1,cmp,side,0}>
+    <Fork id=19 node=9 infork=73 branch=0 com_vars={tree,side,rt,0}>
+    <Fork id=20 node=8 infork=81 branch=0 com_vars={tree,0,1,cmp,side}>
+    <Fork id=21 node=6 infork=61 branch=0 com_vars={tree,1,cmp}>
+    <Inconsistency id=22 node=8 infork=21 branches={1,2} ind_vars={tree,1,cmp,side} dst_vars={{tree,1,cmp,side},{1,tree,cmp,side}}>
+    <DelTree id=23 node=8>
+    <Fork id=24 node=7 infork=58 branch=0 com_vars={tree,1,cmp}>
+    <Inconsistency id=25 node=7 infork=21 branches={0,1} ind_vars={tree,1,cmp,side} dst_vars={{tree,1,cmp,side},{tree,1,cmp,side}}>
+    <DelTree id=26 node=7>
+    <Fork id=27 node=9 infork=31 branch=0 com_vars={rt,1}>
+    <Inconsistency id=28 node=9 infork=36 branches={0,1} ind_vars={rt} dst_vars={{rt},{rt}}>
+    <DelTree id=29 node=9>
+    <Fork id=30 node=4 infork=20 branch=0 com_vars={side,tree,rt}>
+    <Fork id=31 node=4 infork=105 branch=0 com_vars={rt,item,side}>
+    <Fork id=32 node=4 infork=90 branch=0 com_vars={tree,rt,item}>
+    <Fork id=33 node=4 infork=104 new_fork=4 new_nodes={10,11} com_vars={tree,item,cmp,side,0}>
+    <Fork id=34 node=11 infork=64 new_fork=5 new_nodes={12,13,14} com_vars={tree,0,cmp,side,1}>
+    <Fork id=35 node=11 infork=61 branch=0 com_vars={tree,0,cmp}>
+    <Fork id=36 node=13 infork=81 branch=0 com_vars={tree,1,0,cmp,side}>
+    <Fork id=37 node=11 infork=29 branch=0 com_vars={item,0,cmp,side}>
+    <Fork id=38 node=13 infork=71 branch=0 com_vars={item,0,tree,cmp,side}>
+    <Fork id=39 node=11 infork=12 branch=0 com_vars={item,cmp}>
+    <Fork id=40 node=11 infork=10 branch=0 com_vars={item}>
+    <Fork id=41 node=11 infork=103 branch=0 com_vars={rt,item,item}>
+    <Fork id=42 node=11 infork=82 branch=0 com_vars={tree,rt,item,cmp,side}>
+    <Fork id=43 node=12 infork=71 branch=0 com_vars={tree,item,0,cmp,side}>
+    <Fork id=44 node=12 infork=58 branch=0 com_vars={tree,0,cmp}>
+    <Inconsistency id=45 node=12 infork=21 branches={0,1} ind_vars={tree,0,cmp,side} dst_vars={{tree,0,cmp,side},{tree,0,cmp,side}}>
+    <Inconsistency id=46 node=13 infork=21 branches={1,2} ind_vars={tree,item,cmp,side} dst_vars={{tree,item,cmp,side},{item,tree,cmp,side}}>
+    <DelTree id=47 node=13>
+    <DelTree id=48 node=12>
+    <Fork id=49 node=14 infork=73 branch=0 com_vars={tree,side,rt,1}>
+    <Fork id=50 node=14 infork=80 branch=0 com_vars={rt,item,cmp}>
+    <Inconsistency id=51 node=14 infork=104 branches={0,1} ind_vars={rt,item,cmp,side} dst_vars={{rt,item,side,cmp},{rt,item,cmp,side,0}}>
+    <DelTree id=52 node=14>
+    <DelTree id=53 node=2>
+</AggregatorHistory>
+<AggregatorHistory port=Insert>
+    <SrcUpgrade id=0 enum_side(3); node_cmp(0) = 2; node_cmp(1) = 2>
+    <Assume id=1 node=0 new_fork=0 new_nodes={1,2} contain(0, 1)>
+    <Assume id=2 node=0 new_fork=1 new_nodes={3,4} erase_insert(0, 1, 4, 5); same_depth(0, 4)>
+    <Assume id=3 node=0 new_fork=2 new_nodes={5,6} erase_insert(0, 1, 4, 5); next_depth(0, 4)>
+    <Return id=4 vars={0,1,2,3,4,5} nodes={1,3,5}>
+    <Rename id=5 node=0 old=0 new=old_tree>
+    <Rename id=6 node=0 old=1 new=old_item>
+    <Rename id=7 node=0 old=2 new=cmp>
+    <Rename id=8 node=0 old=3 new=side>
+    <Rename id=9 node=0 old=4 new=new_tree>
+    <Rename id=10 node=0 old=5 new=new_item>
+    <Fork id=11 node=0 infork=21 port=CompareSided new_fork=3 new_nodes={7,8,9} com_vars={old_tree,old_item,cmp,side}>
+    <Fork id=12 node=0 infork=12 branch=0 com_vars={old_tree,cmp}>
+    <Fork id=13 node=0 infork=12 branch=0 com_vars={old_item,cmp}>
+    <Fork id=14 node=0 infork=10 branch=0 com_vars={old_tree}>
+    <Fork id=15 node=7 infork=35 branch=0 com_vars={old_tree,old_tree,old_item,cmp}>
+    <CloneFork id=16 sel_fork=0 tar_node=7 n_new_nodes=2 n_new_forks=1 oldnew_pairs={1,10,2,11,0,4}>
+    <DelTree id=17 node=11>
+    <Fork id=18 node=8 infork=3 port=InvertSide branch=0 com_vars={side,0}>
+    <Rename id=19 node=8 old=0 new=sub_side>
+    <Rename id=20 node=9 old=side new=sub_side alias>
+    <Fork id=21 node=8 infork=39 branch=0 com_vars={old_tree,old_item,cmp,side,sub_side}>
+    <UniteNodes id=22 sel_node=8 tar_node=9 new_node=12 new_fork=5>
+    <Fork id=23 node=8 infork=7 branch=0 com_vars={side,sub_side}>
+    <Fork id=24 node=12 infork=15 port=GetSidedNodeData new_fork=6 new_nodes={13,14,15} com_vars={sub_side,old_tree,0,1}>
+    <Rename id=25 node=12 old=0 new=old_lt>
+    <Rename id=26 node=12 old=1 new=old_rt>
+    <Fork id=27 node=12 infork=17 branch=0 com_vars={sub_side,old_tree,old_lt}>
+    <Fork id=28 node=12 infork=36 port=IsNotNull new_fork=7 new_nodes={16,17} com_vars={old_lt}>
+    <Fork id=29 node=16 infork=40 port=InitLeaf branch=0 com_vars={old_lt,old_item,0}>
+    <Rename id=30 node=16 old=0 new=new_item>
+    <Fork id=31 node=16 infork=42 branch=0 com_vars={old_lt,old_item,new_item}>
+    <CloneFork id=32 sel_fork=6 tar_node=16 n_new_nodes=3 n_new_forks=1 oldnew_pairs={13,18,14,19,15,20,6,8}>
+    <Fork id=33 node=18 infork=46 branch=0 com_vars={old_lt,new_item,old_rt}>
+    <Fork id=34 node=20 infork=48 branch=0 com_vars={old_lt,new_item,old_rt}>
+    <Inconsistency id=35 node=19 infork=43 branches={0,1} ind_vars={old_lt,old_tree} dst_vars={{old_lt,old_tree},{old_rt,old_lt,old_tree}}>
+    <DelTree id=36 node=19>
+    <Fork id=37 node=12 infork=50 branch=0 com_vars={old_tree,sub_side,old_lt,cmp}>
+    <Fork id=38 node=12 infork=51 branch=0 com_vars={old_tree,sub_side,old_rt,cmp}>
+    <Fork id=39 node=16 infork=54 branch=0 com_vars={old_lt,old_item,new_item,new_item,cmp}>
+    <Fork id=40 node=16 infork=56 branch=0 com_vars={old_item,new_item,cmp}>
+    <Fork id=41 node=16 infork=24 new_fork=9 new_nodes={21,22} com_vars={new_item,old_tree,cmp,sub_side,0}>
+    <Fork id=42 node=22 infork=61 branch=0 com_vars={new_item,0,cmp}>
+    <Fork id=43 node=22 infork=62 branch=0 com_vars={old_lt,old_item,new_item,sub_side}>
+    <Fork id=44 node=22 infork=63 branch=0 com_vars={old_lt,old_item,new_item,sub_side}>
+    <Fork id=45 node=22 infork=64 new_fork=10 new_nodes={23,24,25} com_vars={new_item,0,cmp,sub_side,1}>
+    <Fork id=46 node=23 infork=68 branch=0 com_vars={old_item,new_item,0,cmp}>
+    <Fork id=47 node=23 infork=69 branch=0 com_vars={0,old_item,old_tree,cmp,sub_side}>
+    <Inconsistency id=48 node=23 infork=25 branches={0,1} ind_vars={0,old_tree,cmp,sub_side} dst_vars={{0,old_tree,cmp,sub_side},{0,old_tree,cmp,sub_side}}>
+    <DelTree id=49 node=23>
+    <Fork id=50 node=24 infork=72 branch=0 com_vars={new_item,sub_side,old_lt,1}>
+    <Fork id=51 node=25 infork=73 branch=0 com_vars={new_item,sub_side,old_lt,1}>
+    <Inconsistency id=52 node=22 infork=64 branches={1,2} ind_vars={new_item,0,cmp,sub_side} dst_vars={{new_item,0,sub_side,old_lt,cmp},{new_item,0,sub_side,old_lt,cmp}}>
+    <DelTree id=53 node=22>
+    <Fork id=54 node=18 infork=75 port=RenodeLt branch=0 com_vars={old_tree,new_item,old_rt,cmp,sub_side,0}>
+    <Rename id=55 node=18 old=0 new=new_tree>
+    <Fork id=56 node=20 infork=74 port=RenodeEq branch=0 com_vars={old_tree,new_item,old_rt,cmp,sub_side,0}>
+    <Rename id=57 node=20 old=0 new=new_tree>
+    <Fork id=58 node=18 infork=48 branch=0 com_vars={old_lt,old_tree,new_item}>
+    <Fork id=59 node=18 infork=77 branch=0 com_vars={old_tree,new_item,new_tree}>
+    <Fork id=60 node=20 infork=77 branch=0 com_vars={new_item,old_rt,old_tree}>
+    <Fork id=61 node=20 infork=48 branch=0 com_vars={new_item,old_tree,new_tree}>
+    <Fork id=62 node=21 infork=56 branch=0 com_vars={old_tree,new_tree,cmp}>
+    <Fork id=63 node=21 infork=33 new_fork=11 new_nodes={26,27} com_vars={old_tree,old_item,cmp}>
+    <Fork id=64 node=26 infork=64 new_fork=12 new_nodes={28,29,30} com_vars={old_tree,old_item,cmp,sub_side,0}>
+    <Fork id=65 node=29 infork=72 branch=0 com_vars={old_tree,sub_side,old_lt,0}>
+    <Fork id=66 node=30 infork=73 branch=0 com_vars={old_tree,sub_side,old_rt,0}>
+    <Fork id=67 node=28 infork=58 branch=0 com_vars={old_tree,old_item,cmp}>
+    <Inconsistency id=68 node=28 infork=21 branches={0,2} ind_vars={old_tree,old_item,cmp,sub_side} dst_vars={{old_tree,old_item,cmp,sub_side},{old_item,old_tree,cmp,sub_side}}>
+    <DelTree id=69 node=28>
+    <Fork id=70 node=29 infork=53 branch=0 com_vars={old_lt,old_item,new_item,new_item}>
+    <Fork id=71 node=29 infork=80 branch=0 com_vars={old_lt,old_item,cmp}>
+    <Inconsistency id=72 node=29 infork=33 branches={0,1} ind_vars={old_lt,old_item,cmp} dst_vars={{old_lt,old_item,cmp},{old_lt,old_item,cmp}}>
+    <DelTree id=73 node=29>
+    <Fork id=74 node=30 infork=82 branch=0 com_vars={old_tree,old_rt,old_item,cmp,sub_side}>
+    <Inconsistency id=75 node=30 infork=21 branches={1,2} ind_vars={old_tree,old_item,cmp,sub_side} dst_vars={{old_tree,old_item,cmp,sub_side},{old_item,old_tree,cmp,sub_side}}>
+    <DelTree id=76 node=30>
+    <Fork id=77 node=27 infork=12 branch=0 com_vars={new_tree,cmp}>
+    <Fork id=78 node=27 infork=10 branch=0 com_vars={new_tree}>
+    <Fork id=79 node=27 infork=52 branch=0 com_vars={old_lt,old_item,new_item,new_item}>
+    <Fork id=80 node=27 infork=65 branch=0 com_vars={new_tree,new_item,sub_side,new_item}>
+    <Fork id=81 node=27 infork=78 new_fork=13 new_nodes={31,32,33} com_vars={old_tree,old_item,new_tree,new_item,cmp,0}>
+    <Fork id=82 node=32 infork=64 new_fork=14 new_nodes={34,35,36} com_vars={old_tree,0,cmp,sub_side,1}>
+    <Fork id=83 node=34 infork=58 branch=0 com_vars={old_tree,0,cmp}>
+    <Fork id=84 node=34 infork=68 branch=0 com_vars={0,old_tree,new_tree,cmp}>
+    <Fork id=85 node=34 infork=35 branch=0 com_vars={new_tree,new_tree,0,cmp}>
+    <Fork id=86 node=32 infork=61 branch=0 com_vars={old_tree,0,cmp}>
+    <Inconsistency id=87 node=34 infork=33 branches={0,1} ind_vars={new_tree,0,cmp} dst_vars={{new_tree,0,cmp},{new_tree,0,cmp}}>
+    <Fork id=88 node=35 infork=72 branch=0 com_vars={old_tree,sub_side,old_lt,1}>
+    <Fork id=89 node=36 infork=73 branch=0 com_vars={old_tree,sub_side,old_rt,1}>
+    <Fork id=90 node=35 infork=80 branch=0 com_vars={old_lt,0,cmp}>
+    <Fork id=91 node=35 infork=12 branch=0 com_vars={old_lt,cmp}>
+    <Inconsistency id=92 node=35 infork=36 branches={0,1} ind_vars={old_lt} dst_vars={{old_lt},{old_lt}}>
+    <Fork id=93 node=36 infork=66 branch=0 com_vars={new_tree,0,sub_side,old_rt}>
+    <Inconsistency id=94 node=36 infork=33 branches={0,1} ind_vars={new_tree,0,cmp} dst_vars={{new_tree,0,cmp},{new_tree,0,cmp}}>
+    <DelTree id=95 node=32>
+    <Fork id=96 node=33 infork=64 new_fork=15 new_nodes={37,38,39} com_vars={new_tree,0,cmp,sub_side,1}>
+    <Fork id=97 node=37 infork=67 branch=0 com_vars={old_tree,new_tree,0,cmp}>
+    <Fork id=98 node=37 infork=35 branch=0 com_vars={old_tree,old_tree,0,cmp}>
+    <Fork id=99 node=33 infork=61 branch=0 com_vars={new_tree,0,cmp}>
+    <Inconsistency id=100 node=37 infork=33 branches={0,1} ind_vars={old_tree,0,cmp} dst_vars={{old_tree,0,cmp},{old_tree,0,cmp}}>
+    <Fork id=101 node=38 infork=72 branch=0 com_vars={new_tree,sub_side,new_item,1}>
+    <Fork id=102 node=39 infork=73 branch=0 com_vars={new_tree,sub_side,old_rt,1}>
+    <Fork id=103 node=39 infork=66 branch=0 com_vars={old_tree,0,sub_side,old_rt}>
+    <Inconsistency id=104 node=39 infork=33 branches={0,1} ind_vars={old_tree,0,cmp} dst_vars={{old_tree,0,cmp},{old_tree,0,cmp}}>
+    <Fork id=105 node=38 infork=64 new_fork=16 new_nodes={40,41,42} com_vars={new_item,0,cmp,sub_side,1}>
+    <Fork id=106 node=38 infork=63 branch=0 com_vars={old_lt,old_item,new_item,sub_side}>
+    <Fork id=107 node=38 infork=62 branch=0 com_vars={old_lt,old_item,new_item,sub_side}>
+    <Fork id=108 node=41 infork=72 branch=0 com_vars={new_item,sub_side,1,old_lt}>
+    <Fork id=109 node=42 infork=73 branch=0 com_vars={new_item,sub_side,1,old_lt}>
+    <Inconsistency id=110 node=42 infork=64 branches={1,2} ind_vars={new_item,0,cmp,sub_side} dst_vars={{new_item,0,sub_side,old_lt,cmp},{new_item,0,sub_side,old_lt,cmp}}>
+    <DelTree id=111 node=42>
+    <Inconsistency id=112 node=41 infork=64 branches={1,2} ind_vars={new_item,0,cmp,sub_side} dst_vars={{new_item,0,sub_side,old_lt,cmp},{new_item,0,sub_side,old_lt,cmp}}>
+    <DelTree id=113 node=41>
+    <Fork id=114 node=40 infork=67 branch=0 com_vars={old_item,new_item,0,cmp}>
+    <Inconsistency id=115 node=40 infork=34 branches={0,1} ind_vars={old_item,0,cmp} dst_vars={{old_item,0,cmp},{old_item,0,cmp}}>
+    <DelTree id=116 node=33>
+    <CloneFork id=117 sel_fork=1 tar_node=20 n_new_nodes=2 n_new_forks=1 oldnew_pairs={3,43,4,44,1,17}>
+    <DelTree id=118 node=44>
+    <CloneFork id=119 sel_fork=2 tar_node=18 n_new_nodes=2 n_new_forks=1 oldnew_pairs={5,45,6,46,2,18}>
+    <DelTree id=120 node=46>
+    <DelPredicate id=121 node=31 contain(new_tree, new_tree)>
+    <DelPredicate id=122 node=31 contain(new_item, new_item)>
+    <DelPredicate id=123 node=31 contain(new_tree, new_item)>
+    <DelPredicate id=124 node=31 containno(old_tree, old_item)>
+    <DelPredicate id=125 node=31 erase_insert(old_lt, old_item, new_item, new_item)>
+    <DelPredicate id=126 node=31 less_tree_node_cmp_side(new_item, old_tree, cmp, sub_side)>
+    <DelPredicate id=127 node=31 lt(new_tree, sub_side) = new_item>
+    <DelPredicate id=128 node=31 next_depth(old_lt, new_item)>
+    <DelPredicate id=129 node=31 next_depth(old_rt, old_tree)>
+    <DelPredicate id=130 node=31 next_depth(new_item, new_tree)>
+    <DelPredicate id=131 node=31 node(new_tree)>
+    <DelPredicate id=132 node=31 node_cmp(new_item) = cmp>
+    <DelPredicate id=133 node=31 node_cmp(new_tree) = cmp>
+    <DelPredicate id=134 node=31 rt(new_tree, sub_side) = old_rt>
+    <DelPredicate id=135 node=31 same_cmp(old_item, new_item, cmp)>
+    <DelPredicate id=136 node=31 same_cmp(old_tree, new_tree, cmp)>
+    <DelPredicate id=137 node=45 next_depth(old_lt, old_tree)>
+    <DelPredicate id=138 node=45 next_depth(old_rt, new_item)>
+    <DelPredicate id=139 node=45 same_depth(old_tree, new_item)>
+    <DelPredicate id=140 node=45 same_depth(old_lt, old_rt)>
+    <DelPredicate id=141 node=45 same_depth(old_rt, old_lt)>
+    <DelPredicate id=142 node=43 next_depth(old_lt, old_rt)>
+    <DelPredicate id=143 node=43 next_depth(new_item, old_tree)>
+    <DelPredicate id=144 node=43 same_depth(new_item, old_rt)>
+    <Fork id=145 node=17 infork=10 branch=0 com_vars={old_lt}>
+    <Fork id=146 node=17 infork=65 branch=0 com_vars={old_tree,old_lt,sub_side,old_lt}>
+    <Fork id=147 node=17 infork=61 branch=0 com_vars={old_tree,old_lt,cmp}>
+    <Fork id=148 node=17 infork=22 port=Insert new_fork=19 new_nodes={47,48,49} com_vars={old_lt,old_item,cmp,sub_side,0,1}>
+    <MoveNode id=149 sel_node=47 tar_fork=3>
+    <Fork id=150 node=47 infork=65 branch=0 com_vars={old_tree,old_item,sub_side,old_lt}>
+    <CloneFork id=151 sel_fork=0 tar_node=47 n_new_nodes=2 n_new_forks=1 oldnew_pairs={1,50,2,51,0,20}>
+    <DelTree id=152 node=51>
+    <UniteNodes id=153 sel_node=50 tar_node=10 new_node=52 new_fork=21>
+    <DelPredicate id=154 node=50 contain(old_lt, old_lt)>
+    <DelPredicate id=155 node=50 contain(old_tree, old_lt)>
+    <DelPredicate id=156 node=50 less_node_tree_cmp_side(old_tree, old_rt, cmp, sub_side)>
+    <DelPredicate id=157 node=50 less_tree_node_cmp_side(old_lt, old_tree, cmp, sub_side)>
+    <DelPredicate id=158 node=50 node(old_lt)>
+    <DelPredicate id=159 node=50 node_cmp(old_lt) = cmp>
+    <DelPredicate id=160 node=50 tree(old_lt)>
+    <Rename id=161 node=17 old=0 new=mid_lt>
+    <Rename id=162 node=17 old=1 new=new_item>
+    <CloneFork id=163 sel_fork=6 tar_node=49 n_new_nodes=3 n_new_forks=1 oldnew_pairs={13,53,14,54,15,55,6,22}>
+    <Fork id=164 node=53 infork=46 branch=0 com_vars={old_lt,mid_lt,old_rt}>
+    <Fork id=165 node=55 infork=48 branch=0 com_vars={old_lt,mid_lt,old_rt}>
+    <MoveNode id=166 sel_node=54 tar_fork=19>
+    <UniteNodes id=167 sel_node=48 tar_node=49 new_node=62 new_fork=27>
+    <MoveNode id=168 sel_node=62 tar_fork=19>
+    <Fork id=169 node=17 infork=55 branch=0 com_vars={old_lt,old_item,mid_lt,new_item,cmp}>
+    <Fork id=170 node=17 infork=24 new_fork=28 new_nodes={63,64} com_vars={mid_lt,old_tree,cmp,sub_side,0}>
+    <Fork id=171 node=64 infork=85 new_fork=29 new_nodes={65,66} com_vars={old_lt,old_item,mid_lt,new_item,0,cmp}>
+    <Inconsistency id=172 node=65 infork=24 branches={0,1} ind_vars={old_lt,old_tree,cmp,sub_side} dst_vars={{sub_side,old_tree,old_lt,cmp},{old_lt,old_tree,cmp,sub_side,0}}>
+    <DelTree id=173 node=65>
+    <Fork id=174 node=66 infork=58 branch=0 com_vars={new_item,0,cmp}>
+    <Fork id=175 node=66 infork=54 branch=0 com_vars={old_lt,old_item,mid_lt,new_item,cmp}>
+    <Fork id=176 node=66 infork=67 branch=0 com_vars={old_item,new_item,0,cmp}>
+    <Fork id=177 node=66 infork=58 branch=0 com_vars={old_item,0,cmp}>
+    <Fork id=178 node=66 infork=69 branch=0 com_vars={0,old_item,old_tree,cmp,sub_side}>
+    <Fork id=179 node=66 infork=61 branch=0 com_vars={mid_lt,0,cmp}>
+    <Inconsistency id=180 node=66 infork=25 branches={0,1} ind_vars={0,old_tree,cmp,sub_side} dst_vars={{0,old_tree,cmp,sub_side},{0,old_tree,cmp,sub_side}}>
+    <DelTree id=181 node=66>
+    <CloneFork id=182 sel_fork=6 tar_node=48 n_new_nodes=3 n_new_forks=1 oldnew_pairs={13,67,14,68,15,69,6,30}>
+    <Fork id=183 node=67 infork=45 branch=0 com_vars={old_rt,old_lt,mid_lt}>
+    <Fork id=184 node=67 infork=44 branch=0 com_vars={old_rt,mid_lt}>
+    <Fork id=185 node=68 infork=47 branch=0 com_vars={old_rt,old_lt,mid_lt}>
+    <Fork id=186 node=69 infork=46 branch=0 com_vars={old_lt,old_rt,mid_lt}>
+    <Fork id=187 node=69 infork=76 port=RenodeRt branch=0 com_vars={old_tree,mid_lt,old_rt,cmp,sub_side,0}>
+    <Rename id=188 node=69 old=0 new=new_tree>
+    <Fork id=189 node=68 infork=75 port=RenodeLt branch=0 com_vars={old_tree,mid_lt,old_rt,cmp,sub_side,0}>
+    <Rename id=190 node=68 old=0 new=new_tree>
+    <Fork id=191 node=67 infork=74 port=RenodeEq branch=0 com_vars={old_tree,mid_lt,old_rt,cmp,sub_side,0}>
+    <Rename id=192 node=67 old=0 new=new_tree>
+    <Fork id=193 node=67 infork=46 branch=0 com_vars={mid_lt,new_tree,old_rt}>
+    <Fork id=194 node=67 infork=48 branch=0 com_vars={old_rt,old_tree,new_tree}>
+    <Fork id=195 node=68 infork=77 branch=0 com_vars={old_lt,mid_lt,new_tree}>
+    <Fork id=196 node=68 infork=48 branch=0 com_vars={old_lt,old_tree,new_tree}>
+    <Fork id=197 node=69 infork=48 branch=0 com_vars={old_rt,old_tree,new_tree}>
+    <Fork id=198 node=53 infork=75 port=RenodeLt branch=0 com_vars={old_tree,mid_lt,old_rt,cmp,sub_side,0}>
+    <Rename id=199 node=53 old=0 new=new_tree>
+    <Fork id=200 node=55 infork=74 port=RenodeEq branch=0 com_vars={old_tree,mid_lt,old_rt,cmp,sub_side,0}>
+    <Rename id=201 node=55 old=0 new=new_tree>
+    <Fork id=202 node=55 infork=77 branch=0 com_vars={mid_lt,old_rt,old_tree}>
+    <Fork id=203 node=55 infork=48 branch=0 com_vars={mid_lt,old_tree,new_tree}>
+    <Fork id=204 node=53 infork=48 branch=0 com_vars={old_lt,mid_lt,old_tree}>
+    <Fork id=205 node=53 infork=46 branch=0 com_vars={mid_lt,new_tree,old_tree}>
+    <MoveNode id=206 sel_node=53 tar_fork=27>
+    <UniteNodes id=207 sel_node=48 tar_node=55 new_node=70 new_fork=31>
+    <CloneFork id=208 sel_fork=1 tar_node=70 n_new_nodes=2 n_new_forks=1 oldnew_pairs={3,71,4,72,1,32}>
+    <Fork id=209 node=63 infork=52 branch=0 com_vars={old_lt,old_item,mid_lt,new_item}>
+    <Fork id=210 node=63 infork=61 branch=0 com_vars={mid_lt,new_item,cmp}>
+    <Fork id=211 node=63 infork=33 new_fork=33 new_nodes={73,74} com_vars={old_tree,new_item,cmp}>
+    <Fork id=212 node=73 infork=64 new_fork=34 new_nodes={75,76,77} com_vars={old_tree,new_item,cmp,sub_side,0}>
+    <Fork id=213 node=73 infork=59 branch=0 com_vars={old_lt,old_item,mid_lt,new_item,cmp}>
+    <Fork id=214 node=73 infork=58 branch=0 com_vars={old_item,new_item,cmp}>
+    <Fork id=215 node=73 infork=69 branch=0 com_vars={new_item,old_item,old_tree,cmp,sub_side}>
+    <Fork id=216 node=75 infork=58 branch=0 com_vars={old_tree,new_item,cmp}>
+    <Inconsistency id=217 node=75 infork=21 branches={0,2} ind_vars={old_tree,new_item,cmp,sub_side} dst_vars={{old_tree,new_item,cmp,sub_side},{new_item,old_tree,cmp,sub_side}}>
+    <DelTree id=218 node=75>
+    <Fork id=219 node=76 infork=72 branch=0 com_vars={old_tree,sub_side,old_lt,0}>
+    <Fork id=220 node=77 infork=73 branch=0 com_vars={old_tree,sub_side,old_rt,0}>
+    <Fork id=221 node=76 infork=53 branch=0 com_vars={old_lt,old_item,mid_lt,new_item}>
+    <Fork id=222 node=73 infork=80 branch=0 com_vars={0,new_item,cmp}>
+    <Fork id=223 node=73 infork=35 branch=0 com_vars={0,new_item,old_item,cmp}>
+    <Inconsistency id=224 node=76 infork=33 branches={0,1} ind_vars={old_lt,old_item,cmp} dst_vars={{old_lt,old_item,cmp},{old_lt,old_item,cmp}}>
+    <DelTree id=225 node=76>
+    <Fork id=226 node=77 infork=82 branch=0 com_vars={old_tree,old_rt,old_item,cmp,sub_side}>
+    <Inconsistency id=227 node=77 infork=21 branches={1,2} ind_vars={old_tree,old_item,cmp,sub_side} dst_vars={{old_tree,old_item,cmp,sub_side},{old_item,old_tree,cmp,sub_side}}>
+    <DelTree id=228 node=77>
+    <Fork id=229 node=74 infork=33 new_fork=35 new_nodes={78,79} com_vars={old_tree,old_item,cmp}>
+    <Fork id=230 node=74 infork=59 branch=0 com_vars={old_lt,old_item,mid_lt,new_item,cmp}>
+    <Fork id=231 node=78 infork=35 branch=0 com_vars={old_tree,old_item,new_item,cmp}>
+    <Inconsistency id=232 node=78 infork=33 branches={0,1} ind_vars={old_tree,new_item,cmp} dst_vars={{old_tree,new_item,cmp},{old_tree,new_item,cmp}}>
+    <DelTree id=233 node=78>
+    <Fork id=234 node=62 infork=65 branch=0 com_vars={new_tree,new_item,sub_side,mid_lt}>
+    <Fork id=235 node=62 infork=78 new_fork=36 new_nodes={80,81,82} com_vars={old_tree,old_item,new_tree,new_item,cmp,0}>
+    <Fork id=236 node=81 infork=64 new_fork=37 new_nodes={83,84,85} com_vars={old_tree,0,cmp,sub_side,1}>
+    <Fork id=237 node=84 infork=72 branch=0 com_vars={old_tree,sub_side,old_lt,1}>
+    <Fork id=238 node=85 infork=73 branch=0 com_vars={old_tree,sub_side,old_rt,1}>
+    <Fork id=239 node=83 infork=58 branch=0 com_vars={old_tree,0,cmp}>
+    <Fork id=240 node=83 infork=67 branch=0 com_vars={0,old_tree,new_tree,cmp}>
+    <Fork id=241 node=62 infork=56 branch=0 com_vars={old_tree,new_tree,cmp}>
+    <Fork id=242 node=62 infork=12 branch=0 com_vars={new_tree,cmp}>
+    <Fork id=243 node=62 infork=10 branch=0 com_vars={new_tree}>
+    <Fork id=244 node=83 infork=58 branch=0 com_vars={0,new_tree,cmp}>
+    <Fork id=245 node=83 infork=35 branch=0 com_vars={new_tree,new_tree,0,cmp}>
+    <Fork id=246 node=81 infork=61 branch=0 com_vars={old_tree,0,cmp}>
+    <Inconsistency id=247 node=83 infork=33 branches={0,1} ind_vars={new_tree,0,cmp} dst_vars={{new_tree,0,cmp},{new_tree,0,cmp}}>
+    <DelTree id=248 node=83>
+    <Fork id=249 node=85 infork=66 branch=0 com_vars={new_tree,0,sub_side,old_rt}>
+    <Fork id=250 node=84 infork=83 branch=0 com_vars={old_lt,old_item,mid_lt,new_item,0}>
+    <Fork id=251 node=84 infork=65 branch=0 com_vars={new_tree,0,sub_side,mid_lt}>
+    <Inconsistency id=252 node=81 infork=33 branches={0,1} ind_vars={new_tree,0,cmp} dst_vars={{new_tree,0,cmp},{new_tree,0,cmp}}>
+    <DelTree id=253 node=81>
+    <Fork id=254 node=82 infork=61 branch=0 com_vars={new_tree,0,cmp}>
+    <Fork id=255 node=82 infork=64 new_fork=38 new_nodes={86,87,88} com_vars={new_tree,0,cmp,sub_side,1}>
+    <Fork id=256 node=87 infork=72 branch=0 com_vars={new_tree,sub_side,mid_lt,1}>
+    <Fork id=257 node=88 infork=73 branch=0 com_vars={new_tree,sub_side,old_rt,1}>
+    <Fork id=258 node=88 infork=66 branch=0 com_vars={old_tree,0,sub_side,old_rt}>
+    <Fork id=259 node=87 infork=85 new_fork=39 new_nodes={89,90} com_vars={old_lt,old_item,mid_lt,new_item,0,cmp}>
+    <Fork id=260 node=89 infork=65 branch=0 com_vars={old_tree,0,sub_side,old_lt}>
+    <Fork id=261 node=90 infork=68 branch=0 com_vars={old_item,new_item,0,cmp}>
+    <Fork id=262 node=90 infork=58 branch=0 com_vars={0,old_item,cmp}>
+    <Inconsistency id=263 node=90 infork=34 branches={0,1} ind_vars={old_item,0,cmp} dst_vars={{old_item,0,cmp},{old_item,0,cmp}}>
+    <DelTree id=264 node=90>
+    <Fork id=265 node=86 infork=67 branch=0 com_vars={old_tree,new_tree,0,cmp}>
+    <Fork id=266 node=86 infork=35 branch=0 com_vars={old_tree,old_tree,0,cmp}>
+    <Inconsistency id=267 node=82 infork=33 branches={0,1} ind_vars={old_tree,0,cmp} dst_vars={{old_tree,0,cmp},{old_tree,0,cmp}}>
+    <DelTree id=268 node=82>
+    <DelTree id=269 node=72>
+    <CloneFork id=270 sel_fork=2 tar_node=53 n_new_nodes=2 n_new_forks=1 oldnew_pairs={5,91,6,92,2,40}>
+    <DelTree id=271 node=92>
+    <Fork id=272 node=54 infork=12 branch=0 com_vars={mid_lt,cmp}>
+    <Fork id=273 node=54 infork=15 port=GetSidedNodeData new_fork=41 new_nodes={93,94,95} com_vars={sub_side,mid_lt,0,1}>
+    <Rename id=274 node=54 old=0 new=mid_ll>
+    <Rename id=275 node=54 old=1 new=mid_lr>
+    <Fork id=276 node=93 infork=49 branch=0 com_vars={mid_lr,old_lt,mid_lt}>
+    <Fork id=277 node=93 infork=44 branch=0 com_vars={mid_lr,old_lt}>
+    <Fork id=278 node=93 infork=47 branch=0 com_vars={old_rt,old_lt,mid_lr}>
+    <Fork id=279 node=94 infork=49 branch=0 com_vars={mid_ll,old_lt,mid_lt}>
+    <Fork id=280 node=94 infork=47 branch=0 com_vars={mid_lr,mid_ll,old_lt}>
+    <Fork id=281 node=94 infork=49 branch=0 com_vars={mid_lr,old_rt,old_lt}>
+    <Fork id=282 node=95 infork=49 branch=0 com_vars={mid_lr,old_lt,mid_lt}>
+    <Fork id=283 node=95 infork=44 branch=0 com_vars={mid_lr,old_lt}>
+    <Fork id=284 node=95 infork=47 branch=0 com_vars={old_rt,old_lt,mid_lr}>
+    <UniteNodes id=285 sel_node=93 tar_node=94 new_node=96 new_fork=42>
+    <Fork id=286 node=54 infork=50 branch=0 com_vars={mid_lt,sub_side,mid_ll,cmp}>
+    <Fork id=287 node=54 infork=19 branch=0 com_vars={sub_side,mid_lt,mid_lr}>
+    <Fork id=288 node=95 infork=36 new_fork=45 new_nodes={101,102} com_vars={mid_lr}>
+    <Inconsistency id=289 node=101 infork=43 branches={0,1} ind_vars={mid_lr,mid_lt} dst_vars={{mid_lr,mid_lt},{mid_ll,mid_lr,mid_lt}}>
+    <DelTree id=290 node=101>
+    <Fork id=291 node=93 infork=36 new_fork=46 new_nodes={103,104} com_vars={mid_lr}>
+    <Inconsistency id=292 node=103 infork=43 branches={0,1} ind_vars={mid_lr,mid_lt} dst_vars={{mid_lr,mid_lt},{old_rt,mid_lr,mid_lt}}>
+    <DelTree id=293 node=103>
+    <Fork id=294 node=94 infork=36 new_fork=47 new_nodes={105,106} com_vars={mid_lr}>
+    <Fork id=295 node=102 infork=10 branch=0 com_vars={mid_lr}>
+    <Fork id=296 node=102 infork=66 branch=0 com_vars={mid_lt,mid_lr,sub_side,mid_lr}>
+    <Fork id=297 node=102 infork=61 branch=0 com_vars={mid_lt,mid_lr,cmp}>
+    <Fork id=298 node=102 infork=24 new_fork=48 new_nodes={107,108} com_vars={mid_lr,old_tree,cmp,sub_side,0}>
+    <Fork id=299 node=108 infork=66 branch=0 com_vars={mid_lt,0,sub_side,mid_lr}>
+    <Inconsistency id=300 node=108 infork=24 branches={0,1} ind_vars={mid_lt,old_tree,cmp,sub_side} dst_vars={{sub_side,old_tree,mid_lt,cmp},{mid_lt,old_tree,cmp,sub_side,0}}>
+    <DelTree id=301 node=108>
+    <Fork id=302 node=104 infork=10 branch=0 com_vars={mid_lr}>
+    <Fork id=303 node=104 infork=66 branch=0 com_vars={mid_lt,mid_lr,sub_side,mid_lr}>
+    <Fork id=304 node=104 infork=61 branch=0 com_vars={mid_lt,mid_lr,cmp}>
+    <Fork id=305 node=104 infork=24 new_fork=49 new_nodes={109,110} com_vars={mid_lr,old_tree,cmp,sub_side,0}>
+    <Fork id=306 node=110 infork=66 branch=0 com_vars={mid_lt,0,sub_side,mid_lr}>
+    <Inconsistency id=307 node=110 infork=24 branches={0,1} ind_vars={mid_lt,old_tree,cmp,sub_side} dst_vars={{sub_side,old_tree,mid_lt,cmp},{mid_lt,old_tree,cmp,sub_side,0}}>
+    <DelTree id=308 node=110>
+    <Fork id=309 node=106 infork=10 branch=0 com_vars={mid_lr}>
+    <Fork id=310 node=106 infork=66 branch=0 com_vars={mid_lt,mid_lr,sub_side,mid_lr}>
+    <Fork id=311 node=106 infork=61 branch=0 com_vars={mid_lt,mid_lr,cmp}>
+    <Fork id=312 node=106 infork=24 new_fork=50 new_nodes={111,112} com_vars={mid_lr,old_tree,cmp,sub_side,0}>
+    <Fork id=313 node=112 infork=66 branch=0 com_vars={mid_lt,0,sub_side,mid_lr}>
+    <Inconsistency id=314 node=112 infork=24 branches={0,1} ind_vars={mid_lt,old_tree,cmp,sub_side} dst_vars={{sub_side,old_tree,mid_lt,cmp},{mid_lt,old_tree,cmp,sub_side,0}}>
+    <DelTree id=315 node=112>
+    <Fork id=316 node=105 infork=87 branch=0 com_vars={mid_lr,old_tree,cmp,sub_side}>
+    <Fork id=317 node=109 infork=75 port=RenodeLt branch=0 com_vars={old_tree,mid_lr,old_rt,cmp,sub_side,0}>
+    <Rename id=318 node=109 old=0 new=new_rt>
+    <Fork id=319 node=94 infork=74 port=RenodeEq branch=0 com_vars={old_tree,mid_lr,old_rt,cmp,sub_side,1}>
+    <Rename id=320 node=94 old=1 new=new_rt>
+    <DelTree id=321 fork=47>
+    <Fork id=322 node=107 infork=15 port=GetSidedNodeData new_fork=51 new_nodes={113,114,115} com_vars={sub_side,mid_lr,0,1}>
+    <Rename id=323 node=107 old=0 new=mid_lrl>
+    <Rename id=324 node=107 old=1 new=mid_rlr>
+    <Fork id=325 node=109 infork=46 branch=0 com_vars={mid_lr,new_rt,mid_ll}>
+    <Fork id=326 node=94 infork=48 branch=0 com_vars={mid_lr,mid_ll,new_rt}>
+    <Fork id=327 node=96 infork=56 branch=0 com_vars={old_tree,new_rt,cmp}>
+    <Fork id=328 node=96 infork=23 new_fork=52 new_nodes={116,117} com_vars={mid_lt,new_rt,cmp,sub_side,0}>
+    <Fork id=329 node=117 infork=64 new_fork=53 new_nodes={118,119,120} com_vars={new_rt,0,cmp,sub_side,1}>
+    <Fork id=330 node=119 infork=72 branch=0 com_vars={new_rt,sub_side,mid_lr,1}>
+    <Fork id=331 node=120 infork=73 branch=0 com_vars={new_rt,sub_side,old_rt,1}>
+    <Fork id=332 node=118 infork=68 branch=0 com_vars={old_tree,new_rt,0,cmp}>
+    <Fork id=333 node=119 infork=82 branch=0 com_vars={mid_lt,mid_lr,0,cmp,sub_side}>
+    <Fork id=334 node=117 infork=61 branch=0 com_vars={new_rt,0,cmp}>
+    <Fork id=335 node=120 infork=82 branch=0 com_vars={old_tree,old_rt,0,cmp,sub_side}>
+    <Inconsistency id=336 node=119 infork=25 branches={0,1} ind_vars={mid_lt,0,cmp,sub_side} dst_vars={{mid_lt,0,cmp,sub_side},{mid_lt,0,cmp,sub_side}}>
+    <DelTree id=337 node=119>
+    <Fork id=338 node=117 infork=10 branch=0 com_vars={mid_lt}>
+    <Fork id=339 node=117 infork=85 new_fork=54 new_nodes={121,122} com_vars={old_lt,old_item,mid_lt,new_item,mid_lt,cmp}>
+    <Fork id=340 node=121 infork=81 branch=0 com_vars={old_tree,old_lt,mid_lt,cmp,sub_side}>
+    <Fork id=341 node=122 infork=67 branch=0 com_vars={old_item,new_item,mid_lt,cmp}>
+    <Fork id=342 node=122 infork=58 branch=0 com_vars={old_item,mid_lt,cmp}>
+    <Fork id=343 node=122 infork=69 branch=0 com_vars={mid_lt,old_item,old_tree,cmp,sub_side}>
+    <Fork id=344 node=118 infork=70 branch=0 com_vars={0,old_tree,mid_lt,cmp,sub_side}>
+    <Fork id=345 node=120 infork=71 branch=0 com_vars={mid_lt,old_tree,0,cmp,sub_side}>
+    <Inconsistency id=346 node=117 infork=25 branches={0,1} ind_vars={mid_lt,0,cmp,sub_side} dst_vars={{mid_lt,0,cmp,sub_side},{mid_lt,0,cmp,sub_side}}>
+    <DelTree id=347 node=117>
+    <Fork id=348 node=109 infork=76 port=RenodeRt branch=0 com_vars={mid_lt,mid_ll,new_rt,cmp,sub_side,0}>
+    <Rename id=349 node=109 old=0 new=new_tree>
+    <Fork id=350 node=94 infork=74 port=RenodeEq branch=0 com_vars={mid_lt,mid_ll,new_rt,cmp,sub_side,0}>
+    <Rename id=351 node=94 old=0 new=new_tree>
+    <Fork id=352 node=116 infork=56 branch=0 com_vars={mid_lt,new_tree,cmp}>
+    <Fork id=353 node=116 infork=10 branch=0 com_vars={mid_lt}>
+    <Fork id=354 node=116 infork=64 new_fork=56 new_nodes={126,127,128} com_vars={mid_lt,new_item,cmp,sub_side,0}>
+    <Fork id=355 node=127 infork=72 branch=0 com_vars={mid_lt,sub_side,mid_ll,0}>
+    <Fork id=356 node=128 infork=73 branch=0 com_vars={mid_lt,sub_side,mid_lr,0}>
+    <Fork id=357 node=126 infork=58 branch=0 com_vars={mid_lt,new_tree,cmp}>
+    <Fork id=358 node=116 infork=12 branch=0 com_vars={new_tree,cmp}>
+    <Fork id=359 node=116 infork=10 branch=0 com_vars={new_tree}>
+    <Fork id=360 node=126 infork=35 branch=0 com_vars={new_tree,new_tree,mid_lt,cmp}>
+    <Fork id=361 node=126 infork=35 branch=0 com_vars={new_tree,mid_lt,new_item,cmp}>
+    <Fork id=362 node=127 infork=65 branch=0 com_vars={new_tree,new_item,sub_side,mid_ll}>
+    <Fork id=363 node=128 infork=65 branch=0 com_vars={new_rt,new_item,sub_side,mid_lr}>
+    <Fork id=364 node=128 infork=66 branch=0 com_vars={new_tree,new_item,sub_side,new_rt}>
+    <DelTree id=365 fork=56>
+    <Fork id=366 node=116 infork=78 new_fork=57 new_nodes={129,130,131} com_vars={old_tree,old_item,new_tree,new_item,cmp,0}>
+    <Fork id=367 node=130 infork=64 new_fork=58 new_nodes={132,133,134} com_vars={old_tree,0,cmp,sub_side,1}>
+    <Fork id=368 node=133 infork=72 branch=0 com_vars={old_tree,sub_side,old_lt,1}>
+    <Fork id=369 node=134 infork=73 branch=0 com_vars={old_tree,sub_side,old_rt,1}>
+    <Fork id=370 node=134 infork=66 branch=0 com_vars={new_rt,0,sub_side,old_rt}>
+    <Fork id=371 node=134 infork=66 branch=0 com_vars={new_tree,0,sub_side,new_rt}>
+    <Fork id=372 node=134 infork=61 branch=0 com_vars={old_tree,0,cmp}>
+    <Fork id=373 node=133 infork=83 branch=0 com_vars={old_lt,old_item,mid_lt,new_item,0}>
+    <Fork id=374 node=130 infork=61 branch=0 com_vars={old_tree,0,cmp}>
+    <Fork id=375 node=132 infork=58 branch=0 com_vars={old_tree,0,cmp}>
+    <Fork id=376 node=132 infork=68 branch=0 com_vars={0,old_tree,new_rt,cmp}>
+    <Fork id=377 node=132 infork=58 branch=0 com_vars={new_rt,0,cmp}>
+    <Fork id=378 node=132 infork=12 branch=0 com_vars={new_rt,cmp}>
+    <Fork id=379 node=132 infork=10 branch=0 com_vars={new_rt}>
+    <Fork id=380 node=132 infork=35 branch=0 com_vars={new_rt,new_rt,0,cmp}>
+    <Fork id=381 node=132 infork=66 branch=0 com_vars={new_tree,0,sub_side,new_rt}>
+    <Fork id=382 node=133 infork=64 new_fork=59 new_nodes={135,136,137} com_vars={mid_lt,0,cmp,sub_side,1}>
+    <Fork id=383 node=136 infork=72 branch=0 com_vars={mid_lt,sub_side,mid_ll,1}>
+    <Fork id=384 node=137 infork=73 branch=0 com_vars={mid_lt,sub_side,mid_lr,1}>
+    <Fork id=385 node=135 infork=58 branch=0 com_vars={mid_lt,0,cmp}>
+    <Fork id=386 node=135 infork=68 branch=0 com_vars={0,mid_lt,new_tree,cmp}>
+    <Fork id=387 node=135 infork=35 branch=0 com_vars={new_tree,new_tree,0,cmp}>
+    <Fork id=388 node=136 infork=65 branch=0 com_vars={new_tree,0,sub_side,mid_ll}>
+    <Fork id=389 node=137 infork=65 branch=0 com_vars={new_rt,0,sub_side,mid_lr}>
+    <Fork id=390 node=137 infork=66 branch=0 com_vars={new_tree,0,sub_side,new_rt}>
+    <Inconsistency id=391 node=130 infork=33 branches={0,1} ind_vars={new_tree,0,cmp} dst_vars={{new_tree,0,cmp},{new_tree,0,cmp}}>
+    <DelTree id=392 node=130>
+    <Fork id=393 node=131 infork=64 new_fork=60 new_nodes={138,139,140} com_vars={new_tree,0,cmp,sub_side,1}>
+    <Fork id=394 node=139 infork=72 branch=0 com_vars={new_tree,sub_side,mid_ll,1}>
+    <Fork id=395 node=140 infork=73 branch=0 com_vars={new_tree,sub_side,new_rt,1}>
+    <Fork id=396 node=138 infork=67 branch=0 com_vars={mid_lt,new_tree,0,cmp}>
+    <Fork id=397 node=138 infork=35 branch=0 com_vars={mid_lt,mid_lt,0,cmp}>
+    <Fork id=398 node=139 infork=65 branch=0 com_vars={mid_lt,0,sub_side,mid_ll}>
+    <Fork id=399 node=140 infork=64 new_fork=61 new_nodes={141,142,143} com_vars={new_rt,0,cmp,sub_side,1}>
+    <Fork id=400 node=142 infork=72 branch=0 com_vars={new_rt,sub_side,mid_lr,1}>
+    <Fork id=401 node=143 infork=73 branch=0 com_vars={new_rt,sub_side,old_rt,1}>
+    <Fork id=402 node=142 infork=66 branch=0 com_vars={mid_lt,0,sub_side,mid_lr}>
+    <Fork id=403 node=141 infork=68 branch=0 com_vars={old_tree,new_rt,0,cmp}>
+    <Fork id=404 node=141 infork=58 branch=0 com_vars={0,old_tree,cmp}>
+    <MoveNode id=405 sel_node=142 tar_fork=60>
+    <UniteNodes id=406 sel_node=142 tar_node=138 new_node=144 new_fork=62>
+    <UniteNodes id=407 sel_node=144 tar_node=139 new_node=145 new_fork=63>
+    <Fork id=408 node=141 infork=35 branch=0 com_vars={old_tree,old_tree,0,cmp}>
+    <Fork id=409 node=143 infork=66 branch=0 com_vars={old_tree,0,sub_side,old_rt}>
+    <Fork id=410 node=131 infork=61 branch=0 com_vars={new_tree,0,cmp}>
+    <Fork id=411 node=145 infork=85 new_fork=64 new_nodes={146,147} com_vars={old_lt,old_item,mid_lt,new_item,0,cmp}>
+    <Fork id=412 node=146 infork=65 branch=0 com_vars={old_tree,0,sub_side,old_lt}>
+    <Inconsistency id=413 node=146 infork=33 branches={0,1} ind_vars={old_tree,0,cmp} dst_vars={{old_tree,0,cmp},{old_tree,0,cmp}}>
+    <DelTree id=414 node=146>
+    <Inconsistency id=415 node=140 infork=33 branches={0,1} ind_vars={old_tree,0,cmp} dst_vars={{old_tree,0,cmp},{old_tree,0,cmp}}>
+    <DelTree id=416 node=140>
+    <DelTree id=417 fork=63>
+    <Fork id=418 node=147 infork=67 branch=0 com_vars={old_item,new_item,0,cmp}>
+    <Inconsistency id=419 node=147 infork=34 branches={0,1} ind_vars={old_item,0,cmp} dst_vars={{old_item,0,cmp},{old_item,0,cmp}}>
+    <DelTree id=420 node=147>
+    <Fork id=421 node=109 infork=48 branch=0 com_vars={old_lt,old_tree,mid_lt}>
+    <Fork id=422 node=109 infork=46 branch=0 com_vars={old_lt,old_tree,mid_lr}>
+    <Fork id=423 node=109 infork=48 branch=0 com_vars={mid_lr,old_tree,new_rt}>
+    <Fork id=424 node=109 infork=77 branch=0 com_vars={old_tree,new_rt,new_tree}>
+    <CloneFork id=425 sel_fork=1 tar_node=94 n_new_nodes=2 n_new_forks=1 oldnew_pairs={3,148,4,149,1,65}>
+    <CloneFork id=426 sel_fork=2 tar_node=109 n_new_nodes=2 n_new_forks=1 oldnew_pairs={5,150,6,151,2,66}>
+    <DelTree id=427 node=151>
+    <Fork id=428 node=94 infork=46 branch=0 com_vars={mid_ll,new_tree,old_lt}>
+    <Fork id=429 node=94 infork=48 branch=0 com_vars={old_lt,old_tree,new_tree}>
+    <DelTree id=430 node=149>
+    <Rename id=431 node=107 old=mid_rlr new=mid_lrr>
+    <Fork id=432 node=113 infork=49 branch=0 com_vars={mid_lrr,old_rt,mid_lr}>
+    <Fork id=433 node=114 infork=49 branch=0 com_vars={mid_lrl,old_rt,mid_lr}>
+    <Fork id=434 node=114 infork=47 branch=0 com_vars={mid_lrr,mid_lrl,old_rt}>
+    <Fork id=435 node=115 infork=49 branch=0 com_vars={mid_lrr,old_rt,mid_lr}>
+    <Fork id=436 node=113 infork=49 branch=0 com_vars={mid_ll,mid_lrl,mid_lr}>
+    <Fork id=437 node=114 infork=49 branch=0 com_vars={mid_ll,mid_lrl,mid_lr}>
+    <Fork id=438 node=115 infork=49 branch=0 com_vars={mid_ll,mid_lrr,mid_lr}>
+    <Fork id=439 node=115 infork=44 branch=0 com_vars={mid_ll,mid_lrr}>
+    <Fork id=440 node=115 infork=47 branch=0 com_vars={mid_lrl,mid_lrr,mid_ll}>
+    <Fork id=441 node=107 infork=18 branch=0 com_vars={sub_side,mid_lr,mid_lrl}>
+    <Fork id=442 node=107 infork=20 branch=0 com_vars={sub_side,mid_lr,mid_lrr}>
+    <Fork id=443 node=107 infork=91 branch=0 com_vars={mid_lr,old_tree,cmp,sub_side,mid_lrr}>
+    <Fork id=444 node=107 infork=51 branch=0 com_vars={mid_lt,sub_side,mid_lr,cmp}>
+    <Fork id=445 node=107 infork=92 branch=0 com_vars={mid_lt,mid_lr,cmp,sub_side,mid_lrl}>
+    <Fork id=446 node=113 infork=74 port=RenodeEq branch=0 com_vars={old_tree,mid_lrr,old_rt,cmp,sub_side,0}>
+    <Rename id=447 node=113 old=0 new=new_rt>
+    <Fork id=448 node=113 infork=74 port=RenodeEq branch=0 com_vars={mid_lt,mid_ll,mid_lrl,cmp,sub_side,0}>
+    <Rename id=449 node=113 old=0 new=new_lt>
+    <Fork id=450 node=113 infork=46 branch=0 com_vars={mid_lrr,new_rt,mid_lrl}>
+    <Fork id=451 node=113 infork=46 branch=0 com_vars={mid_ll,new_lt,mid_lrl}>
+    <Fork id=452 node=113 infork=48 branch=0 com_vars={mid_lrl,new_lt,new_rt}>
+    <Fork id=453 node=114 infork=76 port=RenodeRt branch=0 com_vars={old_tree,mid_lrr,old_rt,cmp,sub_side,0}>
+    <Rename id=454 node=114 old=0 new=new_rt>
+    <Fork id=455 node=114 infork=74 port=RenodeEq branch=0 com_vars={mid_lt,mid_ll,mid_lrl,cmp,sub_side,0}>
+    <Rename id=456 node=114 old=0 new=new_lt>
+    <Fork id=457 node=114 infork=77 branch=0 com_vars={mid_lrl,old_rt,new_rt}>
+    <Fork id=458 node=114 infork=46 branch=0 com_vars={mid_ll,new_lt,mid_lrl}>
+    <Fork id=459 node=114 infork=48 branch=0 com_vars={mid_lrl,new_lt,new_rt}>
+    <Fork id=460 node=115 infork=74 port=RenodeEq branch=0 com_vars={old_tree,mid_lrr,old_rt,cmp,sub_side,0}>
+    <Rename id=461 node=115 old=0 new=new_rt>
+    <Fork id=462 node=115 infork=75 port=RenodeLt branch=0 com_vars={mid_lt,mid_ll,mid_lrl,cmp,sub_side,0}>
+    <Rename id=463 node=115 old=0 new=new_lt>
+    <Fork id=464 node=115 infork=46 branch=0 com_vars={mid_lrr,new_rt,mid_ll}>
+    <Fork id=465 node=115 infork=48 branch=0 com_vars={mid_ll,new_lt,new_rt}>
+    <Fork id=466 node=107 infork=56 branch=0 com_vars={mid_lt,new_lt,cmp}>
+    <Fork id=467 node=107 infork=56 branch=0 com_vars={old_tree,new_rt,cmp}>
+    <Fork id=468 node=107 infork=24 new_fork=67 new_nodes={152,153} com_vars={new_lt,mid_lr,cmp,sub_side,0}>
+    <Fork id=469 node=107 infork=23 new_fork=68 new_nodes={154,155} com_vars={new_rt,mid_lr,cmp,sub_side,1}>
+    <Fork id=470 node=153 infork=64 new_fork=69 new_nodes={156,157,158} com_vars={new_lt,0,cmp,sub_side,2}>
+    <Fork id=471 node=157 infork=72 branch=0 com_vars={new_lt,sub_side,mid_ll,2}>
+    <Fork id=472 node=158 infork=73 branch=0 com_vars={new_lt,sub_side,mid_lrl,2}>
+    <Fork id=473 node=157 infork=81 branch=0 com_vars={mid_lt,mid_ll,0,cmp,sub_side}>
+    <Fork id=474 node=157 infork=82 branch=0 com_vars={mid_lt,mid_lr,mid_lr,cmp,sub_side}>
+    <Fork id=475 node=157 infork=71 branch=0 com_vars={0,mid_lt,mid_lr,cmp,sub_side}>
+    <Fork id=476 node=153 infork=61 branch=0 com_vars={new_lt,0,cmp}>
+    <Fork id=477 node=158 infork=81 branch=0 com_vars={mid_lr,mid_lrl,0,cmp,sub_side}>
+    <Fork id=478 node=156 infork=68 branch=0 com_vars={mid_lt,new_lt,0,cmp}>
+    <Fork id=479 node=156 infork=67 branch=0 com_vars={mid_lt,new_lt,0,cmp}>
+    <Fork id=480 node=156 infork=82 branch=0 com_vars={mid_lt,mid_lr,mid_lr,cmp,sub_side}>
+    <Fork id=481 node=156 infork=69 branch=0 com_vars={0,mid_lt,mid_lr,cmp,sub_side}>
+    <Inconsistency id=482 node=153 infork=25 branches={0,1} ind_vars={0,mid_lr,cmp,sub_side} dst_vars={{0,mid_lr,cmp,sub_side},{0,mid_lr,cmp,sub_side}}>
+    <DelTree id=483 node=153>
+    <Fork id=484 node=155 infork=64 new_fork=70 new_nodes={159,160,161} com_vars={mid_lr,1,cmp,sub_side,0}>
+    <Fork id=485 node=160 infork=72 branch=0 com_vars={mid_lr,sub_side,mid_lrl,0}>
+    <Fork id=486 node=161 infork=73 branch=0 com_vars={mid_lr,sub_side,mid_lrr,0}>
+    <DelTree id=487 fork=68>
+    <Fork id=488 node=152 infork=23 new_fork=71 new_nodes={162,163} com_vars={mid_lr,new_rt,cmp,sub_side,0}>
+    <Fork id=489 node=163 infork=64 new_fork=72 new_nodes={164,165,166} com_vars={new_rt,0,cmp,sub_side,1}>
+    <Fork id=490 node=163 infork=61 branch=0 com_vars={new_rt,0,cmp}>
+    <Fork id=491 node=165 infork=72 branch=0 com_vars={new_rt,sub_side,mid_lrr,1}>
+    <Fork id=492 node=166 infork=73 branch=0 com_vars={new_rt,sub_side,old_rt,1}>
+    <Fork id=493 node=165 infork=82 branch=0 com_vars={mid_lr,mid_lrr,0,cmp,sub_side}>
+    <Fork id=494 node=166 infork=82 branch=0 com_vars={old_tree,old_rt,0,cmp,sub_side}>
+    <Fork id=495 node=166 infork=82 branch=0 com_vars={new_rt,old_rt,0,cmp,sub_side}>
+    <UniteNodes id=496 sel_node=166 tar_node=164 new_node=167 new_fork=73>
+    <Inconsistency id=497 node=165 infork=25 branches={0,1} ind_vars={mid_lr,0,cmp,sub_side} dst_vars={{mid_lr,0,cmp,sub_side},{mid_lr,0,cmp,sub_side}}>
+    <DelTree id=498 node=165>
+    <Fork id=499 node=167 infork=10 branch=0 com_vars={mid_lt}>
+    <Fork id=500 node=152 infork=85 new_fork=74 new_nodes={168,169} com_vars={old_lt,old_item,mid_lt,new_item,mid_lr,cmp}>
+    <Fork id=501 node=169 infork=67 branch=0 com_vars={old_item,new_item,mid_lr,cmp}>
+    <Fork id=502 node=169 infork=58 branch=0 com_vars={old_item,mid_lr,cmp}>
+    <Fork id=503 node=169 infork=69 branch=0 com_vars={mid_lr,old_item,old_tree,cmp,sub_side}>
+    <Fork id=504 node=168 infork=81 branch=0 com_vars={old_tree,old_lt,mid_lr,cmp,sub_side}>
+    <Fork id=505 node=166 infork=71 branch=0 com_vars={mid_lr,old_tree,0,cmp,sub_side}>
+    <Fork id=506 node=164 infork=68 branch=0 com_vars={old_tree,new_rt,0,cmp}>
+    <Fork id=507 node=164 infork=58 branch=0 com_vars={0,old_tree,cmp}>
+    <Fork id=508 node=164 infork=70 branch=0 com_vars={0,old_tree,mid_lr,cmp,sub_side}>
+    <Inconsistency id=509 node=167 infork=25 branches={0,1} ind_vars={mid_lr,0,cmp,sub_side} dst_vars={{mid_lr,0,cmp,sub_side},{mid_lr,0,cmp,sub_side}}>
+    <DelTree id=510 node=167>
+    <Fork id=511 node=162 infork=74 port=RenodeEq branch=0 com_vars={mid_lr,new_lt,new_rt,cmp,sub_side,0}>
+    <Rename id=512 node=162 old=0 new=new_tree>
+    <DelTree id=513 fork=74>
+    <Fork id=514 node=162 infork=56 branch=0 com_vars={mid_lr,new_tree,cmp}>
+    <Fork id=515 node=162 infork=64 new_fork=75 new_nodes={170,171,172} com_vars={mid_lt,new_item,cmp,sub_side,0}>
+    <Fork id=516 node=171 infork=72 branch=0 com_vars={mid_lt,sub_side,mid_ll,0}>
+    <Fork id=517 node=172 infork=73 branch=0 com_vars={mid_lt,sub_side,mid_lr,0}>
+    <Fork id=518 node=171 infork=65 branch=0 com_vars={new_lt,new_item,sub_side,mid_ll}>
+    <Fork id=519 node=171 infork=65 branch=0 com_vars={new_tree,new_item,sub_side,new_lt}>
+    <Fork id=520 node=172 infork=64 new_fork=76 new_nodes={173,174,175} com_vars={mid_lr,new_item,cmp,sub_side,0}>
+    <Fork id=521 node=174 infork=72 branch=0 com_vars={mid_lr,sub_side,mid_lrl,0}>
+    <Fork id=522 node=175 infork=73 branch=0 com_vars={mid_lr,sub_side,mid_lrr,0}>
+    <Fork id=523 node=174 infork=66 branch=0 com_vars={new_lt,new_item,sub_side,mid_lrl}>
+    <Fork id=524 node=174 infork=65 branch=0 com_vars={new_tree,new_item,sub_side,new_lt}>
+    <Fork id=525 node=175 infork=65 branch=0 com_vars={new_rt,new_item,sub_side,mid_lrr}>
+    <Fork id=526 node=175 infork=66 branch=0 com_vars={new_tree,new_item,sub_side,new_rt}>
+    <Fork id=527 node=173 infork=58 branch=0 com_vars={mid_lr,new_item,cmp}>
+    <Fork id=528 node=173 infork=68 branch=0 com_vars={new_item,mid_lr,new_tree,cmp}>
+    <Fork id=529 node=162 infork=12 branch=0 com_vars={new_tree,cmp}>
+    <Fork id=530 node=162 infork=10 branch=0 com_vars={new_tree}>
+    <Fork id=531 node=173 infork=35 branch=0 com_vars={new_tree,new_tree,new_item,cmp}>
+    <Fork id=532 node=170 infork=58 branch=0 com_vars={mid_lt,new_item,cmp}>
+    <Fork id=533 node=170 infork=10 branch=0 com_vars={mid_lt}>
+    <Fork id=534 node=162 infork=12 branch=0 com_vars={new_lt,cmp}>
+    <Fork id=535 node=162 infork=10 branch=0 com_vars={new_lt}>
+    <Fork id=536 node=162 infork=58 branch=0 com_vars={mid_lt,new_lt,cmp}>
+    <Fork id=537 node=170 infork=35 branch=0 com_vars={new_lt,new_lt,mid_lt,cmp}>
+    <Fork id=538 node=170 infork=35 branch=0 com_vars={new_lt,mid_lt,new_item,cmp}>
+    <Fork id=539 node=170 infork=65 branch=0 com_vars={new_tree,new_item,sub_side,new_lt}>
+    <Fork id=540 node=162 infork=78 new_fork=77 new_nodes={176,177,178} com_vars={old_tree,old_item,new_tree,new_item,cmp,0}>
+    <DelTree id=541 fork=75>
+    <Fork id=542 node=177 infork=64 new_fork=78 new_nodes={179,180,181} com_vars={old_tree,0,cmp,sub_side,1}>
+    <Fork id=543 node=180 infork=72 branch=0 com_vars={old_tree,sub_side,old_lt,1}>
+    <Fork id=544 node=181 infork=73 branch=0 com_vars={old_tree,sub_side,old_rt,1}>
+    <Fork id=545 node=177 infork=61 branch=0 com_vars={old_tree,0,cmp}>
+    <Fork id=546 node=181 infork=66 branch=0 com_vars={new_rt,0,sub_side,old_rt}>
+    <Fork id=547 node=179 infork=58 branch=0 com_vars={old_tree,0,cmp}>
+    <Fork id=548 node=179 infork=67 branch=0 com_vars={0,old_tree,new_rt,cmp}>
+    <Fork id=549 node=179 infork=68 branch=0 com_vars={0,old_tree,new_rt,cmp}>
+    <Fork id=550 node=179 infork=12 branch=0 com_vars={new_rt,cmp}>
+    <Fork id=551 node=177 infork=65 branch=0 com_vars={new_tree,new_lt,sub_side,new_lt}>
+    <Fork id=552 node=180 infork=83 branch=0 com_vars={old_lt,old_item,mid_lt,new_item,0}>
+    <Fork id=553 node=180 infork=64 new_fork=79 new_nodes={182,183,184} com_vars={mid_lt,0,cmp,sub_side,1}>
+    <Fork id=554 node=183 infork=72 branch=0 com_vars={mid_lt,sub_side,mid_ll,1}>
+    <Fork id=555 node=184 infork=73 branch=0 com_vars={mid_lt,sub_side,mid_lr,1}>
+    <Fork id=556 node=183 infork=65 branch=0 com_vars={new_lt,0,sub_side,mid_ll}>
+    <Fork id=557 node=182 infork=67 branch=0 com_vars={new_lt,mid_lt,0,cmp}>
+    <Fork id=558 node=182 infork=35 branch=0 com_vars={new_lt,new_lt,0,cmp}>
+    <UniteNodes id=559 sel_node=183 tar_node=182 new_node=185 new_fork=80>
+    <MoveNode id=560 sel_node=185 tar_fork=78>
+    <Fork id=561 node=184 infork=64 new_fork=81 new_nodes={186,187,188} com_vars={mid_lr,0,cmp,sub_side,1}>
+    <Fork id=562 node=187 infork=72 branch=0 com_vars={mid_lr,sub_side,mid_lrl,1}>
+    <Fork id=563 node=188 infork=73 branch=0 com_vars={mid_lr,sub_side,mid_lrr,1}>
+    <Fork id=564 node=187 infork=66 branch=0 com_vars={new_lt,0,sub_side,mid_lrl}>
+    <Fork id=565 node=188 infork=65 branch=0 com_vars={new_rt,0,sub_side,mid_lrr}>
+    <MoveNode id=566 sel_node=187 tar_fork=78>
+    <UniteNodes id=567 sel_node=187 tar_node=185 new_node=189 new_fork=82>
+    <UniteNodes id=568 sel_node=179 tar_node=181 new_node=190 new_fork=83>
+    <MoveNode id=569 sel_node=188 tar_fork=78>
+    <MoveNode id=570 sel_node=181 tar_fork=78>
+    <UniteNodes id=571 sel_node=181 tar_node=188 new_node=191 new_fork=84>
+    <Fork id=572 node=186 infork=58 branch=0 com_vars={mid_lr,new_tree,cmp}>
+    <Fork id=573 node=186 infork=35 branch=0 com_vars={new_tree,new_tree,mid_lr,cmp}>
+    <Fork id=574 node=186 infork=35 branch=0 com_vars={new_tree,mid_lr,0,cmp}>
+    <UniteNodes id=575 sel_node=179 tar_node=191 new_node=192 new_fork=85>
+    <Fork id=576 node=189 infork=65 branch=0 com_vars={new_tree,0,sub_side,new_lt}>
+    <Fork id=577 node=192 infork=12 branch=0 com_vars={new_rt,cmp}>
+    <Fork id=578 node=192 infork=10 branch=0 com_vars={new_rt}>
+    <Fork id=579 node=192 infork=66 branch=0 com_vars={new_tree,new_rt,sub_side,new_rt}>
+    <Fork id=580 node=179 infork=35 branch=0 com_vars={new_tree,new_rt,0,cmp}>
+    <Fork id=581 node=191 infork=66 branch=0 com_vars={new_tree,0,sub_side,new_rt}>
+    <Inconsistency id=582 node=177 infork=33 branches={0,1} ind_vars={new_tree,0,cmp} dst_vars={{new_tree,0,cmp},{new_tree,0,cmp}}>
+    <DelTree id=583 node=177>
+    <Fork id=584 node=178 infork=64 new_fork=86 new_nodes={193,194,195} com_vars={new_tree,0,cmp,sub_side,1}>
+    <Fork id=585 node=194 infork=72 branch=0 com_vars={new_tree,sub_side,new_lt,1}>
+    <Fork id=586 node=195 infork=73 branch=0 com_vars={new_tree,sub_side,new_rt,1}>
+    <Fork id=587 node=194 infork=64 new_fork=87 new_nodes={196,197,198} com_vars={new_lt,0,cmp,sub_side,1}>
+    <Fork id=588 node=197 infork=72 branch=0 com_vars={new_lt,sub_side,mid_ll,1}>
+    <Fork id=589 node=198 infork=73 branch=0 com_vars={new_lt,sub_side,mid_lrl,1}>
+    <Fork id=590 node=196 infork=68 branch=0 com_vars={mid_lt,new_lt,0,cmp}>
+    <Fork id=591 node=178 infork=10 branch=0 com_vars={mid_lt}>
+    <Fork id=592 node=196 infork=67 branch=0 com_vars={mid_lt,new_lt,0,cmp}>
+    <Fork id=593 node=196 infork=35 branch=0 com_vars={mid_lt,mid_lt,0,cmp}>
+    <Fork id=594 node=197 infork=65 branch=0 com_vars={mid_lt,0,sub_side,mid_ll}>
+    <Fork id=595 node=198 infork=65 branch=0 com_vars={mid_lr,0,sub_side,mid_lrl}>
+    <Fork id=596 node=198 infork=66 branch=0 com_vars={mid_lt,0,sub_side,mid_lr}>
+    <Fork id=597 node=195 infork=64 new_fork=88 new_nodes={199,200,201} com_vars={new_rt,0,cmp,sub_side,1}>
+    <Fork id=598 node=199 infork=68 branch=0 com_vars={old_tree,new_rt,0,cmp}>
+    <Fork id=599 node=199 infork=67 branch=0 com_vars={old_tree,new_rt,0,cmp}>
+    <Fork id=600 node=199 infork=35 branch=0 com_vars={old_tree,old_tree,0,cmp}>
+    <Fork id=601 node=178 infork=61 branch=0 com_vars={new_tree,0,cmp}>
+    <Inconsistency id=602 node=199 infork=33 branches={0,1} ind_vars={old_tree,0,cmp} dst_vars={{old_tree,0,cmp},{old_tree,0,cmp}}>
+    <DelTree id=603 node=199>
+    <Fork id=604 node=200 infork=72 branch=0 com_vars={new_rt,sub_side,mid_lrr,1}>
+    <Fork id=605 node=201 infork=73 branch=0 com_vars={new_rt,sub_side,old_rt,1}>
+    <Fork id=606 node=200 infork=66 branch=0 com_vars={mid_lr,0,sub_side,mid_lrr}>
+    <Fork id=607 node=200 infork=66 branch=0 com_vars={mid_lt,0,sub_side,mid_lr}>
+    <MoveNode id=608 sel_node=200 tar_fork=86>
+    <UniteNodes id=609 sel_node=200 tar_node=194 new_node=202 new_fork=89>
+    <Fork id=610 node=193 infork=67 branch=0 com_vars={mid_lr,new_tree,0,cmp}>
+    <Fork id=611 node=193 infork=35 branch=0 com_vars={mid_lt,mid_lr,0,cmp}>
+    <UniteNodes id=612 sel_node=193 tar_node=202 new_node=203 new_fork=90>
+    <Fork id=613 node=201 infork=66 branch=0 com_vars={old_tree,0,sub_side,old_rt}>
+    <Fork id=614 node=203 infork=85 new_fork=91 new_nodes={204,205} com_vars={old_lt,old_item,mid_lt,new_item,0,cmp}>
+    <Fork id=615 node=204 infork=65 branch=0 com_vars={old_tree,0,sub_side,old_lt}>
+    <Fork id=616 node=205 infork=67 branch=0 com_vars={old_item,new_item,0,cmp}>
+    <Inconsistency id=617 node=205 infork=34 branches={0,1} ind_vars={old_item,0,cmp} dst_vars={{old_item,0,cmp},{old_item,0,cmp}}>
+    <Inconsistency id=618 node=204 infork=33 branches={0,1} ind_vars={old_tree,0,cmp} dst_vars={{old_tree,0,cmp},{old_tree,0,cmp}}>
+    <Inconsistency id=619 node=201 infork=33 branches={0,1} ind_vars={old_tree,0,cmp} dst_vars={{old_tree,0,cmp},{old_tree,0,cmp}}>
+    <DelTree id=620 node=178>
+    <Fork id=621 node=176 infork=46 branch=0 com_vars={new_lt,new_tree,new_rt}>
+    <Fork id=622 node=113 infork=46 branch=0 com_vars={mid_lrr,new_rt,old_rt}>
+    <Fork id=623 node=113 infork=48 branch=0 com_vars={old_lt,old_tree,mid_lt}>
+    <Fork id=624 node=113 infork=77 branch=0 com_vars={mid_ll,mid_lrl,new_rt}>
+    <Fork id=625 node=113 infork=44 branch=0 com_vars={mid_lrr,old_rt}>
+    <Fork id=626 node=113 infork=77 branch=0 com_vars={mid_lr,old_lt,old_tree}>
+    <Fork id=627 node=113 infork=48 branch=0 com_vars={old_rt,old_lt,new_rt}>
+    <Fork id=628 node=113 infork=77 branch=0 com_vars={old_lt,new_rt,new_tree}>
+    <Fork id=629 node=113 infork=48 branch=0 com_vars={old_lt,old_tree,new_tree}>
+    <Fork id=630 node=114 infork=48 branch=0 com_vars={old_lt,old_tree,mid_lt}>
+    <Fork id=631 node=114 infork=46 branch=0 com_vars={old_lt,old_tree,mid_lr}>
+    <Fork id=632 node=114 infork=48 branch=0 com_vars={mid_lrl,mid_lr,new_lt}>
+    <Fork id=633 node=114 infork=77 branch=0 com_vars={mid_lr,new_lt,new_tree}>
+    <Fork id=634 node=114 infork=48 branch=0 com_vars={mid_lr,old_tree,new_tree}>
+    <Fork id=635 node=115 infork=48 branch=0 com_vars={old_lt,old_tree,mid_lt}>
+    <Fork id=636 node=115 infork=77 branch=0 com_vars={mid_lr,old_lt,old_tree}>
+    <Fork id=637 node=115 infork=48 branch=0 com_vars={mid_lrr,mid_lr,new_rt}>
+    <Fork id=638 node=115 infork=77 branch=0 com_vars={mid_lr,new_rt,new_tree}>
+    <Fork id=639 node=115 infork=48 branch=0 com_vars={mid_lr,old_tree,new_tree}>
+    <CloneFork id=640 sel_fork=1 tar_node=176 n_new_nodes=2 n_new_forks=1 oldnew_pairs={3,206,4,207,1,92}>
+    <DelTree id=641 node=207>
+</AggregatorHistory>
+<AggregatorHistory port=Erase>
+    <SrcUpgrade id=0 enum_side(3); node_cmp(0) = 2; node_cmp(1) = 2>
+    <Assume id=1 node=0 new_fork=0 new_nodes={1,2} containno(0, 1)>
+    <Assume id=2 node=0 new_fork=1 new_nodes={3,4} erase_insert(4, 5, 0, 1); same_depth(0, 4)>
+    <Assume id=3 node=0 new_fork=2 new_nodes={5,6} erase_insert(4, 5, 0, 1); next_depth(4, 0)>
+    <Return id=4 vars={0,1,2,3,4,5} nodes={1,3,5}>
+    <Rename id=5 node=0 old=0 new=old_tree>
+    <Rename id=6 node=0 old=1 new=old_item>
+    <Rename id=7 node=0 old=3 new=side>
+    <Rename id=8 node=0 old=2 new=cmp>
+    <Rename id=9 node=0 old=4 new=new_tree>
+    <Rename id=10 node=0 old=5 new=new_item>
+    <Fork id=11 node=0 infork=12 branch=0 com_vars={old_tree,cmp}>
+    <Fork id=12 node=0 infork=15 port=GetSidedNodeData new_fork=3 new_nodes={7,8,9} com_vars={side,old_tree,0,1}>
+    <Rename id=13 node=0 old=0 new=old_lt>
+    <Rename id=14 node=0 old=1 new=old_rt>
+    <Fork id=15 node=0 infork=21 port=CompareSided new_fork=4 new_nodes={10,11,12} com_vars={old_tree,old_item,cmp,side}>
+    <CloneFork id=16 sel_fork=3 tar_node=10 n_new_nodes=3 n_new_forks=1 oldnew_pairs={7,13,8,14,9,15,3,5}>
+    <Fork id=17 node=11 infork=3 port=InvertSide branch=0 com_vars={side,0}>
+    <Rename id=18 node=11 old=0 new=sub_side>
+    <Rename id=19 node=12 old=side new=sub_side alias>
+    <Fork id=20 node=15 infork=3 port=InvertSide branch=0 com_vars={side,0}>
+    <Rename id=21 node=15 old=0 new=sub_side>
+    <Rename id=22 node=14 old=side new=sub_side alias>
+    <Rename id=23 node=13 old=side new=sub_side alias>
+    <Fork id=24 node=15 infork=7 branch=0 com_vars={side,sub_side}>
+    <Fork id=25 node=11 infork=7 branch=0 com_vars={side,sub_side}>
+    <UniteNodes id=26 sel_node=11 tar_node=12 new_node=67 new_fork=31>
+    <Fork id=27 node=11 infork=39 branch=0 com_vars={old_tree,old_item,cmp,side,sub_side}>
+    <Fork id=28 node=0 infork=13 branch=0 com_vars={sub_side,old_tree,0}>
+    <Fork id=29 node=0 infork=14 branch=0 com_vars={sub_side,old_tree,1}>
+    <Rename id=30 node=0 old=0 new=sided_lt>
+    <Rename id=31 node=0 old=1 new=sided_rt>
+    <Fork id=32 node=15 infork=94 branch=0 com_vars={old_tree,old_lt,side,sub_side}>
+    <Fork id=33 node=15 infork=73 branch=0 com_vars={old_tree,sub_side,sided_rt,old_lt}>
+    <Fork id=34 node=15 infork=95 branch=0 com_vars={old_tree,old_rt,side,sub_side}>
+    <Fork id=35 node=15 infork=72 branch=0 com_vars={old_tree,sub_side,sided_lt,old_rt}>
+    <Fork id=36 node=11 infork=94 branch=0 com_vars={old_tree,old_lt,side,sub_side}>
+    <Fork id=37 node=11 infork=73 branch=0 com_vars={old_tree,sub_side,sided_rt,old_lt}>
+    <Fork id=38 node=11 infork=95 branch=0 com_vars={old_tree,old_rt,side,sub_side}>
+    <Fork id=39 node=11 infork=72 branch=0 com_vars={old_tree,sub_side,sided_lt,old_rt}>
+    <Fork id=40 node=12 infork=73 branch=0 com_vars={old_tree,side,old_rt,sided_rt}>
+    <Fork id=41 node=12 infork=72 branch=0 com_vars={old_tree,side,old_lt,sided_lt}>
+    <Fork id=42 node=13 infork=73 branch=0 com_vars={old_tree,side,old_rt,sided_rt}>
+    <Fork id=43 node=13 infork=72 branch=0 com_vars={old_tree,side,old_lt,sided_lt}>
+    <Fork id=44 node=14 infork=73 branch=0 com_vars={old_tree,side,old_rt,sided_rt}>
+    <Fork id=45 node=14 infork=72 branch=0 com_vars={old_tree,side,old_lt,sided_lt}>
+    <UniteNodes id=46 sel_node=14 tar_node=15 new_node=68 new_fork=32>
+    <Fork id=47 node=0 infork=17 branch=0 com_vars={sub_side,old_tree,sided_lt}>
+    <Fork id=48 node=10 infork=36 port=IsNotNull new_fork=33 new_nodes={69,70} com_vars={sided_lt}>
+    <CloneFork id=49 sel_fork=5 tar_node=69 n_new_nodes=4 n_new_forks=2 oldnew_pairs={13,71,68,72,14,73,15,74,5,34,32,35}>
+    <Inconsistency id=50 node=72 infork=37 branches={0,1} ind_vars={sided_lt} dst_vars={{sided_lt},{sided_rt,sided_lt}}>
+    <DelTree id=51 node=72>
+    <Fork id=52 node=71 infork=43 new_fork=36 new_nodes={75,76} com_vars={old_rt,old_tree,0}>
+    <Fork id=53 node=76 infork=19 branch=0 com_vars={side,old_tree,old_rt}>
+    <Fork id=54 node=76 infork=47 branch=0 com_vars={0,old_rt,old_lt}>
+    <Inconsistency id=55 node=76 infork=37 branches={0,1} ind_vars={old_lt} dst_vars={{old_lt},{0,old_lt}}>
+    <DelTree id=56 node=76>
+    <Rename id=57 node=75 old=sided_lt new=new_tree alias>
+    <Fork id=58 node=70 infork=10 branch=0 com_vars={sided_lt}>
+    <Fork id=59 node=70 infork=65 branch=0 com_vars={old_tree,sided_lt,sub_side,sided_lt}>
+    <Fork id=60 node=70 infork=61 branch=0 com_vars={old_tree,sided_lt,cmp}>
+    <Fork id=61 node=70 infork=93 port=EraseLast new_fork=37 new_nodes={77,78} com_vars={sided_lt,cmp,sub_side,0,1,2}>
+    <Rename id=62 node=70 old=0 new=mid_lt>
+    <Rename id=63 node=70 old=1 new=mid_up>
+    <Fork id=64 node=70 infork=52 branch=0 com_vars={mid_lt,mid_up,sided_lt,2}>
+    <Fork id=65 node=70 infork=81 branch=0 com_vars={old_tree,sided_lt,2,cmp,sub_side}>
+    <Fork id=66 node=70 infork=61 branch=0 com_vars={sided_lt,2,cmp}>
+    <Fork id=67 node=70 infork=59 branch=0 com_vars={mid_lt,mid_up,sided_lt,2,cmp}>
+    <Fork id=68 node=70 infork=58 branch=0 com_vars={mid_up,2,cmp}>
+    <Fork id=69 node=70 infork=69 branch=0 com_vars={mid_up,2,old_tree,cmp,sub_side}>
+    <Fork id=70 node=0 infork=51 branch=0 com_vars={old_tree,sub_side,sided_rt,cmp}>
+    <Fork id=71 node=0 infork=50 branch=0 com_vars={old_tree,sub_side,sided_lt,cmp}>
+    <Fork id=72 node=70 infork=99 branch=0 com_vars={old_tree,sided_rt,cmp,sub_side,mid_up}>
+    <CloneFork id=73 sel_fork=5 tar_node=78 n_new_nodes=4 n_new_forks=2 oldnew_pairs={13,79,68,80,14,81,15,82,5,38,32,39}>
+    <Fork id=74 node=79 infork=47 branch=0 com_vars={mid_lt,old_lt,old_rt}>
+    <Fork id=75 node=80 infork=49 branch=0 com_vars={mid_lt,sided_rt,sided_lt}>
+    <Fork id=76 node=80 infork=74 port=RenodeEq branch=0 com_vars={mid_up,mid_lt,sided_rt,cmp,sub_side,0}>
+    <Rename id=77 node=80 old=0 new=new_tree>
+    <Fork id=78 node=79 infork=76 port=RenodeRt branch=0 com_vars={mid_up,mid_lt,old_rt,cmp,side,0}>
+    <Rename id=79 node=79 old=0 new=new_tree>
+    <CloneFork id=80 sel_fork=5 tar_node=77 n_new_nodes=4 n_new_forks=2 oldnew_pairs={13,83,68,84,14,85,15,86,5,40,32,41}>
+    <Fork id=81 node=83 infork=77 branch=0 com_vars={mid_lt,old_lt,old_tree}>
+    <Fork id=82 node=83 infork=45 branch=0 com_vars={mid_lt,old_lt,old_rt}>
+    <Fork id=83 node=83 infork=74 port=RenodeEq branch=0 com_vars={mid_up,mid_lt,old_rt,cmp,side,0}>
+    <Rename id=84 node=83 old=0 new=new_tree>
+    <Fork id=85 node=84 infork=77 branch=0 com_vars={mid_lt,sided_lt,old_tree}>
+    <Fork id=86 node=84 infork=44 branch=0 com_vars={mid_lt,sided_lt}>
+    <Fork id=87 node=84 infork=47 branch=0 com_vars={sided_rt,sided_lt,mid_lt}>
+    <Fork id=88 node=84 infork=75 port=RenodeLt branch=0 com_vars={mid_up,mid_lt,sided_rt,cmp,sub_side,0}>
+    <Rename id=89 node=84 old=0 new=new_tree>
+    <Fork id=90 node=67 infork=36 port=IsNotNull new_fork=42 new_nodes={87,88} com_vars={sided_lt}>
+    <Fork id=91 node=87 infork=33 new_fork=43 new_nodes={89,90} com_vars={old_tree,old_item,cmp}>
+    <Fork id=92 node=89 infork=64 new_fork=44 new_nodes={91,92,93} com_vars={old_tree,old_item,cmp,sub_side,0}>
+    <Fork id=93 node=91 infork=58 branch=0 com_vars={old_tree,old_item,cmp}>
+    <Inconsistency id=94 node=91 infork=21 branches={0,2} ind_vars={old_tree,old_item,cmp,sub_side} dst_vars={{old_tree,old_item,cmp,sub_side},{old_item,old_tree,cmp,sub_side}}>
+    <DelTree id=95 node=91>
+    <Fork id=96 node=92 infork=72 branch=0 com_vars={old_tree,sub_side,sided_lt,0}>
+    <Fork id=97 node=92 infork=80 branch=0 com_vars={sided_lt,old_item,cmp}>
+    <Fork id=98 node=92 infork=12 branch=0 com_vars={sided_lt,cmp}>
+    <Inconsistency id=99 node=92 infork=36 branches={0,1} ind_vars={sided_lt} dst_vars={{sided_lt},{sided_lt}}>
+    <DelTree id=100 node=92>
+    <Fork id=101 node=93 infork=82 branch=0 com_vars={old_tree,0,old_item,cmp,sub_side}>
+    <Inconsistency id=102 node=93 infork=21 branches={1,2} ind_vars={old_tree,old_item,cmp,sub_side} dst_vars={{old_tree,old_item,cmp,sub_side},{old_item,old_tree,cmp,sub_side}}>
+    <DelTree id=103 node=93>
+    <CloneFork id=104 sel_fork=0 tar_node=90 n_new_nodes=2 n_new_forks=1 oldnew_pairs={1,94,2,95,0,45}>
+    <DelTree id=105 node=95>
+    <Fork id=106 node=88 infork=10 branch=0 com_vars={sided_lt}>
+    <Fork id=107 node=88 infork=65 branch=0 com_vars={old_tree,sided_lt,sub_side,sided_lt}>
+    <Fork id=108 node=88 infork=61 branch=0 com_vars={old_tree,sided_lt,cmp}>
+    <Fork id=109 node=88 infork=26 port=Erase new_fork=46 new_nodes={96,97,98} com_vars={sided_lt,old_item,cmp,sub_side,0,1}>
+    <Fork id=110 node=96 infork=33 new_fork=48 new_nodes={102,103} com_vars={old_tree,old_item,cmp}>
+    <Fork id=111 node=102 infork=64 new_fork=49 new_nodes={104,105,106} com_vars={old_tree,old_item,cmp,sub_side,3}>
+    <Fork id=112 node=104 infork=58 branch=0 com_vars={old_tree,old_item,cmp}>
+    <Inconsistency id=113 node=104 infork=21 branches={0,2} ind_vars={old_tree,old_item,cmp,sub_side} dst_vars={{old_tree,old_item,cmp,sub_side},{old_item,old_tree,cmp,sub_side}}>
+    <DelTree id=114 node=104>
+    <Fork id=115 node=105 infork=72 branch=0 com_vars={old_tree,sub_side,sided_lt,3}>
+    <Fork id=116 node=106 infork=73 branch=0 com_vars={old_tree,sub_side,sided_rt,3}>
+    <Inconsistency id=117 node=105 infork=33 branches={0,1} ind_vars={sided_lt,old_item,cmp} dst_vars={{sided_lt,old_item,cmp},{sided_lt,old_item,cmp}}>
+    <DelTree id=118 node=105>
+    <Fork id=119 node=106 infork=82 branch=0 com_vars={old_tree,sided_rt,old_item,cmp,sub_side}>
+    <Inconsistency id=120 node=106 infork=21 branches={1,2} ind_vars={old_tree,old_item,cmp,sub_side} dst_vars={{old_tree,old_item,cmp,sub_side},{old_item,old_tree,cmp,sub_side}}>
+    <DelTree id=121 node=106>
+    <MoveNode id=122 sel_node=103 tar_fork=42>
+    <UniteNodes id=123 sel_node=103 tar_node=94 new_node=107 new_fork=50>
+    <CloneFork id=124 sel_fork=0 tar_node=103 n_new_nodes=2 n_new_forks=1 oldnew_pairs={1,108,2,109,0,51}>
+    <DelTree id=125 node=109>
+    <Rename id=126 node=88 old=0 new=mid_lt>
+    <Rename id=127 node=88 old=1 new=new_item>
+    <Fork id=128 node=88 infork=60 new_fork=52 new_nodes={110,111} com_vars={mid_lt,new_item,sided_lt,old_item,cmp}>
+    <Fork id=129 node=111 infork=87 branch=0 com_vars={mid_lt,old_tree,cmp,sub_side}>
+    <Fork id=130 node=110 infork=24 new_fork=55 new_nodes={117,118} com_vars={mid_lt,old_tree,cmp,sub_side,0}>
+    <Fork id=131 node=118 infork=83 branch=0 com_vars={mid_lt,new_item,sided_lt,old_item,0}>
+    <Inconsistency id=132 node=118 infork=24 branches={0,1} ind_vars={sided_lt,old_tree,cmp,sub_side} dst_vars={{sub_side,old_tree,sided_lt,cmp},{sided_lt,old_tree,cmp,sub_side,0}}>
+    <DelTree id=133 node=118>
+    <DelTree id=134 fork=52>
+    <Fork id=135 node=97 infork=44 branch=0 com_vars={sided_lt,mid_lt}>
+    <CloneFork id=136 sel_fork=3 tar_node=11 n_new_nodes=3 n_new_forks=1 oldnew_pairs={7,119,8,120,9,121,3,56}>
+    <CloneFork id=137 sel_fork=3 tar_node=12 n_new_nodes=3 n_new_forks=1 oldnew_pairs={7,122,8,123,9,124,3,57}>
+    <MoveNode id=138 sel_node=122 tar_fork=31>
+    <MoveNode id=139 sel_node=119 tar_fork=31>
+    <UniteNodes id=140 sel_node=119 tar_node=122 new_node=125 new_fork=58>
+    <MoveNode id=141 sel_node=123 tar_fork=31>
+    <MoveNode id=142 sel_node=121 tar_fork=31>
+    <UniteNodes id=143 sel_node=121 tar_node=123 new_node=126 new_fork=59>
+    <UniteNodes id=144 sel_node=120 tar_node=124 new_node=127 new_fork=60>
+    <DelTree id=145 fork=59>
+    <DelTree id=146 fork=58>
+    <DelTree id=147 fork=60>
+    <DelPredicate id=148 node=125 next_depth(old_lt, old_tree)>
+    <DelPredicate id=149 node=125 next_depth(old_rt, old_tree)>
+    <DelPredicate id=150 node=125 same_depth(old_lt, old_rt)>
+    <DelPredicate id=151 node=125 same_depth(old_rt, old_lt)>
+    <CloneFork id=152 sel_fork=31 tar_node=97 n_new_nodes=3 n_new_forks=1 oldnew_pairs={126,128,125,129,127,130,31,61}>
+    <Fork id=153 node=128 infork=47 branch=0 com_vars={sided_rt,sided_lt,mid_lt}>
+    <Fork id=154 node=129 infork=45 branch=0 com_vars={mid_lt,sided_lt,sided_rt}>
+    <Fork id=155 node=130 infork=77 branch=0 com_vars={mid_lt,sided_lt,sided_rt}>
+    <CloneFork id=156 sel_fork=31 tar_node=98 n_new_nodes=3 n_new_forks=1 oldnew_pairs={126,131,125,132,127,133,31,62}>
+    <Fork id=157 node=131 infork=49 branch=0 com_vars={mid_lt,sided_rt,sided_lt}>
+    <Fork id=158 node=132 infork=47 branch=0 com_vars={mid_lt,sided_lt,sided_rt}>
+    <MoveNode id=159 sel_node=128 tar_fork=46>
+    <MoveNode id=160 sel_node=129 tar_fork=46>
+    <MoveNode id=161 sel_node=131 tar_fork=46>
+    <UniteNodes id=162 sel_node=131 tar_node=129 new_node=134 new_fork=63>
+    <MoveNode id=163 sel_node=132 tar_fork=46>
+    <UniteNodes id=164 sel_node=130 tar_node=132 new_node=135 new_fork=64>
+    <UniteNodes id=165 sel_node=133 tar_node=88 new_node=136 new_fork=65>
+    <MoveNode id=166 sel_node=136 tar_fork=65>
+    <Fork id=167 node=133 infork=19 branch=0 com_vars={sub_side,old_tree,sided_rt}>
+    <Fork id=168 node=133 infork=36 new_fork=68 new_nodes={141,142} com_vars={sided_rt}>
+    <Inconsistency id=169 node=141 infork=37 branches={0,1} ind_vars={sided_rt} dst_vars={{sided_rt},{sided_lt,sided_rt}}>
+    <DelTree id=170 node=141>
+    <Fork id=171 node=142 infork=10 branch=0 com_vars={sided_rt}>
+    <Fork id=172 node=142 infork=66 branch=0 com_vars={old_tree,sided_rt,sub_side,sided_rt}>
+    <Fork id=173 node=142 infork=61 branch=0 com_vars={old_tree,sided_rt,cmp}>
+    <Fork id=174 node=142 infork=15 port=GetSidedNodeData new_fork=69 new_nodes={143,144,145} com_vars={sub_side,sided_rt,0,1}>
+    <Rename id=175 node=142 old=0 new=sided_rl>
+    <Rename id=176 node=142 old=1 new=sided_rr>
+    <UniteNodes id=177 sel_node=145 tar_node=143 new_node=146 new_fork=70>
+    <Fork id=178 node=146 infork=49 branch=0 com_vars={sided_lt,sided_rr,sided_rt}>
+    <Fork id=179 node=146 infork=47 branch=0 com_vars={mid_lt,sided_lt,sided_rr}>
+    <Fork id=180 node=145 infork=49 branch=0 com_vars={mid_lt,sided_rl,sided_rr}>
+    <Fork id=181 node=143 infork=47 branch=0 com_vars={mid_lt,sided_rr,sided_rl}>
+    <Fork id=182 node=142 infork=18 branch=0 com_vars={sub_side,sided_rt,sided_rl}>
+    <Fork id=183 node=142 infork=92 branch=0 com_vars={old_tree,sided_rt,cmp,sub_side,sided_rl}>
+    <Fork id=184 node=145 infork=74 port=RenodeEq branch=0 com_vars={old_tree,mid_lt,sided_rl,cmp,sub_side,3}>
+    <Fork id=185 node=143 infork=76 port=RenodeRt branch=0 com_vars={old_tree,mid_lt,sided_rl,cmp,sub_side,4}>
+    <Rename id=186 node=145 old=3 new=new_lt>
+    <Rename id=187 node=143 old=4 new=new_lt>
+    <Rename id=188 node=146 old=sided_rr new=new_rt alias>
+    <Fork id=189 node=145 infork=48 branch=0 com_vars={mid_lt,new_lt,sided_rr}>
+    <Fork id=190 node=143 infork=48 branch=0 com_vars={sided_rl,new_lt,sided_rt}>
+    <Fork id=191 node=143 infork=46 branch=0 com_vars={sided_rl,new_lt,sided_rr}>
+    <Fork id=192 node=142 infork=51 branch=0 com_vars={sided_rt,sub_side,sided_rr,cmp}>
+    <Fork id=193 node=146 infork=56 branch=0 com_vars={old_tree,new_lt,cmp}>
+    <Fork id=194 node=146 infork=24 new_fork=71 new_nodes={147,148} com_vars={new_lt,sided_rt,cmp,sub_side,0}>
+    <Fork id=195 node=148 infork=64 new_fork=72 new_nodes={149,150,151} com_vars={new_lt,0,cmp,sub_side,1}>
+    <Fork id=196 node=150 infork=72 branch=0 com_vars={new_lt,sub_side,mid_lt,1}>
+    <Fork id=197 node=151 infork=73 branch=0 com_vars={new_lt,sub_side,sided_rl,1}>
+    <Fork id=198 node=151 infork=81 branch=0 com_vars={sided_rt,sided_rl,0,cmp,sub_side}>
+    <Fork id=199 node=148 infork=61 branch=0 com_vars={new_lt,0,cmp}>
+    <Inconsistency id=200 node=151 infork=25 branches={0,1} ind_vars={0,sided_rt,cmp,sub_side} dst_vars={{0,sided_rt,cmp,sub_side},{0,sided_rt,cmp,sub_side}}>
+    <DelTree id=201 node=151>
+    <Fork id=202 node=149 infork=68 branch=0 com_vars={old_tree,new_lt,0,cmp}>
+    <Fork id=203 node=149 infork=58 branch=0 com_vars={0,old_tree,cmp}>
+    <Fork id=204 node=149 infork=82 branch=0 com_vars={old_tree,sided_rt,sided_rt,cmp,sub_side}>
+    <Fork id=205 node=149 infork=69 branch=0 com_vars={0,old_tree,sided_rt,cmp,sub_side}>
+    <Inconsistency id=206 node=149 infork=25 branches={0,1} ind_vars={0,sided_rt,cmp,sub_side} dst_vars={{0,sided_rt,cmp,sub_side},{0,sided_rt,cmp,sub_side}}>
+    <DelTree id=207 node=149>
+    <Fork id=208 node=150 infork=83 branch=0 com_vars={mid_lt,new_item,sided_lt,old_item,0}>
+    <Fork id=209 node=150 infork=81 branch=0 com_vars={old_tree,sided_lt,0,cmp,sub_side}>
+    <Fork id=210 node=150 infork=82 branch=0 com_vars={old_tree,sided_rt,sided_rt,cmp,sub_side}>
+    <Fork id=211 node=150 infork=71 branch=0 com_vars={0,old_tree,sided_rt,cmp,sub_side}>
+    <Inconsistency id=212 node=150 infork=25 branches={0,1} ind_vars={0,sided_rt,cmp,sub_side} dst_vars={{0,sided_rt,cmp,sub_side},{0,sided_rt,cmp,sub_side}}>
+    <DelTree id=213 node=150>
+    <Fork id=214 node=145 infork=74 port=RenodeEq branch=0 com_vars={sided_rt,new_lt,sided_rr,cmp,sub_side,0}>
+    <Rename id=215 node=145 old=0 new=new_tree>
+    <Fork id=216 node=143 infork=75 port=RenodeLt branch=0 com_vars={sided_rt,new_lt,sided_rr,cmp,sub_side,0}>
+    <Rename id=217 node=143 old=0 new=new_tree>
+    <Fork id=218 node=144 infork=17 branch=0 com_vars={sub_side,sided_rt,sided_rl}>
+    <Fork id=219 node=144 infork=36 new_fork=73 new_nodes={152,153} com_vars={sided_rl}>
+    <Inconsistency id=220 node=152 infork=37 branches={0,1} ind_vars={sided_rl} dst_vars={{sided_rl},{sided_rr,sided_rl}}>
+    <DelTree id=221 node=152>
+    <Fork id=222 node=153 infork=10 branch=0 com_vars={sided_rl}>
+    <Fork id=223 node=153 infork=65 branch=0 com_vars={sided_rt,sided_rl,sub_side,sided_rl}>
+    <Fork id=224 node=153 infork=61 branch=0 com_vars={sided_rt,sided_rl,cmp}>
+    <Fork id=225 node=153 infork=15 port=GetSidedNodeData new_fork=74 new_nodes={154,155,156} com_vars={sub_side,sided_rl,0,1}>
+    <Rename id=226 node=153 old=0 new=sided_rll>
+    <Rename id=227 node=153 old=1 new=sided_rlr>
+    <Fork id=228 node=153 infork=51 branch=0 com_vars={sided_rl,sub_side,sided_rlr,cmp}>
+    <Fork id=229 node=153 infork=49 branch=0 com_vars={sided_lt,sided_rl,sided_rt}>
+    <Fork id=230 node=153 infork=47 branch=0 com_vars={mid_lt,sided_lt,sided_rl}>
+    <Fork id=231 node=154 infork=49 branch=0 com_vars={mid_lt,sided_rll,sided_rl}>
+    <Fork id=232 node=155 infork=49 branch=0 com_vars={mid_lt,sided_rll,sided_rl}>
+    <Fork id=233 node=156 infork=49 branch=0 com_vars={mid_lt,sided_rlr,sided_rl}>
+    <Fork id=234 node=156 infork=44 branch=0 com_vars={mid_lt,sided_rlr}>
+    <Fork id=235 node=156 infork=47 branch=0 com_vars={sided_rll,sided_rlr,mid_lt}>
+    <Fork id=236 node=156 infork=49 branch=0 com_vars={sided_rlr,sided_rr,sided_rl}>
+    <Fork id=237 node=155 infork=49 branch=0 com_vars={sided_rll,sided_rr,sided_rl}>
+    <Fork id=238 node=155 infork=47 branch=0 com_vars={sided_rlr,sided_rll,sided_rr}>
+    <Fork id=239 node=154 infork=49 branch=0 com_vars={sided_rlr,sided_rr,sided_rl}>
+    <Fork id=240 node=153 infork=81 branch=0 com_vars={sided_rt,sided_rl,sided_rl,cmp,sub_side}>
+    <Fork id=241 node=153 infork=99 branch=0 com_vars={sided_rt,sided_rr,cmp,sub_side,sided_rl}>
+    <Fork id=242 node=153 infork=20 branch=0 com_vars={sub_side,sided_rl,sided_rlr}>
+    <Fork id=243 node=142 infork=50 branch=0 com_vars={sided_rt,sub_side,sided_rl,cmp}>
+    <Fork id=244 node=153 infork=91 branch=0 com_vars={sided_rl,sided_rt,cmp,sub_side,sided_rlr}>
+    <Fork id=245 node=154 infork=74 port=RenodeEq branch=0 com_vars={sided_rt,sided_rlr,sided_rr,cmp,sub_side,0}>
+    <Rename id=246 node=154 old=0 new=new_rt>
+    <Fork id=247 node=155 infork=76 port=RenodeRt branch=0 com_vars={sided_rt,sided_rlr,sided_rr,cmp,sub_side,0}>
+    <Rename id=248 node=155 old=0 new=new_rt>
+    <Fork id=249 node=156 infork=74 port=RenodeEq branch=0 com_vars={sided_rt,sided_rlr,sided_rr,cmp,sub_side,0}>
+    <Rename id=250 node=156 old=0 new=new_rt>
+    <Fork id=251 node=153 infork=18 branch=0 com_vars={sub_side,sided_rl,sided_rll}>
+    <Fork id=252 node=153 infork=90 branch=0 com_vars={sided_rt,sided_rl,sided_rll}>
+    <Fork id=253 node=153 infork=92 branch=0 com_vars={old_tree,sided_rt,cmp,sub_side,sided_rll}>
+    <Fork id=254 node=154 infork=74 port=RenodeEq branch=0 com_vars={old_tree,mid_lt,sided_rll,cmp,sub_side,0}>
+    <Rename id=255 node=154 old=0 new=new_lt>
+    <Fork id=256 node=155 infork=74 port=RenodeEq branch=0 com_vars={old_tree,mid_lt,sided_rll,cmp,sub_side,0}>
+    <Rename id=257 node=155 old=0 new=new_lt>
+    <Fork id=258 node=156 infork=75 port=RenodeLt branch=0 com_vars={old_tree,mid_lt,sided_rll,cmp,sub_side,0}>
+    <Rename id=259 node=156 old=0 new=new_lt>
+    <Fork id=260 node=153 infork=48 branch=0 com_vars={mid_lt,new_lt,sided_rl}>
+    <Fork id=261 node=153 infork=77 branch=0 com_vars={new_lt,sided_rl,sided_rt}>
+    <Fork id=262 node=154 infork=48 branch=0 com_vars={sided_rlr,sided_rl,new_rt}>
+    <Fork id=263 node=154 infork=45 branch=0 com_vars={new_lt,sided_rl,new_rt}>
+    <Fork id=264 node=155 infork=48 branch=0 com_vars={sided_rr,sided_rl,new_rt}>
+    <Fork id=265 node=155 infork=45 branch=0 com_vars={new_lt,sided_rl,new_rt}>
+    <Fork id=266 node=156 infork=48 branch=0 com_vars={sided_rlr,sided_rl,new_rt}>
+    <Fork id=267 node=156 infork=45 branch=0 com_vars={new_lt,sided_rl,new_rt}>
+    <Rename id=268 node=153 old=sided_rl new=new_up alias>
+    <Fork id=269 node=153 infork=56 branch=0 com_vars={old_tree,new_lt,cmp}>
+    <Fork id=270 node=153 infork=56 branch=0 com_vars={sided_rt,new_rt,cmp}>
+    <Fork id=271 node=153 infork=24 new_fork=75 new_nodes={157,158} com_vars={new_lt,sided_rl,cmp,sub_side,0}>
+    <Fork id=272 node=153 infork=23 new_fork=76 new_nodes={159,160} com_vars={sided_rl,new_rt,cmp,sub_side,1}>
+    <Fork id=273 node=158 infork=61 branch=0 com_vars={new_lt,0,cmp}>
+    <Fork id=274 node=158 infork=64 new_fork=77 new_nodes={161,162,163} com_vars={new_lt,0,cmp,sub_side,3}>
+    <Fork id=275 node=162 infork=72 branch=0 com_vars={new_lt,sub_side,mid_lt,3}>
+    <Fork id=276 node=163 infork=73 branch=0 com_vars={new_lt,sub_side,sided_rll,3}>
+    <Fork id=277 node=163 infork=81 branch=0 com_vars={sided_rl,sided_rll,0,cmp,sub_side}>
+    <Fork id=278 node=162 infork=83 branch=0 com_vars={mid_lt,new_item,sided_lt,old_item,0}>
+    <Fork id=279 node=162 infork=81 branch=0 com_vars={old_tree,sided_lt,0,cmp,sub_side}>
+    <Fork id=280 node=162 infork=82 branch=0 com_vars={old_tree,sided_rt,sided_rl,cmp,sub_side}>
+    <Fork id=281 node=162 infork=71 branch=0 com_vars={0,old_tree,sided_rl,cmp,sub_side}>
+    <Fork id=282 node=161 infork=68 branch=0 com_vars={old_tree,new_lt,0,cmp}>
+    <Fork id=283 node=161 infork=82 branch=0 com_vars={old_tree,sided_rt,sided_rl,cmp,sub_side}>
+    <Fork id=284 node=161 infork=69 branch=0 com_vars={0,old_tree,sided_rl,cmp,sub_side}>
+    <Inconsistency id=285 node=158 infork=25 branches={0,1} ind_vars={0,sided_rl,cmp,sub_side} dst_vars={{0,sided_rl,cmp,sub_side},{0,sided_rl,cmp,sub_side}}>
+    <DelTree id=286 node=158>
+    <Fork id=287 node=160 infork=64 new_fork=78 new_nodes={164,165,166} com_vars={new_rt,1,cmp,sub_side,0}>
+    <Fork id=288 node=160 infork=61 branch=0 com_vars={new_rt,1,cmp}>
+    <Fork id=289 node=165 infork=72 branch=0 com_vars={new_rt,sub_side,sided_rlr,0}>
+    <Fork id=290 node=166 infork=73 branch=0 com_vars={new_rt,sub_side,sided_rr,0}>
+    <Fork id=291 node=166 infork=82 branch=0 com_vars={sided_rt,sided_rr,1,cmp,sub_side}>
+    <Fork id=292 node=166 infork=71 branch=0 com_vars={sided_rl,sided_rt,1,cmp,sub_side}>
+    <Fork id=293 node=165 infork=82 branch=0 com_vars={sided_rl,sided_rlr,1,cmp,sub_side}>
+    <Fork id=294 node=164 infork=68 branch=0 com_vars={sided_rt,new_rt,1,cmp}>
+    <Fork id=295 node=164 infork=70 branch=0 com_vars={1,sided_rt,sided_rl,cmp,sub_side}>
+    <Inconsistency id=296 node=160 infork=25 branches={0,1} ind_vars={sided_rl,1,cmp,sub_side} dst_vars={{sided_rl,1,cmp,sub_side},{sided_rl,1,cmp,sub_side}}>
+    <DelTree id=297 node=160>
+    <Fork id=298 node=159 infork=74 port=RenodeEq branch=0 com_vars={sided_rl,new_lt,new_rt,cmp,sub_side,0}>
+    <Rename id=299 node=159 old=0 new=new_tree>
+    <Fork id=300 node=159 infork=48 branch=0 com_vars={new_lt,new_tree,sided_rt}>
+    <Fork id=301 node=159 infork=77 branch=0 com_vars={new_tree,sided_rt,old_tree}>
+    <MoveNode id=302 sel_node=107 tar_fork=4>
+    <Fork id=303 node=135 infork=76 port=RenodeRt branch=0 com_vars={old_tree,mid_lt,sided_rt,cmp,sub_side,0}>
+    <Rename id=304 node=135 old=0 new=new_tree>
+    <Fork id=305 node=134 infork=74 port=RenodeEq branch=0 com_vars={old_tree,mid_lt,sided_rt,cmp,sub_side,0}>
+    <Rename id=306 node=134 old=0 new=new_tree>
+    <Fork id=307 node=128 infork=75 port=RenodeLt branch=0 com_vars={old_tree,mid_lt,sided_rt,cmp,sub_side,0}>
+    <Rename id=308 node=128 old=0 new=new_tree>
+    <Fork id=309 node=135 infork=48 branch=0 com_vars={sided_rt,old_tree,new_tree}>
+    <Fork id=310 node=134 infork=46 branch=0 com_vars={mid_lt,new_tree,sided_rt}>
+    <Fork id=311 node=128 infork=46 branch=0 com_vars={mid_lt,new_tree,sided_lt}>
+    <Fork id=312 node=128 infork=48 branch=0 com_vars={sided_lt,old_tree,new_tree}>
+    <Fork id=313 node=131 infork=48 branch=0 com_vars={mid_lt,sided_lt,new_tree}>
+    <Fork id=314 node=131 infork=46 branch=0 com_vars={sided_lt,old_tree,new_tree}>
+    <Fork id=315 node=129 infork=48 branch=0 com_vars={sided_rt,old_tree,new_tree}>
+    <UniteNodes id=316 sel_node=131 tar_node=136 new_node=167 new_fork=79>
+    <MoveNode id=317 sel_node=70 tar_fork=4>
+    <DelTree id=318 fork=5>
+    <MoveNode id=319 sel_node=142 tar_fork=4>
+    <UniteNodes id=320 sel_node=136 tar_node=70 new_node=169 new_fork=81>
+    <Rename id=321 node=136 old=old_item new=2 alias>
+    <Rename id=322 node=136 old=new_item new=mid_up alias>
+    <Fork id=323 node=169 infork=52 branch=0 com_vars={mid_lt,mid_up,sided_lt,2}>
+    <Fork id=324 node=70 infork=10 branch=0 com_vars={old_tree}>
+    <Fork id=325 node=70 infork=35 branch=0 com_vars={old_tree,old_tree,old_item,cmp}>
+    <Fork id=326 node=136 infork=65 branch=0 com_vars={old_tree,old_item,sub_side,sided_lt}>
+    <Fork id=327 node=136 infork=56 branch=0 com_vars={old_tree,new_tree,cmp}>
+    <Fork id=328 node=70 infork=56 branch=0 com_vars={mid_up,new_tree,cmp}>
+    <Fork id=329 node=136 infork=33 new_fork=84 new_nodes={175,176} com_vars={new_tree,old_item,cmp}>
+    <Fork id=330 node=175 infork=64 new_fork=85 new_nodes={177,178,179} com_vars={new_tree,old_item,cmp,sub_side,0}>
+    <Fork id=331 node=178 infork=72 branch=0 com_vars={new_tree,sub_side,mid_lt,0}>
+    <Fork id=332 node=179 infork=73 branch=0 com_vars={new_tree,sub_side,sided_rt,0}>
+    <Inconsistency id=333 node=179 infork=64 branches={1,2} ind_vars={old_tree,old_item,cmp,sub_side} dst_vars={{old_tree,old_item,sub_side,sided_lt,cmp},{old_tree,old_item,sub_side,sided_rt,cmp}}>
+    <DelTree id=334 node=179>
+    <Fork id=335 node=178 infork=53 branch=0 com_vars={mid_lt,new_item,sided_lt,old_item}>
+    <Fork id=336 node=178 infork=59 branch=0 com_vars={mid_lt,new_item,sided_lt,old_item,cmp}>
+    <Fork id=337 node=178 infork=58 branch=0 com_vars={new_item,old_item,cmp}>
+    <Fork id=338 node=178 infork=35 branch=0 com_vars={mid_lt,old_item,new_item,cmp}>
+    <Fork id=339 node=178 infork=57 branch=0 com_vars={new_item,old_item,cmp}>
+    <Fork id=340 node=178 infork=80 branch=0 com_vars={mid_lt,new_item,cmp}>
+    <Inconsistency id=341 node=178 infork=33 branches={0,1} ind_vars={mid_lt,new_item,cmp} dst_vars={{mid_lt,new_item,cmp},{mid_lt,new_item,cmp}}>
+    <DelTree id=342 node=178>
+    <Fork id=343 node=177 infork=58 branch=0 com_vars={new_tree,old_item,cmp}>
+    <Fork id=344 node=177 infork=68 branch=0 com_vars={old_tree,new_tree,old_item,cmp}>
+    <Fork id=345 node=177 infork=35 branch=0 com_vars={sided_lt,old_item,old_tree,cmp}>
+    <Fork id=346 node=177 infork=81 branch=0 com_vars={old_tree,sided_lt,old_tree,cmp,sub_side}>
+    <Inconsistency id=347 node=177 infork=21 branches={1,2} ind_vars={old_tree,old_tree,cmp,sub_side} dst_vars={{old_tree,old_tree,cmp,sub_side},{old_tree,old_tree,cmp,sub_side}}>
+    <DelTree id=348 node=177>
+    <Fork id=349 node=70 infork=33 new_fork=86 new_nodes={180,181} com_vars={new_tree,old_item,cmp}>
+    <Fork id=350 node=180 infork=64 new_fork=87 new_nodes={182,183,184} com_vars={new_tree,old_item,cmp,sub_side,0}>
+    <Fork id=351 node=183 infork=72 branch=0 com_vars={new_tree,sub_side,mid_lt,0}>
+    <Fork id=352 node=184 infork=73 branch=0 com_vars={new_tree,sub_side,sided_rt,0}>
+    <Inconsistency id=353 node=184 infork=64 branches={0,2} ind_vars={old_tree,old_item,cmp,sub_side} dst_vars={{old_tree,old_item,cmp,sub_side},{old_tree,old_item,sub_side,sided_rt,cmp}}>
+    <DelTree id=354 node=184>
+    <Fork id=355 node=183 infork=81 branch=0 com_vars={new_tree,mid_lt,old_item,cmp,sub_side}>
+    <Fork id=356 node=183 infork=70 branch=0 com_vars={old_item,old_tree,mid_up,cmp,sub_side}>
+    <Fork id=357 node=183 infork=70 branch=0 com_vars={mid_up,new_tree,old_item,cmp,sub_side}>
+    <Fork id=358 node=183 infork=71 branch=0 com_vars={mid_up,old_item,mid_up,cmp,sub_side}>
+    <Fork id=359 node=183 infork=67 branch=0 com_vars={mid_up,2,mid_up,cmp}>
+    <Fork id=360 node=183 infork=57 branch=0 com_vars={mid_up,2,cmp}>
+    <Inconsistency id=361 node=183 infork=21 branches={1,2} ind_vars={old_item,mid_up,cmp,sub_side} dst_vars={{old_item,mid_up,cmp,sub_side},{mid_up,old_item,cmp,sub_side}}>
+    <DelTree id=362 node=183>
+    <Fork id=363 node=182 infork=70 branch=0 com_vars={old_item,old_tree,mid_up,cmp,sub_side}>
+    <Fork id=364 node=182 infork=70 branch=0 com_vars={new_tree,old_item,mid_up,cmp,sub_side}>
+    <Fork id=365 node=182 infork=57 branch=0 com_vars={mid_up,new_tree,cmp}>
+    <Fork id=366 node=182 infork=67 branch=0 com_vars={mid_up,2,mid_up,cmp}>
+    <Fork id=367 node=182 infork=70 branch=0 com_vars={mid_up,new_tree,mid_up,cmp,sub_side}>
+    <Inconsistency id=368 node=182 infork=21 branches={0,1} ind_vars={mid_up,mid_up,cmp,sub_side} dst_vars={{mid_up,mid_up,cmp,sub_side},{mid_up,mid_up,cmp,sub_side}}>
+    <DelTree id=369 node=182>
+    <Rename id=370 node=181 old=old_tree new=new_item alias>
+    <Fork id=371 node=181 infork=100 branch=0 com_vars={new_tree,old_item,old_tree,cmp}>
+    <Fork id=372 node=169 infork=59 branch=0 com_vars={mid_lt,mid_up,sided_lt,2,cmp}>
+    <Fork id=373 node=169 infork=58 branch=0 com_vars={mid_up,2,cmp}>
+    <Fork id=374 node=176 infork=100 branch=0 com_vars={new_tree,old_item,new_item,cmp}>
+    <Fork id=375 node=169 infork=78 new_fork=88 new_nodes={185,186,187} com_vars={new_tree,new_item,old_tree,old_item,cmp,0}>
+    <Fork id=376 node=186 infork=61 branch=0 com_vars={new_tree,0,cmp}>
+    <Fork id=377 node=187 infork=61 branch=0 com_vars={old_tree,0,cmp}>
+    <Fork id=378 node=187 infork=64 new_fork=89 new_nodes={188,189,190} com_vars={old_tree,0,cmp,sub_side,1}>
+    <Fork id=379 node=189 infork=72 branch=0 com_vars={old_tree,sub_side,sided_lt,1}>
+    <Fork id=380 node=190 infork=73 branch=0 com_vars={old_tree,sub_side,sided_rt,1}>
+    <Fork id=381 node=186 infork=64 new_fork=90 new_nodes={191,192,193} com_vars={new_tree,0,cmp,sub_side,1}>
+    <Fork id=382 node=192 infork=72 branch=0 com_vars={new_tree,sub_side,mid_lt,1}>
+    <Fork id=383 node=193 infork=73 branch=0 com_vars={new_tree,sub_side,sided_rt,1}>
+    <Fork id=384 node=192 infork=83 branch=0 com_vars={mid_lt,mid_up,sided_lt,2,0}>
+    <Fork id=385 node=192 infork=65 branch=0 com_vars={old_tree,0,sub_side,sided_lt}>
+    <Fork id=386 node=193 infork=66 branch=0 com_vars={old_tree,0,sub_side,sided_rt}>
+    <Inconsistency id=387 node=192 infork=33 branches={0,1} ind_vars={old_tree,0,cmp} dst_vars={{old_tree,0,cmp},{old_tree,0,cmp}}>
+    <Inconsistency id=388 node=193 infork=33 branches={0,1} ind_vars={old_tree,0,cmp} dst_vars={{old_tree,0,cmp},{old_tree,0,cmp}}>
+    <DelTree id=389 node=193>
+    <DelTree id=390 node=192>
+    <Fork id=391 node=189 infork=85 new_fork=91 new_nodes={194,195} com_vars={mid_lt,mid_up,sided_lt,2,0,cmp}>
+    <Fork id=392 node=194 infork=65 branch=0 com_vars={new_tree,0,sub_side,mid_lt}>
+    <Inconsistency id=393 node=194 infork=33 branches={0,1} ind_vars={new_tree,0,cmp} dst_vars={{new_tree,0,cmp},{new_tree,0,cmp}}>
+    <DelTree id=394 node=194>
+    <Fork id=395 node=190 infork=66 branch=0 com_vars={new_tree,0,sub_side,sided_rt}>
+    <Inconsistency id=396 node=190 infork=33 branches={0,1} ind_vars={new_tree,0,cmp} dst_vars={{new_tree,0,cmp},{new_tree,0,cmp}}>
+    <DelTree id=397 node=190>
+    <UniteNodes id=398 sel_node=191 tar_node=187 new_node=196 new_fork=92>
+    <MoveNode id=399 sel_node=188 tar_fork=92>
+    <Fork id=400 node=188 infork=58 branch=0 com_vars={old_tree,0,cmp}>
+    <Fork id=401 node=188 infork=101 branch=0 com_vars={new_item,0,old_tree,cmp}>
+    <Fork id=402 node=188 infork=35 branch=0 com_vars={old_tree,old_item,new_item,cmp}>
+    <Fork id=403 node=188 infork=100 branch=0 com_vars={new_tree,0,old_tree,cmp}>
+    <DelPredicate id=404 node=188 contain(old_tree, 0)>
+    <DelPredicate id=405 node=188 containno(new_tree, 0)>
+    <DelPredicate id=406 node=188 diff_cmp(new_item, 0, cmp)>
+    <DelPredicate id=407 node=188 same_cmp(old_tree, 0, cmp)>
+    <DelPredicate id=408 node=188 same_cmp(0, old_tree, cmp)>
+    <Fork id=409 node=191 infork=58 branch=0 com_vars={new_tree,0,cmp}>
+    <Fork id=410 node=191 infork=100 branch=0 com_vars={old_tree,0,new_tree,cmp}>
+    <DelPredicate id=411 node=191 contain(new_tree, 0)>
+    <DelPredicate id=412 node=191 containno(old_tree, 0)>
+    <DelPredicate id=413 node=191 same_cmp(new_tree, 0, cmp)>
+    <DelPredicate id=414 node=191 same_cmp(0, new_tree, cmp)>
+    <Fork id=415 node=195 infork=58 branch=0 com_vars={2,0,cmp}>
+    <Fork id=416 node=195 infork=101 branch=0 com_vars={new_item,0,2,cmp}>
+    <Fork id=417 node=195 infork=100 branch=0 com_vars={new_tree,0,2,cmp}>
+    <DelPredicate id=418 node=195 contain(old_tree, 0)>
+    <DelPredicate id=419 node=195 contain(sided_lt, 0)>
+    <DelPredicate id=420 node=195 containno(new_tree, 0)>
+    <DelPredicate id=421 node=195 diff_cmp(new_item, 0, cmp)>
+    <DelPredicate id=422 node=195 same_cmp(2, 0, cmp)>
+    <DelPredicate id=423 node=195 same_cmp(0, 2, cmp)>
+    <DelPredicate id=424 node=196 node_cmp(0) = cmp>
+    <Fork id=425 node=176 infork=10 branch=0 com_vars={old_tree}>
+    <Fork id=426 node=176 infork=35 branch=0 com_vars={old_tree,old_tree,new_tree,cmp}>
+    <Fork id=427 node=181 infork=35 branch=0 com_vars={sided_lt,2,mid_up,cmp}>
+    <Fork id=428 node=181 infork=35 branch=0 com_vars={sided_lt,mid_up,new_tree,cmp}>
+    <Fork id=429 node=181 infork=65 branch=0 com_vars={old_tree,new_tree,sub_side,sided_lt}>
+    <Inconsistency id=430 node=191 infork=33 branches={0,1} ind_vars={old_tree,new_tree,cmp} dst_vars={{old_tree,new_tree,cmp},{old_tree,new_tree,cmp}}>
+    <DelTree id=431 node=191>
+    <CloneFork id=432 sel_fork=88 tar_node=176 n_new_nodes=4 n_new_forks=2 oldnew_pairs={185,202,196,203,188,204,195,205,88,95,92,96}>
+    <Fork id=433 node=204 infork=58 branch=0 com_vars={old_tree,new_tree,cmp}>
+    <Fork id=434 node=204 infork=12 branch=0 com_vars={new_tree,cmp}>
+    <Fork id=435 node=204 infork=10 branch=0 com_vars={new_tree}>
+    <Fork id=436 node=204 infork=35 branch=0 com_vars={new_tree,new_tree,old_tree,cmp}>
+    <Inconsistency id=437 node=204 infork=33 branches={0,1} ind_vars={new_tree,old_tree,cmp} dst_vars={{new_tree,old_tree,cmp},{new_tree,old_tree,cmp}}>
+    <DelTree id=438 node=204>
+    <Fork id=439 node=205 infork=79 branch=0 com_vars={new_item,old_item,cmp}>
+    <Fork id=440 node=205 infork=56 branch=0 com_vars={old_item,new_item,cmp}>
+    <Inconsistency id=441 node=205 infork=34 branches={0,1} ind_vars={old_item,new_item,cmp} dst_vars={{old_item,new_item,cmp},{old_item,new_item,cmp}}>
+    <DelTree id=442 node=205>
+    <CloneFork id=443 sel_fork=88 tar_node=181 n_new_nodes=4 n_new_forks=2 oldnew_pairs={185,206,196,207,188,208,195,209,88,97,92,98}>
+    <Fork id=444 node=208 infork=67 branch=0 com_vars={old_tree,old_item,old_tree,cmp}>
+    <Inconsistency id=445 node=208 infork=34 branches={0,1} ind_vars={old_tree,old_tree,cmp} dst_vars={{old_tree,old_tree,cmp},{old_tree,old_tree,cmp}}>
+    <DelTree id=446 node=208>
+    <Fork id=447 node=209 infork=68 branch=0 com_vars={2,mid_up,new_tree,cmp}>
+    <Fork id=448 node=209 infork=100 branch=0 com_vars={new_tree,2,mid_up,cmp}>
+    <Fork id=449 node=209 infork=100 branch=0 com_vars={new_tree,mid_up,new_tree,cmp}>
+    <Fork id=450 node=209 infork=12 branch=0 com_vars={new_tree,cmp}>
+    <Fork id=451 node=209 infork=10 branch=0 com_vars={new_tree}>
+    <Inconsistency id=452 node=209 infork=33 branches={0,1} ind_vars={new_tree,new_tree,cmp} dst_vars={{new_tree,new_tree,cmp},{new_tree,new_tree,cmp}}>
+    <DelTree id=453 node=209>
+    <DelTree id=454 fork=88>
+    <DelTree id=455 fork=46>
+    <DelTree id=456 fork=31>
+    <Fork id=457 node=77 infork=48 branch=0 com_vars={mid_lt,old_tree,new_tree}>
+    <DelTree id=458 fork=40>
+    <Fork id=459 node=79 infork=48 branch=0 com_vars={old_rt,old_tree,new_tree}>
+    <Fork id=460 node=80 infork=46 branch=0 com_vars={mid_lt,new_tree,sided_rt}>
+    <Fork id=461 node=80 infork=48 branch=0 com_vars={sided_rt,sided_lt,new_tree}>
+    <Fork id=462 node=80 infork=46 branch=0 com_vars={sided_lt,old_tree,new_tree}>
+    <DelTree id=463 fork=39>
+    <MoveNode id=464 sel_node=80 tar_fork=37>
+    <UniteNodes id=465 sel_node=77 tar_node=79 new_node=210 new_fork=99>
+    <DelTree id=466 fork=99>
+    <Rename id=467 node=75 old=old_item new=new_item alias>
+    <Fork id=468 node=75 infork=1 branch=0 com_vars={new_tree,old_rt}>
+    <Fork id=469 node=75 infork=10 branch=0 com_vars={old_tree}>
+    <Fork id=470 node=75 infork=35 branch=0 com_vars={old_tree,old_tree,old_item,cmp}>
+    <Fork id=471 node=75 infork=12 branch=0 com_vars={old_item,cmp}>
+    <Fork id=472 node=75 infork=41 branch=0 com_vars={new_tree,old_item}>
+    <Fork id=473 node=75 infork=67 branch=0 com_vars={old_item,old_tree,old_item,cmp}>
+    <Fork id=474 node=75 infork=102 new_fork=100 new_nodes={211,212,213} com_vars={new_tree,old_item,old_tree,old_item,cmp,0}>
+    <Fork id=475 node=212 infork=31 branch=0 com_vars={new_tree,0}>
+    <Inconsistency id=476 node=212 infork=36 branches={0,1} ind_vars={new_tree} dst_vars={{new_tree},{new_tree}}>
+    <DelTree id=477 node=212>
+    <Fork id=478 node=213 infork=64 new_fork=101 new_nodes={214,215,216} com_vars={old_tree,0,cmp,side,1}>
+    <Fork id=479 node=213 infork=61 branch=0 com_vars={old_tree,0,cmp}>
+    <Fork id=480 node=214 infork=67 branch=0 com_vars={old_item,old_tree,0,cmp}>
+    <Inconsistency id=481 node=214 infork=34 branches={0,1} ind_vars={old_item,0,cmp} dst_vars={{old_item,0,cmp},{old_item,0,cmp}}>
+    <Fork id=482 node=215 infork=72 branch=0 com_vars={old_tree,side,new_tree,1}>
+    <Fork id=483 node=216 infork=73 branch=0 com_vars={old_tree,side,new_tree,1}>
+    <Inconsistency id=484 node=216 infork=64 branches={1,2} ind_vars={old_tree,0,cmp,side} dst_vars={{old_tree,0,side,new_tree,cmp},{old_tree,0,side,new_tree,cmp}}>
+    <Inconsistency id=485 node=215 infork=64 branches={1,2} ind_vars={old_tree,0,cmp,side} dst_vars={{old_tree,0,side,new_tree,cmp},{old_tree,0,side,new_tree,cmp}}>
+    <DelTree id=486 node=213>
+    <CloneFork id=487 sel_fork=2 tar_node=211 n_new_nodes=2 n_new_forks=1 oldnew_pairs={5,217,6,218,2,102}>
+    <DelTree id=488 node=218>
+    <CloneFork id=489 sel_fork=1 tar_node=167 n_new_nodes=2 n_new_forks=1 oldnew_pairs={3,219,4,220,1,103}>
+    <DelTree id=490 node=220>
+    <CloneFork id=491 sel_fork=1 tar_node=210 n_new_nodes=2 n_new_forks=1 oldnew_pairs={3,221,4,222,1,104}>
+    <DelTree id=492 node=222>
+    <CloneFork id=493 sel_fork=2 tar_node=131 n_new_nodes=2 n_new_forks=1 oldnew_pairs={5,223,6,224,2,105}>
+    <DelTree id=494 node=224>
+    <CloneFork id=495 sel_fork=2 tar_node=80 n_new_nodes=2 n_new_forks=1 oldnew_pairs={5,225,6,226,2,106}>
+    <DelTree id=496 node=226>
+    <Fork id=497 node=142 infork=52 branch=0 com_vars={mid_lt,new_item,sided_lt,old_item}>
+    <Fork id=498 node=142 infork=65 branch=0 com_vars={old_tree,old_item,sub_side,sided_lt}>
+    <Fork id=499 node=142 infork=18 branch=0 com_vars={sub_side,new_tree,new_lt}>
+    <Fork id=500 node=142 infork=89 branch=0 com_vars={new_tree,new_lt}>
+    <Fork id=501 node=142 infork=11 branch=0 com_vars={new_tree}>
+    <Fork id=502 node=142 infork=12 branch=0 com_vars={new_lt,cmp}>
+    <Fork id=503 node=142 infork=10 branch=0 com_vars={new_lt}>
+    <Fork id=504 node=142 infork=65 branch=0 com_vars={new_tree,new_lt,sub_side,new_lt}>
+    <Fork id=505 node=142 infork=80 branch=0 com_vars={new_tree,new_lt,cmp}>
+    <Fork id=506 node=142 infork=59 branch=0 com_vars={mid_lt,new_item,sided_lt,old_item,cmp}>
+    <Fork id=507 node=142 infork=58 branch=0 com_vars={new_item,old_item,cmp}>
+    <Fork id=508 node=142 infork=57 branch=0 com_vars={new_item,old_item,cmp}>
+    <Fork id=509 node=147 infork=33 new_fork=111 new_nodes={236,237} com_vars={new_lt,old_item,cmp}>
+    <Fork id=510 node=236 infork=64 new_fork=112 new_nodes={238,239,240} com_vars={new_lt,old_item,cmp,sub_side,0}>
+    <Fork id=511 node=239 infork=72 branch=0 com_vars={new_lt,sub_side,mid_lt,0}>
+    <Fork id=512 node=240 infork=73 branch=0 com_vars={new_lt,sub_side,sided_rl,0}>
+    <Fork id=513 node=142 infork=60 new_fork=113 new_nodes={241,242} com_vars={mid_lt,new_item,sided_lt,old_item,cmp}>
+    <Fork id=514 node=242 infork=53 branch=0 com_vars={mid_lt,new_item,sided_lt,old_item}>
+    <Fork id=515 node=241 infork=53 branch=0 com_vars={mid_lt,new_item,sided_lt,old_item}>
+    <DelTree id=516 fork=113>
+    <Fork id=517 node=239 infork=100 branch=0 com_vars={mid_lt,new_item,old_item,cmp}>
+    <Fork id=518 node=239 infork=80 branch=0 com_vars={mid_lt,old_item,cmp}>
+    <Inconsistency id=519 node=239 infork=33 branches={0,1} ind_vars={mid_lt,old_item,cmp} dst_vars={{mid_lt,old_item,cmp},{mid_lt,old_item,cmp}}>
+    <DelTree id=520 node=239>
+    <Fork id=521 node=142 infork=33 new_fork=114 new_nodes={243,244} com_vars={sided_rt,old_item,cmp}>
+    <Inconsistency id=522 node=243 infork=64 branches={1,2} ind_vars={old_tree,old_item,cmp,sub_side} dst_vars={{old_tree,old_item,sub_side,sided_lt,cmp},{old_tree,old_item,sub_side,sided_rt,cmp}}>
+    <DelTree id=523 node=243>
+    <Fork id=524 node=240 infork=65 branch=0 com_vars={sided_rt,old_item,sub_side,sided_rl}>
+    <Inconsistency id=525 node=240 infork=33 branches={0,1} ind_vars={sided_rt,old_item,cmp} dst_vars={{sided_rt,old_item,cmp},{sided_rt,old_item,cmp}}>
+    <DelTree id=526 node=240>
+    <Fork id=527 node=238 infork=68 branch=0 com_vars={old_tree,new_lt,old_item,cmp}>
+    <Fork id=528 node=238 infork=70 branch=0 com_vars={old_item,old_tree,old_item,cmp,sub_side}>
+    <Inconsistency id=529 node=238 infork=21 branches={1,2} ind_vars={old_item,old_item,cmp,sub_side} dst_vars={{old_item,old_item,cmp,sub_side},{old_item,old_item,cmp,sub_side}}>
+    <DelTree id=530 node=238>
+    <Fork id=531 node=159 infork=33 new_fork=115 new_nodes={245,246} com_vars={new_lt,old_item,cmp}>
+    <Fork id=532 node=245 infork=64 new_fork=116 new_nodes={247,248,249} com_vars={new_lt,old_item,cmp,sub_side,0}>
+    <Fork id=533 node=248 infork=72 branch=0 com_vars={new_lt,sub_side,mid_lt,0}>
+    <Fork id=534 node=249 infork=73 branch=0 com_vars={new_lt,sub_side,sided_rll,0}>
+    <Fork id=535 node=249 infork=65 branch=0 com_vars={sided_rl,old_item,sub_side,sided_rll}>
+    <Fork id=536 node=249 infork=65 branch=0 com_vars={sided_rt,old_item,sub_side,sided_rl}>
+    <Inconsistency id=537 node=249 infork=33 branches={0,1} ind_vars={sided_rt,old_item,cmp} dst_vars={{sided_rt,old_item,cmp},{sided_rt,old_item,cmp}}>
+    <DelTree id=538 node=249>
+    <Fork id=539 node=248 infork=35 branch=0 com_vars={mid_lt,old_item,new_item,cmp}>
+    <Fork id=540 node=248 infork=100 branch=0 com_vars={mid_lt,new_item,old_item,cmp}>
+    <Fork id=541 node=248 infork=31 branch=0 com_vars={mid_lt,new_item}>
+    <Fork id=542 node=248 infork=80 branch=0 com_vars={mid_lt,new_item,cmp}>
+    <Inconsistency id=543 node=248 infork=33 branches={0,1} ind_vars={mid_lt,old_item,cmp} dst_vars={{mid_lt,old_item,cmp},{mid_lt,old_item,cmp}}>
+    <DelTree id=544 node=248>
+    <Fork id=545 node=247 infork=69 branch=0 com_vars={new_lt,old_item,old_tree,cmp,sub_side}>
+    <Fork id=546 node=247 infork=69 branch=0 com_vars={old_tree,new_lt,old_tree,cmp,sub_side}>
+    <Inconsistency id=547 node=247 infork=21 branches={1,2} ind_vars={old_tree,old_tree,cmp,sub_side} dst_vars={{old_tree,old_tree,cmp,sub_side},{old_tree,old_tree,cmp,sub_side}}>
+    <DelTree id=548 node=247>
+    <Fork id=549 node=237 infork=19 branch=0 com_vars={sub_side,sided_rt,sided_rr}>
+    <Fork id=550 node=237 infork=36 new_fork=117 new_nodes={250,251} com_vars={sided_rr}>
+    <Inconsistency id=551 node=250 infork=37 branches={0,1} ind_vars={sided_rr} dst_vars={{sided_rr},{mid_lt,sided_rr}}>
+    <DelTree id=552 node=250>
+    <Fork id=553 node=251 infork=10 branch=0 com_vars={sided_rr}>
+    <Fork id=554 node=251 infork=66 branch=0 com_vars={sided_rt,sided_rr,sub_side,sided_rr}>
+    <Fork id=555 node=251 infork=61 branch=0 com_vars={sided_rt,sided_rr,cmp}>
+    <Fork id=556 node=251 infork=33 new_fork=118 new_nodes={252,253} com_vars={sided_rr,old_item,cmp}>
+    <Fork id=557 node=252 infork=66 branch=0 com_vars={sided_rt,old_item,sub_side,sided_rr}>
+    <Inconsistency id=558 node=252 infork=33 branches={0,1} ind_vars={sided_rt,old_item,cmp} dst_vars={{sided_rt,old_item,cmp},{sided_rt,old_item,cmp}}>
+    <DelTree id=559 node=252>
+    <Fork id=560 node=246 infork=33 new_fork=119 new_nodes={254,255} com_vars={new_rt,old_item,cmp}>
+    <Fork id=561 node=254 infork=64 new_fork=120 new_nodes={256,257,258} com_vars={new_rt,old_item,cmp,sub_side,0}>
+    <Fork id=562 node=257 infork=72 branch=0 com_vars={new_rt,sub_side,sided_rlr,0}>
+    <Fork id=563 node=258 infork=73 branch=0 com_vars={new_rt,sub_side,sided_rr,0}>
+    <Fork id=564 node=258 infork=66 branch=0 com_vars={sided_rt,old_item,sub_side,sided_rr}>
+    <Fork id=565 node=257 infork=90 branch=0 com_vars={sided_rt,sided_rl,sided_rlr}>
+    <Fork id=566 node=257 infork=103 branch=0 com_vars={sided_rt,sided_rlr,old_item}>
+    <Inconsistency id=567 node=257 infork=33 branches={0,1} ind_vars={sided_rt,old_item,cmp} dst_vars={{sided_rt,old_item,cmp},{sided_rt,old_item,cmp}}>
+    <Inconsistency id=568 node=258 infork=33 branches={0,1} ind_vars={sided_rt,old_item,cmp} dst_vars={{sided_rt,old_item,cmp},{sided_rt,old_item,cmp}}>
+    <DelTree id=569 node=257>
+    <DelTree id=570 node=258>
+    <Fork id=571 node=256 infork=82 branch=0 com_vars={old_tree,sided_rt,sided_rt,cmp,sub_side}>
+    <Fork id=572 node=256 infork=71 branch=0 com_vars={old_item,old_tree,sided_rt,cmp,sub_side}>
+    <Fork id=573 node=256 infork=58 branch=0 com_vars={new_rt,old_item,cmp}>
+    <Fork id=574 node=256 infork=69 branch=0 com_vars={new_rt,old_item,old_tree,cmp,sub_side}>
+    <Fork id=575 node=256 infork=71 branch=0 com_vars={new_rt,old_tree,sided_rt,cmp,sub_side}>
+    <Fork id=576 node=256 infork=69 branch=0 com_vars={sided_rt,new_rt,old_tree,cmp,sub_side}>
+    <Inconsistency id=577 node=256 infork=21 branches={1,2} ind_vars={old_tree,sided_rt,cmp,sub_side} dst_vars={{old_tree,sided_rt,cmp,sub_side},{sided_rt,old_tree,cmp,sub_side}}>
+    <DelTree id=578 node=256>
+    <Fork id=579 node=244 infork=33 new_fork=121 new_nodes={259,260} com_vars={new_tree,new_item,cmp}>
+    <Fork id=580 node=259 infork=35 branch=0 com_vars={new_tree,new_item,old_item,cmp}>
+    <Fork id=581 node=259 infork=64 new_fork=122 new_nodes={261,262,263} com_vars={new_tree,old_item,cmp,sub_side,0}>
+    <Fork id=582 node=262 infork=72 branch=0 com_vars={new_tree,sub_side,new_lt,0}>
+    <Fork id=583 node=263 infork=73 branch=0 com_vars={new_tree,sub_side,new_rt,0}>
+    <Inconsistency id=584 node=263 infork=33 branches={0,1} ind_vars={new_rt,old_item,cmp} dst_vars={{new_rt,old_item,cmp},{new_rt,old_item,cmp}}>
+    <Inconsistency id=585 node=262 infork=33 branches={0,1} ind_vars={new_lt,old_item,cmp} dst_vars={{new_lt,old_item,cmp},{new_lt,old_item,cmp}}>
+    <Fork id=586 node=261 infork=69 branch=0 com_vars={new_tree,old_item,old_tree,cmp,sub_side}>
+    <DelTree id=587 node=262>
+    <DelTree id=588 node=263>
+    <CloneFork id=589 sel_fork=121 tar_node=253 n_new_nodes=2 n_new_forks=1 oldnew_pairs={261,264,260,265,121,123}>
+    <Fork id=590 node=264 infork=82 branch=0 com_vars={old_tree,sided_rt,sided_rt,cmp,sub_side}>
+    <Fork id=591 node=264 infork=69 branch=0 com_vars={sided_rt,new_tree,old_tree,cmp,sub_side}>
+    <Inconsistency id=592 node=264 infork=21 branches={1,2} ind_vars={old_tree,sided_rt,cmp,sub_side} dst_vars={{old_tree,sided_rt,cmp,sub_side},{sided_rt,old_tree,cmp,sub_side}}>
+    <DelTree id=593 node=264>
+    <CloneFork id=594 sel_fork=121 tar_node=255 n_new_nodes=2 n_new_forks=1 oldnew_pairs={261,266,260,267,121,124}>
+    <Fork id=595 node=266 infork=82 branch=0 com_vars={old_tree,sided_rt,sided_rl,cmp,sub_side}>
+    <Fork id=596 node=266 infork=69 branch=0 com_vars={sided_rl,new_tree,old_tree,cmp,sub_side}>
+    <Inconsistency id=597 node=266 infork=21 branches={1,2} ind_vars={old_tree,sided_rl,cmp,sub_side} dst_vars={{old_tree,sided_rl,cmp,sub_side},{sided_rl,old_tree,cmp,sub_side}}>
+    <DelTree id=598 node=266>
+    <DelTree id=599 fork=121>
+    <Fork id=600 node=244 infork=102 new_fork=125 new_nodes={268,269,270} com_vars={new_tree,new_item,old_tree,old_item,cmp,0}>
+    <Fork id=601 node=269 infork=64 new_fork=126 new_nodes={271,272,273} com_vars={new_tree,0,cmp,sub_side,1}>
+    <Fork id=602 node=272 infork=72 branch=0 com_vars={new_tree,sub_side,new_lt,1}>
+    <Fork id=603 node=273 infork=73 branch=0 com_vars={new_tree,sub_side,new_rt,1}>
+    <Fork id=604 node=269 infork=61 branch=0 com_vars={new_tree,0,cmp}>
+    <Fork id=605 node=270 infork=61 branch=0 com_vars={old_tree,0,cmp}>
+    <UniteNodes id=606 sel_node=270 tar_node=269 new_node=274 new_fork=127>
+    <Fork id=607 node=274 infork=33 new_fork=128 new_nodes={275,276} com_vars={old_tree,0,cmp}>
+    <Fork id=608 node=275 infork=64 new_fork=129 new_nodes={277,278,279} com_vars={old_tree,0,cmp,sub_side,1}>
+    <Fork id=609 node=278 infork=72 branch=0 com_vars={old_tree,sub_side,sided_lt,1}>
+    <Fork id=610 node=279 infork=73 branch=0 com_vars={old_tree,sub_side,sided_rt,1}>
+    <Fork id=611 node=277 infork=58 branch=0 com_vars={old_tree,0,cmp}>
+    <Fork id=612 node=277 infork=67 branch=0 com_vars={0,old_tree,new_lt,cmp}>
+    <Fork id=613 node=277 infork=58 branch=0 com_vars={0,new_lt,cmp}>
+    <Fork id=614 node=279 infork=64 new_fork=130 new_nodes={280,281,282} com_vars={sided_rt,0,cmp,sub_side,1}>
+    <Fork id=615 node=281 infork=72 branch=0 com_vars={sided_rt,sub_side,sided_rl,1}>
+    <Fork id=616 node=282 infork=73 branch=0 com_vars={sided_rt,sub_side,sided_rr,1}>
+    <CloneFork id=617 sel_fork=128 tar_node=270 n_new_nodes=8 n_new_forks=3 oldnew_pairs={275,283,277,284,278,285,279,286,280,287,281,288,282,289,276,290,128,131,129,132,130,133}>
+    <Inconsistency id=618 node=290 infork=33 branches={0,1} ind_vars={old_tree,0,cmp} dst_vars={{old_tree,0,cmp},{old_tree,0,cmp}}>
+    <DelTree id=619 node=290>
+    <DelTree id=620 fork=128>
+    <CloneFork id=621 sel_fork=125 tar_node=265 n_new_nodes=13 n_new_forks=5 oldnew_pairs={268,299,274,300,283,301,284,302,285,303,286,304,287,305,288,306,289,307,269,308,271,309,272,310,273,311,125,137,127,138,132,139,133,140,126,141}>
+    <Fork id=622 node=307 infork=20 branch=0 com_vars={sub_side,new_tree,sided_rr}>
+    <Fork id=623 node=307 infork=103 branch=0 com_vars={new_tree,sided_rr,0}>
+    <Fork id=624 node=306 infork=20 branch=0 com_vars={sub_side,new_lt,sided_rl}>
+    <Fork id=625 node=306 infork=90 branch=0 com_vars={new_tree,new_lt,sided_rl}>
+    <Fork id=626 node=306 infork=103 branch=0 com_vars={new_tree,sided_rl,0}>
+    <Fork id=627 node=305 infork=58 branch=0 com_vars={sided_rt,0,cmp}>
+    <Fork id=628 node=305 infork=67 branch=0 com_vars={0,sided_rt,new_tree,cmp}>
+    <Fork id=629 node=305 infork=58 branch=0 com_vars={0,new_tree,cmp}>
+    <Fork id=630 node=305 infork=10 branch=0 com_vars={new_tree}>
+    <Fork id=631 node=305 infork=35 branch=0 com_vars={new_tree,new_tree,0,cmp}>
+    <Inconsistency id=632 node=304 infork=33 branches={0,1} ind_vars={new_tree,0,cmp} dst_vars={{new_tree,0,cmp},{new_tree,0,cmp}}>
+    <DelTree id=633 node=304>
+    <Fork id=634 node=303 infork=85 new_fork=142 new_nodes={312,313} com_vars={mid_lt,new_item,sided_lt,old_item,0,cmp}>
+    <Fork id=635 node=312 infork=65 branch=0 com_vars={new_lt,0,sub_side,mid_lt}>
+    <Fork id=636 node=312 infork=65 branch=0 com_vars={new_tree,0,sub_side,new_lt}>
+    <Inconsistency id=637 node=312 infork=33 branches={0,1} ind_vars={new_tree,0,cmp} dst_vars={{new_tree,0,cmp},{new_tree,0,cmp}}>
+    <DelTree id=638 node=312>
+    <Fork id=639 node=313 infork=67 branch=0 com_vars={new_item,old_item,0,cmp}>
+    <Inconsistency id=640 node=313 infork=34 branches={0,1} ind_vars={new_item,0,cmp} dst_vars={{new_item,0,cmp},{new_item,0,cmp}}>
+    <DelTree id=641 node=313>
+    <Fork id=642 node=302 infork=35 branch=0 com_vars={new_tree,new_lt,0,cmp}>
+    <Inconsistency id=643 node=302 infork=33 branches={0,1} ind_vars={new_tree,0,cmp} dst_vars={{new_tree,0,cmp},{new_tree,0,cmp}}>
+    <DelTree id=644 node=302>
+    <Fork id=645 node=309 infork=35 branch=0 com_vars={old_tree,sided_rt,new_tree,cmp}>
+    <Fork id=646 node=309 infork=35 branch=0 com_vars={old_tree,new_tree,0,cmp}>
+    <Fork id=647 node=310 infork=64 new_fork=143 new_nodes={314,315,316} com_vars={new_lt,0,cmp,sub_side,1}>
+    <Fork id=648 node=315 infork=72 branch=0 com_vars={new_lt,sub_side,mid_lt,1}>
+    <Fork id=649 node=316 infork=73 branch=0 com_vars={new_lt,sub_side,sided_rl,1}>
+    <Fork id=650 node=316 infork=65 branch=0 com_vars={sided_rt,0,sub_side,sided_rl}>
+    <Fork id=651 node=316 infork=66 branch=0 com_vars={old_tree,0,sub_side,sided_rt}>
+    <Fork id=652 node=315 infork=83 branch=0 com_vars={mid_lt,new_item,sided_lt,old_item,0}>
+    <Fork id=653 node=315 infork=65 branch=0 com_vars={old_tree,0,sub_side,sided_lt}>
+    <Fork id=654 node=314 infork=68 branch=0 com_vars={old_tree,new_lt,0,cmp}>
+    <Fork id=655 node=314 infork=10 branch=0 com_vars={old_tree}>
+    <Fork id=656 node=314 infork=58 branch=0 com_vars={0,old_tree,cmp}>
+    <Fork id=657 node=314 infork=35 branch=0 com_vars={old_tree,old_tree,0,cmp}>
+    <Inconsistency id=658 node=310 infork=33 branches={0,1} ind_vars={old_tree,0,cmp} dst_vars={{old_tree,0,cmp},{old_tree,0,cmp}}>
+    <Inconsistency id=659 node=309 infork=33 branches={0,1} ind_vars={old_tree,0,cmp} dst_vars={{old_tree,0,cmp},{old_tree,0,cmp}}>
+    <Fork id=660 node=311 infork=20 branch=0 com_vars={sub_side,sided_rt,sided_rr}>
+    <Fork id=661 node=311 infork=20 branch=0 com_vars={sub_side,old_tree,sided_rt}>
+    <Fork id=662 node=311 infork=90 branch=0 com_vars={old_tree,sided_rt,sided_rr}>
+    <Fork id=663 node=311 infork=103 branch=0 com_vars={old_tree,sided_rr,0}>
+    <Inconsistency id=664 node=308 infork=33 branches={0,1} ind_vars={old_tree,0,cmp} dst_vars={{old_tree,0,cmp},{old_tree,0,cmp}}>
+    <DelTree id=665 node=308>
+    <CloneFork id=666 sel_fork=125 tar_node=267 n_new_nodes=13 n_new_forks=5 oldnew_pairs={268,317,274,318,283,319,284,320,285,321,286,322,287,323,288,324,289,325,269,326,271,327,272,328,273,329,125,144,127,145,132,146,133,147,126,148}>
+    <Fork id=667 node=328 infork=64 new_fork=149 new_nodes={330,331,332} com_vars={new_lt,0,cmp,sub_side,1}>
+    <Fork id=668 node=331 infork=72 branch=0 com_vars={new_lt,sub_side,mid_lt,1}>
+    <Fork id=669 node=332 infork=73 branch=0 com_vars={new_lt,sub_side,sided_rll,1}>
+    <Fork id=670 node=329 infork=64 new_fork=150 new_nodes={333,334,335} com_vars={new_rt,0,cmp,sub_side,1}>
+    <Fork id=671 node=334 infork=72 branch=0 com_vars={new_rt,sub_side,sided_rlr,1}>
+    <Fork id=672 node=335 infork=73 branch=0 com_vars={new_rt,sub_side,sided_rr,1}>
+    <Fork id=673 node=320 infork=70 branch=0 com_vars={0,old_tree,old_item,cmp,sub_side}>
+    <Fork id=674 node=320 infork=69 branch=0 com_vars={new_item,old_item,0,cmp,sub_side}>
+    <Fork id=675 node=320 infork=35 branch=0 com_vars={new_lt,new_lt,0,cmp}>
+    <Fork id=676 node=320 infork=65 branch=0 com_vars={new_tree,0,sub_side,new_lt}>
+    <Fork id=677 node=321 infork=85 new_fork=152 new_nodes={339,340} com_vars={mid_lt,new_item,sided_lt,old_item,0,cmp}>
+    <Fork id=678 node=339 infork=65 branch=0 com_vars={new_lt,0,sub_side,mid_lt}>
+    <Fork id=679 node=339 infork=65 branch=0 com_vars={new_tree,0,sub_side,new_lt}>
+    <Fork id=680 node=340 infork=67 branch=0 com_vars={new_item,old_item,0,cmp}>
+    <Inconsistency id=681 node=340 infork=34 branches={0,1} ind_vars={new_item,0,cmp} dst_vars={{new_item,0,cmp},{new_item,0,cmp}}>
+    <DelTree id=682 node=340>
+    <Fork id=683 node=323 infork=58 branch=0 com_vars={sided_rt,0,cmp}>
+    <Fork id=684 node=323 infork=67 branch=0 com_vars={0,sided_rt,new_rt,cmp}>
+    <Fork id=685 node=323 infork=58 branch=0 com_vars={0,new_rt,cmp}>
+    <Fork id=686 node=323 infork=12 branch=0 com_vars={new_rt,cmp}>
+    <Fork id=687 node=323 infork=10 branch=0 com_vars={new_rt}>
+    <Fork id=688 node=323 infork=35 branch=0 com_vars={new_rt,new_rt,0,cmp}>
+    <Fork id=689 node=323 infork=66 branch=0 com_vars={new_tree,0,sub_side,new_rt}>
+    <Fork id=690 node=324 infork=64 new_fork=153 new_nodes={341,342,343} com_vars={sided_rl,0,cmp,sub_side,1}>
+    <Fork id=691 node=342 infork=72 branch=0 com_vars={sided_rl,sub_side,sided_rll,1}>
+    <Fork id=692 node=343 infork=73 branch=0 com_vars={sided_rl,sub_side,sided_rlr,1}>
+    <Fork id=693 node=343 infork=65 branch=0 com_vars={new_rt,0,sub_side,sided_rlr}>
+    <Fork id=694 node=322 infork=12 branch=0 com_vars={new_rt,cmp}>
+    <Fork id=695 node=322 infork=10 branch=0 com_vars={new_rt}>
+    <Fork id=696 node=343 infork=66 branch=0 com_vars={new_tree,0,sub_side,new_rt}>
+    <Fork id=697 node=342 infork=66 branch=0 com_vars={new_lt,0,sub_side,sided_rll}>
+    <Fork id=698 node=342 infork=65 branch=0 com_vars={new_tree,0,sub_side,new_lt}>
+    <Fork id=699 node=325 infork=66 branch=0 com_vars={new_rt,0,sub_side,sided_rr}>
+    <Fork id=700 node=325 infork=66 branch=0 com_vars={new_tree,0,sub_side,new_rt}>
+    <Fork id=701 node=341 infork=58 branch=0 com_vars={sided_rl,0,cmp}>
+    <Fork id=702 node=341 infork=67 branch=0 com_vars={0,sided_rl,new_tree,cmp}>
+    <Fork id=703 node=341 infork=58 branch=0 com_vars={0,new_tree,cmp}>
+    <Fork id=704 node=341 infork=10 branch=0 com_vars={new_tree}>
+    <Fork id=705 node=341 infork=35 branch=0 com_vars={new_tree,new_tree,0,cmp}>
+    <Inconsistency id=706 node=319 infork=33 branches={0,1} ind_vars={new_tree,0,cmp} dst_vars={{new_tree,0,cmp},{new_tree,0,cmp}}>
+    <DelTree id=707 node=319>
+    <DelTree id=708 fork=125>
+    <Fork id=709 node=327 infork=67 branch=0 com_vars={sided_rl,new_tree,0,cmp}>
+    <Fork id=710 node=327 infork=35 branch=0 com_vars={sided_rl,sided_rl,0,cmp}>
+    <Fork id=711 node=327 infork=66 branch=0 com_vars={old_tree,sided_rl,sub_side,sided_rt}>
+    <Fork id=712 node=327 infork=35 branch=0 com_vars={old_tree,sided_rl,0,cmp}>
+    <Fork id=713 node=330 infork=67 branch=0 com_vars={old_tree,new_lt,0,cmp}>
+    <Fork id=714 node=330 infork=10 branch=0 com_vars={old_tree}>
+    <Fork id=715 node=330 infork=35 branch=0 com_vars={old_tree,old_tree,0,cmp}>
+    <Fork id=716 node=331 infork=83 branch=0 com_vars={mid_lt,new_item,sided_lt,old_item,0}>
+    <Fork id=717 node=331 infork=65 branch=0 com_vars={old_tree,0,sub_side,sided_lt}>
+    <Fork id=718 node=332 infork=20 branch=0 com_vars={sub_side,old_tree,sided_rt}>
+    <Fork id=719 node=332 infork=90 branch=0 com_vars={old_tree,sided_rt,sided_rll}>
+    <Fork id=720 node=332 infork=103 branch=0 com_vars={old_tree,sided_rll,0}>
+    <Fork id=721 node=333 infork=35 branch=0 com_vars={old_tree,sided_rt,new_rt,cmp}>
+    <Fork id=722 node=333 infork=35 branch=0 com_vars={old_tree,new_rt,0,cmp}>
+    <Fork id=723 node=334 infork=90 branch=0 com_vars={sided_rt,sided_rl,sided_rlr}>
+    <Fork id=724 node=334 infork=20 branch=0 com_vars={sub_side,old_tree,sided_rt}>
+    <Fork id=725 node=334 infork=90 branch=0 com_vars={old_tree,sided_rt,sided_rlr}>
+    <Fork id=726 node=334 infork=103 branch=0 com_vars={old_tree,sided_rlr,0}>
+    <Fork id=727 node=335 infork=20 branch=0 com_vars={sub_side,sided_rt,sided_rr}>
+    <Fork id=728 node=335 infork=20 branch=0 com_vars={sub_side,old_tree,sided_rt}>
+    <Fork id=729 node=335 infork=90 branch=0 com_vars={old_tree,sided_rt,sided_rr}>
+    <Fork id=730 node=335 infork=103 branch=0 com_vars={old_tree,sided_rr,0}>
+    <Inconsistency id=731 node=326 infork=33 branches={0,1} ind_vars={old_tree,0,cmp} dst_vars={{old_tree,0,cmp},{old_tree,0,cmp}}>
+    <DelTree id=732 node=326>
+    <Fork id=733 node=145 infork=48 branch=0 com_vars={mid_lt,new_lt,sided_lt}>
+    <Fork id=734 node=145 infork=44 branch=0 com_vars={new_lt,sided_rr}>
+    <Fork id=735 node=143 infork=46 branch=0 com_vars={new_lt,new_tree,sided_rt}>
+    <Fork id=736 node=143 infork=77 branch=0 com_vars={new_lt,sided_rt,old_tree}>
+    <Fork id=737 node=143 infork=48 branch=0 com_vars={new_lt,old_tree,new_tree}>
+    <Fork id=738 node=145 infork=46 branch=0 com_vars={sided_rr,sided_rt,new_lt}>
+    <Fork id=739 node=145 infork=48 branch=0 com_vars={new_lt,sided_rt,new_tree}>
+    <Fork id=740 node=145 infork=46 branch=0 com_vars={sided_rt,old_tree,new_tree}>
+    <CloneFork id=741 sel_fork=1 tar_node=143 n_new_nodes=2 n_new_forks=1 oldnew_pairs={3,344,4,345,1,154}>
+    <DelTree id=742 node=345>
+    <CloneFork id=743 sel_fork=2 tar_node=145 n_new_nodes=2 n_new_forks=1 oldnew_pairs={5,346,6,347,2,155}>
+    <DelTree id=744 node=347>
+    <CloneFork id=745 sel_fork=2 tar_node=317 n_new_nodes=2 n_new_forks=1 oldnew_pairs={5,348,6,349,2,156}>
+    <DelTree id=746 node=349>
+</AggregatorHistory>
+<AggregatorHistory port=EraseLast>
+    <SrcUpgrade id=0 enum_side(2); node_cmp(0) = 1>
+    <Assume id=1 node=0 new_fork=0 new_nodes={1,2} erase_insert(3, 4, 0, 5); less_tree_node_cmp_side(3, 4, 1, 2); same_depth(3, 0)>
+    <Assume id=2 node=0 new_fork=1 new_nodes={3,4} erase_insert(3, 4, 0, 5); less_tree_node_cmp_side(3, 4, 1, 2); next_depth(3, 0)>
+    <Return id=3 vars={0,1,2,3,4,5} nodes={1,3}>
+    <Rename id=4 node=0 old=0 new=old_tree>
+    <Rename id=5 node=0 old=1 new=cmp>
+    <Rename id=6 node=0 old=2 new=side>
+    <Rename id=7 node=0 old=3 new=new_tree>
+    <Rename id=8 node=0 old=4 new=item>
+    <Fork id=9 node=0 infork=12 branch=0 com_vars={old_tree,cmp}>
+    <Fork id=10 node=0 infork=16 port=GetLastSided branch=0 com_vars={side,old_tree,0}>
+    <Rename id=11 node=0 old=0 new=last>
+    <Fork id=12 node=0 infork=105 branch=0 com_vars={old_tree,last,side}>
+    <Fork id=13 node=0 infork=106 branch=0 com_vars={old_tree,last,cmp,side}>
+    <Fork id=14 node=0 infork=26 port=Erase new_fork=2 new_nodes={5,6,7} com_vars={old_tree,last,cmp,side,0,1}>
+    <Fork id=15 node=5 infork=10 branch=0 com_vars={old_tree}>
+    <Fork id=16 node=5 infork=12 branch=0 com_vars={last,cmp}>
+    <Fork id=17 node=5 infork=10 branch=0 com_vars={last}>
+    <Fork id=18 node=5 infork=103 branch=0 com_vars={old_tree,last,last}>
+    <Inconsistency id=19 node=5 infork=33 branches={0,1} ind_vars={old_tree,last,cmp} dst_vars={{old_tree,last,cmp},{old_tree,last,cmp}}>
+    <DelTree id=20 node=5>
+    <Fork id=21 node=0 infork=60 new_fork=4 new_nodes={10,11} com_vars={0,1,old_tree,last,cmp}>
+    <Fork id=22 node=11 infork=87 branch=0 com_vars={0,last,cmp,side}>
+    <Fork id=23 node=10 infork=24 new_fork=5 new_nodes={12,13} com_vars={0,last,cmp,side,2}>
+    <Fork id=24 node=13 infork=61 branch=0 com_vars={0,2,cmp}>
+    <Fork id=25 node=13 infork=83 branch=0 com_vars={0,1,old_tree,last,2}>
+    <Fork id=26 node=13 infork=107 branch=0 com_vars={old_tree,last,2,cmp,side}>
+    <Fork id=27 node=13 infork=21 new_fork=7 new_nodes={17,18,19} com_vars={last,2,cmp,side}>
+    <Inconsistency id=28 node=17 infork=85 branches={0,1} ind_vars={0,1,old_tree,last,2,cmp} dst_vars={{0,2,1,old_tree,last,cmp},{last,2,cmp,0,1,old_tree}}>
+    <Inconsistency id=29 node=18 infork=25 branches={0,1} ind_vars={last,2,cmp,side} dst_vars={{last,2,cmp,side},{last,2,cmp,side}}>
+    <Inconsistency id=30 node=19 infork=25 branches={0,1} ind_vars={2,last,cmp,side} dst_vars={{2,last,cmp,side},{2,last,cmp,side}}>
+    <DelTree id=31 node=13>
+    <DelTree id=32 fork=4>
+    <CloneFork id=33 sel_fork=0 tar_node=6 n_new_nodes=2 n_new_forks=1 oldnew_pairs={1,24,2,25,0,10}>
+    <CloneFork id=34 sel_fork=1 tar_node=7 n_new_nodes=2 n_new_forks=1 oldnew_pairs={3,26,4,27,1,11}>
+    <Fork id=35 node=0 infork=59 branch=0 com_vars={0,1,old_tree,last,cmp}>
+    <Fork id=36 node=0 infork=58 branch=0 com_vars={1,last,cmp}>
+    <Fork id=37 node=0 infork=96 branch=0 com_vars={0,last,cmp,side,1}>
+    <Rename id=38 node=0 old=0 new=new_tree alias>
+    <Rename id=39 node=0 old=1 new=item alias>
+    <Rename id=40 node=0 old=last new=5 alias>
+    <DelTree id=41 node=27>
+    <Fork id=42 node=6 infork=44 branch=0 com_vars={old_tree,new_tree}>
+    <DelTree id=43 node=25>
+    <DelTree id=44 fork=1>
+    <DelTree id=45 fork=0>
+</AggregatorHistory>
+<AggregatorHistory port=EraseLast1>
+    <SrcUpgrade id=0 enum_side(2); node_cmp(0) = ?1>
+    <Assume id=1 node=0 new_fork=0 new_nodes={1,2} erase_insert(3, 4, 0, 5); less_tree_node_cmp_side(3, 4, 1, 2); same_depth(3, 0)>
+    <Assume id=2 node=0 new_fork=1 new_nodes={3,4} erase_insert(3, 4, 0, 5); less_tree_node_cmp_side(3, 4, 1, 2); next_depth(3, 0)>
+    <Return id=3 vars={0,1,2,3,4,5} nodes={1,3}>
+    <Rename id=4 node=0 old=0 new=old_tree>
+    <Rename id=5 node=0 old=1 new=cmp>
+    <Rename id=6 node=0 old=2 new=old_item>
+    <Rename id=7 node=0 old=3 new=new_tree>
+    <Rename id=8 node=0 old=4 new=new_item>
+</AggregatorHistory>
+<workspace root_dim=0><node weight=0.00000000><node weight=0.35063224><tile>id=4 mode=1 master=4 
+<aggregator port=EraseLast1 selected_node=0>
+</aggregator>
+</tile></node><line rect_wh=10><node weight=0.64936776><node weight=0.82788462><node weight=0.47771730><tile>id=0 mode=2 master=4</tile></node><line rect_wh=10 fixed><node weight=0.52228270><tile>id=1 mode=0 master=1 <AxiomEditor step=2 fork=93></tile></node></node><line rect_wh=10 fixed><node weight=0.17211538><tile>id=2 mode=4 master=1</tile></node></node></node></workspace>

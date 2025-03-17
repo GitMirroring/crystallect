@@ -1,0 +1,11 @@
+#This file is in public domain.
+#Don't forget to edit this notice to reflect your copyright and license.
+#It will be transferred as is to C files generated from it.
+<options font_height=32 focus=4><axioms>
+</axioms>
+<workspace root_dim=0><node weight=0.00000000><node weight=0.24093817><tile>id=4 mode=1 master=4 
+<aggregator>
+<AggregatorHistory>
+</AggregatorHistory>
+</aggregator>
+</tile></node><line rect_wh=10 fixed><node weight=0.75906183><node weight=0.83413462><node weight=0.31130398><tile>id=0 mode=2 master=4</tile></node><line rect_wh=10><node weight=0.68869602><tile>id=1 mode=0 master=1 <AxiomEditor step=0></tile></node></node><line rect_wh=10><node weight=0.16586538><tile>id=2 mode=4 master=1</tile></node></node></node></workspace>

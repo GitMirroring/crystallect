@@ -1,0 +1,70 @@
+# Copyright (C) 2025 Yaroslav Granowski
+#
+# This file is part of Crystallect.
+# Crystallect is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published
+# by the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+# Crystallect is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty
+# of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+# You should have received a copy of the GNU General Public License along
+# with Crystallect. If not, see <https://www.gnu.org/licenses/>.
+<options font_height=32 focus=0>
+<FuncDefdeps>
+</FuncDefdeps>
+<axioms>
+<index id=1 ><pattern n_vars=1 n_tabs=1 tabs={a(1,0,1)}>a(0)</pattern></index>
+<index id=2 ><pattern n_vars=1 n_tabs=1 tabs={b(1,0,1)}>b(0)</pattern></index>
+<index id=3 ><pattern n_vars=2 n_tabs=2 tabs={a(1,0,1),c(2,0,1)}>a(0);c(0, 1)</pattern></index>
+<index id=4 ><pattern n_vars=2 n_tabs=2 tabs={a(1,0,1),d(2,0,1)}>a(0);d(0, 1)</pattern></index>
+<index id=5 ><pattern n_vars=1 n_tabs=1 tabs={null(0,1,1)}>null() = 0</pattern></index>
+<index id=6 ><pattern n_vars=2 n_tabs=1 tabs={null(0,1,2)}>null() = 0;null() = 1</pattern></index>
+<index id=7 ><pattern n_vars=2 n_tabs=1 tabs={c(2,0,1)}>c(0, 1)</pattern></index>
+<index id=8 ><pattern n_vars=2 n_tabs=2 tabs={a(1,0,1),e(2,0,1)}>a(0);e(0, 1)</pattern></index>
+<index id=9 ><pattern n_vars=2 n_tabs=2 tabs={a(1,0,1),f(2,0,1)}>a(0);f(0, 1)</pattern></index>
+<index id=10 ><pattern n_vars=1 n_tabs=1 tabs={g(1,0,1)}>g(0)</pattern></index>
+<index id=11 ><pattern n_vars=2 n_tabs=1 tabs={d(2,0,1)}>d(0, 1)</pattern></index>
+<fork id=0 src=0 n_vars=2 n_branches=2>
+    <branch dst=1 n_vars=1 srcdst={0,-1}>
+    <branch dst=2 n_vars=1 srcdst={-1,0}>
+<fork id=1 src=0 n_vars=3 n_branches=2>
+    <branch dst=3 n_vars=2 srcdst={0,1,-1}>
+    <branch dst=4 n_vars=2 srcdst={0,-1,1}>
+    <port name=P del_defined={0,0} del_defunct={0,0} abstract={0,0}>
+    <port name=P4 del_defined={0,0} del_defunct={0,0} abstract={0,0}>
+<fork id=2 src=0 n_vars=1 n_branches=1>
+    <branch dst=5 n_vars=1 srcdst={0}>
+    <port name=GetNull del_defined={0} del_defunct={0} abstract={0}>
+<PortCode size=0x0006>
+_0=0;
+
+</PortCode>
+<fork id=3 src=1 n_vars=1 n_branches=1>
+    <branch dst=10 n_vars=1 srcdst={0}>
+<fork id=4 src=6 n_vars=2 n_branches=1>
+    <branch dst=0 n_vars=1 srcdst={0,0}>
+<fork id=5 src=7 n_vars=4 n_branches=2>
+    <branch dst=8 n_vars=2 srcdst={0,0,1,-1}>
+    <branch dst=9 n_vars=2 srcdst={0,0,-1,1}>
+    <port name=P1 del_defined={0,0} del_defunct={0,0} abstract={0,0}>
+<fork id=6 src=7 n_vars=2 n_branches=1>
+    <branch dst=11 n_vars=2 srcdst={0,1}>
+</axioms>
+<workspace root_dim=0><node weight=0.00000000><node weight=0.24093817><tile>id=4 mode=1 master=4 
+<aggregator selected_node=0>
+<AggregatorHistory>
+    <Fork id=0 node=0 infork=1 new_fork=0 new_nodes={1,2} com_vars={0,1,2}>
+    <Fork id=1 node=1 infork=6 branch=0 com_vars={0,1}>
+    <Inconsistency id=2 node=1 infork=1 branches={0,1} ind_vars={} dst_vars={{0,1},{0,1}}>
+    <Fork id=3 node=0 infork=0 branch=0 com_vars={3,4}>
+    <Fork id=4 node=0 infork=1 new_fork=1 new_nodes={3,4} com_vars={4,5,6}>
+    <DelPredicate id=5 node=0 a(3)>
+    <DelPredicate id=6 node=0 a(4)>
+    <Fork id=7 node=3 infork=5 new_fork=2 new_nodes={5,6} com_vars={4,5,3,7}>
+    <Fork id=8 node=3 infork=5 new_fork=3 new_nodes={7,8} com_vars={4,4,5,8}>
+    <DelPredicate id=9 node=0 a(0)>
+</AggregatorHistory>
+</aggregator>
+</tile></node><line rect_wh=10 fixed><node weight=0.75906183><node weight=0.83413462><node weight=0.31130398><tile>id=0 mode=2 master=4</tile></node><line rect_wh=10><node weight=0.68869602><tile>id=1 mode=0 master=1 <AxiomEditor step=2 index=7></tile></node></node><line rect_wh=10><node weight=0.16586538><tile>id=2 mode=4 master=1</tile></node></node></node></workspace>

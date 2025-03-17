@@ -1,0 +1,35 @@
+# Copyright (C) 2025 Yaroslav Granowski
+#
+# This file is part of Crystallect.
+# Crystallect is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License as published
+# by the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+# Crystallect is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty
+# of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+# You should have received a copy of the GNU General Public License along
+# with Crystallect. If not, see <https://www.gnu.org/licenses/>.
+<options font_height=32 focus=4>
+<FuncDefdeps>
+</FuncDefdeps>
+<axioms>
+<index id=1 ><pattern n_vars=3 n_tabs=1 tabs={a(1,0,3)}>a(0);a(1);a(2)</pattern></index>
+<index id=2 ><pattern n_vars=3 n_tabs=1 tabs={b(3,0,1)}>b(0, 1, 2)</pattern></index>
+<fork id=0 src=1 n_vars=3 n_branches=6>
+    <branch dst=2 n_vars=3 srcdst={0,1,2}>
+    <branch dst=2 n_vars=3 srcdst={2,0,1}>
+    <branch dst=2 n_vars=3 srcdst={1,2,0}>
+    <branch dst=2 n_vars=3 srcdst={2,1,0}>
+    <branch dst=2 n_vars=3 srcdst={1,0,2}>
+    <branch dst=2 n_vars=3 srcdst={0,2,1}>
+</axioms>
+<workspace root_dim=0><node weight=0.00000000><node weight=0.24093817><tile>id=4 mode=1 master=4 
+<aggregator selected_node=1>
+<AggregatorHistory>
+    <SrcUpgrade id=0 a(x);a(y);a(z)>
+    <Fork id=3 node=0 infork=0 new_fork=0 new_nodes={1,2,3,4,5,6} com_vars={x,y,z}>
+</AggregatorHistory>
+</aggregator>
+</tile></node><line rect_wh=10 fixed><node weight=0.75906183><node weight=0.83413462><node weight=0.31130398><tile>id=0 mode=2 master=4</tile></node><line rect_wh=10><node weight=0.68869602><tile>id=1 mode=0 master=1 <AxiomEditor step=2 fork=0></tile></node></node><line rect_wh=10><node weight=0.16586538><tile>id=2 mode=4 master=1</tile></node></node></node></workspace>
