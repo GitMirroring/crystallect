@@ -37,7 +37,7 @@
 
 #include "utils.h"
 
-const char* version="0.0.0";
+const char* version="0.0.1";
 const char* save_filename=0;
 const char* filename_code_cpp="generated.cpp";
 const char* filename_code_h="generated.h";

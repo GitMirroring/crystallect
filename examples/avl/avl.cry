@@ -11,7 +11,7 @@
 # See the GNU General Public License for more details.
 # You should have received a copy of the GNU General Public License along
 # with Crystallect. If not, see <https://www.gnu.org/licenses/>.
-<options font_height=28 focus=4>
+<options font_height=25 focus=1>
 <FuncDefdeps>
     lt(in, const) = out
     rt(in, const) = out
@@ -1951,7 +1951,4 @@ node->rt=(_4&1?_1:_2);
     <Rename id=7 node=0 old=3 new=new_tree>
     <Rename id=8 node=0 old=4 new=new_item>
 </AggregatorHistory>
-<workspace root_dim=0><node weight=0.00000000><node weight=0.35063224><tile>id=4 mode=1 master=4 
-<aggregator port=EraseLast1 selected_node=0>
-</aggregator>
-</tile></node><line rect_wh=10><node weight=0.64936776><node weight=0.82788462><node weight=0.47771730><tile>id=0 mode=2 master=4</tile></node><line rect_wh=10 fixed><node weight=0.52228270><tile>id=1 mode=0 master=1 <AxiomEditor step=2 fork=93></tile></node></node><line rect_wh=10 fixed><node weight=0.17211538><tile>id=2 mode=4 master=1</tile></node></node></node></workspace>
+<workspace root_dim=0><node weight=0.99893955><tile>id=1 mode=0 master=1 <AxiomEditor step=2 fork=21></tile></node></workspace>

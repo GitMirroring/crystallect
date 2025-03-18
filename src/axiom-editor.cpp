@@ -55,7 +55,8 @@ namespace{
 	color_base,
 	color_bg,
 	color_bg_sel,
-	color_boundary,
+	color_boundary_fork,
+	color_boundary_bran,
 	color_branched,
 	color_fork_func,
 	color_fork_var,
@@ -70,7 +71,8 @@ namespace{
 	{224,224,224,0},//color_base
 	{255,255,255,0},//color_bg
 	{224,224,255,0},//color_bg_sel
-	{224,224,224,0},//color_boundary
+	{192,192,192,0},//color_boundary_fork
+	{224,224,224,0},//color_boundary_bran
 	{0,0,255,0},//color_branched
 	{96,96,96,0},//color_fork_func
 	{96,164,96,0},//color_fork_var
@@ -261,30 +263,7 @@ bool AxiomEditor::Enter(const char* text)
 	    if(p!=end)return false;
 	    next_index=AddRef(base->root);
 	}else{
-/*
-	    const char* p1=p;
-	    if(step==1&&selected_named&&ParseString(p1,end,"rename")&&ParseSpace(p1,end)){
-		const char* p_new_name=p1;
-		uint32_t id;
-		if(ParseName(p1,end)||Parse_uint32_Base10(p1,end,&id)){
-		    const char* end_new_name=p1;
-		    ParseSpace(p1,end);
-		    if(p1==end){
-			bool exist=false;
-			if(selected_named->type==NamedObject::Func){
-//			    RenameFunc((Func*)selected_named,p_new_name,end_new_name);
-			    assert(!"Not implemented yet");
-			    //will affect patterns due to table ordering
-			}else{
-			    assert(!"Not implemented yet");
-			};
-		    };
-		};
-	    };
-*/
-
 	    Pattern2* pattern;
-//	    Pattern2Link* patind=0;
 
 	    int com_n_vars=0;
 	    int dst_n_vars;
@@ -301,16 +280,13 @@ bool AxiomEditor::Enter(const char* text)
 		return false;
 	    };
 
-//	    if(!ParseLink2(p,end,0,0,pattern))return false;
 	    ParseSpace(p,end);
 	    if(p!=end){
 		Release(pattern);
 		return false;
 	    };
 	    int dstind_varmap[dst_n_vars];
-//	    next_index=base->GetIndex(pattern,patind);
 	    next_index=base->GetIndex(pattern,dstind_varmap);
-//	    Release(patind);
 	    Release(pattern);
 	};
 	assert(next_index);
@@ -334,24 +310,21 @@ bool AxiomEditor::Enter(const char* text)
 	    return EnterPort(sl->fork,text);
 	};
     };
-//    assert(!sl->fork);
+    assert(!sl->fork);
 
     struct BranchInfo{
 	Index2* dst;
 	int dst_n_vars;
 	int comdst_varmap[max_pattern_vars];
-//	Pattern2Link* srcdst;
 	void Init()
 	{
 	    for(int i=0;i<max_pattern_vars;++i)comdst_varmap[i]=-1;
 	    dst=0;
 	    dst_n_vars=0;
-//	    srcdst=0;
 	}
 	void Free()
 	{
 	    Release(dst);
-//	    Release(srcdst);
 	}
     };
 
@@ -382,31 +355,22 @@ bool AxiomEditor::Enter(const char* text)
 	    p=p1;
 	    return (int)id;
 	})){
+	    LOG("invalid");
 	    valid=false;
 	    break;
 	};
 
-LOG("dst=")Print(dst);
-LOG("bi->comdst_varmap=")PrintVarmap(bi->dst_n_vars,bi->comdst_varmap);ENDL
-
-//	Pattern2Link* dst_patind=0;
 	int dst_patind[dst?dst->n_vars:0];
 	bi->dst=base->GetIndex(dst,dst_patind);
 	assert(bi->dst);
-LOG("bi->dst=")Print(bi->dst->pattern);ENDL
-//	if(dst_patind){
 	if(dst!=bi->dst->pattern){
-LOG("dst_patind=")PrintVarmap(dst->n_vars,dst_patind);ENDL
-//	    assert(dst!=bi->dst->pattern);
 	    assert(IsPermutation(dst->n_vars,dst_patind));
-//	    assert(dst!=bi->dst->pattern&&IsPermutation(dst->n_vars,dst_patind->varmap));
 	    for(int com_var=0;com_var<com_n_vars;++com_var){
 		int& v=bi->comdst_varmap[com_var];
 		if(v>=0&&v<bi->dst->n_vars()){
 		    v=dst_patind[v];
 		};
 	    };
-//	    Release(dst_patind);
 	};
 	Release(dst);
 	fork_dst[n_branches-1]=bi->dst;
@@ -418,17 +382,17 @@ LOG("dst_patind=")PrintVarmap(dst->n_vars,dst_patind);ENDL
     };
 
     if(p!=end){
+	LOG("invalid")
 	valid=false;
     };
     if(n_branches==0)return false;
     if(!valid){//||!CheckSrcPermutationInvariance(index,n_branches,fork_dst,fork_comdst)){
-LOG("invalid")ENDL
 	for(int i=0;i<n_branches;++i)branches[i].Free();
 	return false;
     };
     IndexFork* fork=CreateFork(index,n_branches,com_n_vars,fork_dst_n_vars,fork_comdst,fork_dst);
     if(!fork){
-	LOG()return false;
+	LOG("invalid")return false;
     };
     SetStep2(index,fork,0,-1,false,false);
     Release(fork);
@@ -802,7 +766,6 @@ void InitPaintTree0(PaintTree* paint,Base* base,NamedObject* selected,bool input
     for(Item* item=base->all_indexes.next;item!=&base->all_indexes;item=item->next){
 	Index2* index=GetAggregateByMember(Index2,from_base,item);
 	if(!index->pattern)continue;
-//	if(index->src_links.Empty()&&!index->nevers.Full())continue;
 	for(int itab=0;itab<index->pattern->n_tabs;++itab){
 	    Func* func=index->pattern->tabs[itab].func;
 	    assert(func->id>=0&&func->id<=max_id);
@@ -918,12 +881,10 @@ PaintTreeNode* AddLine(PaintTreeNode* parent,const char* func_name,int argc,bool
 	    if(!Print_int32_Base10(p_chars,end_chars,params[i]))assert(0);
 	    while(p<p_chars){*(p_colors++)=(params[i]<n_old_vars?color_oldvar:color_newvar);++p;};
 	};
-//	if(!PrintEquation(p_chars,end_chars,n_params,params))assert(0);
     };
     PaintTreeNode* sub=parent->CreateSub(p_chars-text_chars);
     memcpy(sub->text_chars(),text_chars,sub->n_symbols);
     memcpy(sub->text_colors(),text_colors,sub->n_symbols);
-//    memset(sub->text_colors(),color_func,sub->n_symbols);//to colorize later
     sub->bg_color=bg_color;
     sub->bg_sel_color=color_bg_sel;
     sub->bg_tar_color=color_bg_sel;
@@ -945,11 +906,8 @@ void InitPaintTree1(PaintTree* paint,Base* base,NamedObject* selected_named,Inde
     paint->Init();
     paint->n_colors=colorCount;
     paint->colors=colors;
-    paint->root.subs_boundary_color=color_boundary;
+    paint->root.subs_boundary_color=color_boundary_bran;
 const bool show_axioms_only=false;
-
-//    ForallFork* selected_ff=(selected_named&&selected_named->NamedObject::type==NamedObject::Fork?(ForallFork*)selected_named:0);
-//    if(selected_ff)assert(!"Lost in refactoring");
 
     Func* selected_func=(selected_named&&selected_named->type==NamedObject::Func?(Func*)selected_named:0);
 
@@ -958,7 +916,6 @@ const bool show_axioms_only=false;
 	Index2* index=GetAggregateByMember(Index2,from_base,item);
 	if(!index->pattern)continue;
 
-//	bool compatible=(!selected_func&&!selected_ff);
 	bool compatible=!selected_func;
 
 	if(selected_func)for(int itab=0;itab<index->pattern->n_tabs&&!compatible;++itab){
@@ -997,7 +954,7 @@ PaintTreeNode* AddBranchPaintNode(AxiomEditor* editor,PaintTreeNode* pnode,Index
 
     PaintTreeNode* node=pnode->CreateSub(0);
     node->subs_shift_lines=1;
-    node->subs_boundary_color=color_boundary;
+    node->subs_boundary_color=color_bg;//color_boundary_bran;
     node->bg_color=color_bg;
     node->bg_sel_color=color_bg_sel;
     node->bg_tar_color=color_bg_sel;
@@ -1054,7 +1011,6 @@ PaintTreeNode* AddBranchPaintNode(AxiomEditor* editor,PaintTreeNode* pnode,Index
 	    if(!PrintChar(p_text,end_text,'{'))assert(0);
 	    while(p<p_text){++p;*(p_colors++)=color_fork_func;}
 	    bool comma=false;
-//	    for(int ind_var=0;ind_var<fork->src->n_vars();++ind_var){
 	    for(int ind_var=0;ind_var<fork->com_n_vars;++ind_var){
 		bool del_defined=(del_defined_varset&(1<<ind_var));
 		bool del_defunct=(del_defunct_varset&(1<<ind_var));
@@ -1145,12 +1101,11 @@ void AddUsedBy(PaintTreeNode* mnode,IndexFork* fork,IndexPort* port)
 void InitPaintTree2(AxiomEditor* editor,IndexFork* selected_fork,IndexPort* selected_port,
 		    int selected_ibranch,bool parent_side,bool input)
 {
-LOG()
     assert(editor->index);
     editor->paint.Init();
     editor->paint.n_colors=colorCount;
     editor->paint.colors=colors;
-    editor->paint.root.subs_boundary_color=color_boundary;
+    editor->paint.root.subs_boundary_color=color_boundary_fork;
 
     const int max_n_lines=16;
     int n_lines;
@@ -1160,7 +1115,6 @@ LOG()
     int* params1[max_n_lines];
     for(int i=0;i<max_n_lines;++i)params1[i]=params[i];
 
-//    for(Item* item=editor->index->dst_links.next;item!=&editor->index->dst_links;item=item->next){
     for(Item* item=editor->index->brans.next;item!=&editor->index->brans;item=item->next){
 	IndexBranch* bran=GetAggregateByMember(IndexBranch,from_dst,item);
 	IndexFork* fork=GetAggregateByMember(IndexFork,branches[bran->ibranch],bran);
@@ -1230,7 +1184,7 @@ LOG()
 	};
 	PaintTreeNode* mnode=fnode->CreateSub(0);
 	mnode->subs_shift_lines=1;
-	mnode->subs_boundary_color=color_boundary;
+	mnode->subs_boundary_color=color_boundary_bran;
 	mnode->bg_color=color_bg;
 	mnode->bg_sel_color=color_bg_sel;
 	mnode->bg_tar_color=color_bg_sel;
@@ -1278,7 +1232,6 @@ LOG()
 
 	AddUsedBy(mnode,fork,0);
     };
-LOG()
     PaintTreeNode* input_pnode=editor->paint.root.CreateSub(0);
     input_pnode->input=true;
     input_pnode->bg_color=color_bg;
