@@ -942,7 +942,7 @@ LOG("Aggregator::Enter: %s",text)ENDL;
     if(link){
 	if(p1!=end){
 	    link->Delete();
-	    return false;
+	    LOG()return false;
 	};
 
 	AggregatorHistoryStep* step=(node?history->AddStep_Assume(link):(AggregatorHistoryStep*)history->AddStep_SrcUpgrade(link));
