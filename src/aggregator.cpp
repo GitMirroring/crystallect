@@ -915,7 +915,7 @@ LOG("Aggregator::Enter: %s",text)ENDL;
 	    if(unref&&!CanUnref(node?node:dst,old_nam)){LOG("Can't unref")valid=false;}
 	};
 	if(valid){
-	    AggregatorHistoryStep* step=history->AddStep_Rename(node?node->id:0,var_params[0],var_params[1],alias);
+	    AggregatorHistoryStep* step=history->AddStep_Rename(node?node->id:dst->id,var_params[0],var_params[1],alias);
 	    if(step){
 		if(ApplyStep(step)){
 		    FreePaintTree();
