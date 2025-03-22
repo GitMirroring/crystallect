@@ -175,21 +175,18 @@ bool ParseLink(const char* &p,const char* end,Pattern2* src,
 	    valid=false;
 	};
     });
-    if(!dst)return false;
     for(int src_var=0;src_var<src_pat_n_vars;++src_var){
 	int& dst_var=srcdst_varmap[src_var];
 	if(dst_var<0)dst_var=dst_n_vars++;
     };
-
     if(!valid||dst_pat_n_vars<=0){
 	Release(dst);
 	dst=0;
 	if(!valid)return false;
     }else{
-	assert(dst->n_vars==dst_pat_n_vars);
+	assert(dst&&dst->n_vars==dst_pat_n_vars);
     };
     p=p1;
-
     return true;
 }
 
