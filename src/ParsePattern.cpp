@@ -141,7 +141,6 @@ bool ParseLink(const char* &p,const char* end,int src_n_vars,int& dst_pat_n_vars
 	cbPredicate(line->func,dst_params);
     };
     p=p1;
-
     return true;
 }
 
@@ -176,7 +175,7 @@ bool ParseLink(const char* &p,const char* end,Pattern2* src,
 	    valid=false;
 	};
     });
-
+    if(!dst)return false;
     for(int src_var=0;src_var<src_pat_n_vars;++src_var){
 	int& dst_var=srcdst_varmap[src_var];
 	if(dst_var<0)dst_var=dst_n_vars++;
