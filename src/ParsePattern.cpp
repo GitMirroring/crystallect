@@ -18,13 +18,16 @@
 #include "names.h"
 #include "utils.h"
 
-bool ParseLink(const char* &p,const char* end,int src_n_vars,int& dst_pat_n_vars,int& dst_n_vars,int* srcdst_varmap,
+bool ParseLink(const char* &p,const char* end,int src_n_vars,int max_com_n_vars,
+	       int& com_n_vars,int& dst_pat_n_vars,int& dst_n_vars,int* comdst_varmap,
 	       std::function<int(const char*&,const char*)> cbParseVar,
 	       std::function<void(Func*,const int*)> cbPredicate)
 {
-    const int old_src_n_vars=src_n_vars;
-    assert(src_n_vars<=sizeof(int)*8-1&&src_n_vars<=max_pattern_vars);
-    for(int i=0;i<src_n_vars;++i)srcdst_varmap[i]=-1;
+    const int max_src_n_vars=std::min((int)sizeof(int)*8-1,max_pattern_vars);
+    assert(src_n_vars<=max_src_n_vars);
+    assert(src_n_vars<=max_com_n_vars);
+    for(int i=0;i<src_n_vars;++i)comdst_varmap[i]=-1;
+    com_n_vars=src_n_vars;
 
     const char* p1=p;
     ParseSpace(p1,end);
@@ -40,7 +43,7 @@ bool ParseLink(const char* &p,const char* end,int src_n_vars,int& dst_pat_n_vars
 
     int n_lines=0;
 
-    bool varref[max_pattern_vars];for(int i=0;i<src_n_vars;++i)varref[i]=false;
+    bool varref[max_com_n_vars];for(int i=0;i<max_com_n_vars;++i)varref[i]=false;
     while(n_lines<max_n_lines){
 	Line* line=&lines[n_lines];
 	line->eq_size=src_n_vars;
@@ -48,14 +51,14 @@ bool ParseLink(const char* &p,const char* end,int src_n_vars,int& dst_pat_n_vars
 	if(ParsePredicate(p1,end,line->func,line->params,cbParseVar)){
 	    for(int j=0;j<line->func->n_params();++j){
 		int v=line->params[j];
-		if(v<0||v>=max_pattern_vars){
+		if(v<0||v>=max_com_n_vars){
 		    LOG()
 		    return false;
 		};
-		while(src_n_vars<=v){
-		    varref[src_n_vars]=false;
-		    srcdst_varmap[src_n_vars]=-1;
-		    ++src_n_vars;
+		while(com_n_vars<=v){
+		    varref[com_n_vars]=false;
+		    comdst_varmap[com_n_vars]=-1;
+		    ++com_n_vars;
 		};
 		varref[v]=true;
 	    };
@@ -63,7 +66,7 @@ bool ParseLink(const char* &p,const char* end,int src_n_vars,int& dst_pat_n_vars
 	    line->func=0;
 	    for(int i=0;i<line->eq_size;++i){
 		int v=line->params[i];
-		if(v<0||v>=old_src_n_vars){
+		if(v<0||v>=src_n_vars){
 		    LOG()
 		    return false;
 		};
@@ -89,7 +92,7 @@ bool ParseLink(const char* &p,const char* end,int src_n_vars,int& dst_pat_n_vars
 	int eq=0;
 	for(int i=0;i<line->eq_size;++i){
 	    int src_var=line->params[i];
-	    assert(src_var>=0&&src_var<old_src_n_vars);
+	    assert(src_var>=0&&src_var<src_n_vars);
 	    eq|=(1<<src_var);
 	};
 	for(int i=0;i<n_eqs;++i){
@@ -104,30 +107,29 @@ bool ParseLink(const char* &p,const char* end,int src_n_vars,int& dst_pat_n_vars
     dst_pat_n_vars=0;
     for(int i=0;i<n_eqs;++i){
 	bool ref=false;
-	for(int j=0;j<old_src_n_vars;++j)if(eqs[i]&(1<<j)){
+	for(int j=0;j<src_n_vars;++j)if(eqs[i]&(1<<j)){
 	    if(varref[j])ref=true;
 	};
 	if(ref){
-	    for(int j=0;j<old_src_n_vars;++j)if(eqs[i]&(1<<j)){
-		srcdst_varmap[j]=dst_pat_n_vars;
+	    for(int j=0;j<src_n_vars;++j)if(eqs[i]&(1<<j)){
+		comdst_varmap[j]=dst_pat_n_vars;
 	    };
 	    ++dst_pat_n_vars;
 	    eqs[i]=0;
 	};
     };
 
-    for(int i=0;i<src_n_vars;++i){
-	if(varref[i]&&srcdst_varmap[i]<0){
-	    srcdst_varmap[i]=dst_pat_n_vars++;
+    for(int i=0;i<com_n_vars;++i){
+	if(varref[i]&&comdst_varmap[i]<0){
+	    comdst_varmap[i]=dst_pat_n_vars++;
 	};
     };
-
     dst_n_vars=dst_pat_n_vars;
 
     for(int i=0;i<n_eqs;++i)if(eqs[i]){
-	for(int j=0;j<old_src_n_vars;++j)if(eqs[i]&(1<<j)){
-	    assert(srcdst_varmap[j]<0);
-	    srcdst_varmap[j]=dst_n_vars;
+	for(int j=0;j<src_n_vars;++j)if(eqs[i]&(1<<j)){
+	    assert(comdst_varmap[j]<0);
+	    comdst_varmap[j]=dst_n_vars;
 	};
 	++dst_n_vars;
     };
@@ -137,24 +139,29 @@ bool ParseLink(const char* &p,const char* end,int src_n_vars,int& dst_pat_n_vars
 	if(!line->func)continue;
 	const int n_params=line->func->n_params();
 	int dst_params[n_params];
-	for(int i=0;i<n_params;++i)dst_params[i]=srcdst_varmap[line->params[i]];
+	for(int i=0;i<n_params;++i)dst_params[i]=comdst_varmap[line->params[i]];
 	cbPredicate(line->func,dst_params);
     };
     p=p1;
     return true;
 }
 
-bool ParseLink(const char* &p,const char* end,Pattern2* src,
-	       int& dst_n_vars,int* srcdst_varmap,Pattern2* &dst,
+bool ParseLink(const char* &p,const char* end,Pattern2* src,int max_com_n_vars,
+	       int& com_n_vars,int& dst_n_vars,int* comdst_varmap,Pattern2* &dst,
 	       std::function<int(const char*&,const char*)> cbParseVar)
 {
-    const int src_pat_n_vars=(src?src->n_vars:0);
+    const int src_n_vars=(src?src->n_vars:0);
     bool valid=true;
     const char* p1;
-    int dst_pat_n_vars;
+    int mid_pat_n_vars;
+    int dst_pat_n_vars=0;
+    int commid_varmap[max_com_n_vars];
+    int middst_varmap[max_pattern_vars];for(int i=0;i<max_pattern_vars;++i)middst_varmap[i]=-1;
     dst=CreatePattern2([&](std::function<void(Func*,const int*)> cbPredicate){
 	p1=p;
-	if(!ParseLink(p1,end,src_pat_n_vars,dst_pat_n_vars,dst_n_vars,srcdst_varmap,cbParseVar,[&](Func* func,const int* dst_params){
+	if(!ParseLink(p1,end,src_n_vars,max_com_n_vars,
+		      com_n_vars,mid_pat_n_vars,dst_n_vars,commid_varmap,cbParseVar,[&](Func* func,const int* mid_params){
+
 	    const int n_params=func->n_params();
 	    bool has=false;
 	    if(src)for(int itab=0;itab<src->n_tabs&&!has;++itab){
@@ -165,19 +172,39 @@ bool ParseLink(const char* &p,const char* end,Pattern2* src,
 			for(int col=0;col<n_params&&has;++col){
 			    int src_var=tab->rows[irow*n_params+col];
 			    assert(src_var>=0&&src_var<src->n_vars);
-			    has=(srcdst_varmap[src_var]==dst_params[col]);
+			    has=(commid_varmap[src_var]==mid_params[col]);
 			};
 		    };
 		};
 	    };
-	    if(!has)cbPredicate(func,dst_params);
+	    if(!has){
+		int dst_params[n_params];
+		for(int i=0;i<n_params;++i){
+		    int mid_var=mid_params[i];
+		    assert(mid_var>=0&&mid_var<max_pattern_vars);
+		    int& dst_var=middst_varmap[mid_var];
+		    if(dst_var<0)dst_var=dst_pat_n_vars++;
+		    dst_params[i]=dst_var;
+		};
+		cbPredicate(func,dst_params);
+	    };
 	})){
 	    valid=false;
 	};
     });
-    for(int src_var=0;src_var<src_pat_n_vars;++src_var){
-	int& dst_var=srcdst_varmap[src_var];
-	if(dst_var<0)dst_var=dst_n_vars++;
+    if(valid){
+	int hid_var=dst_pat_n_vars;
+	for(int com_var=0;com_var<com_n_vars;++com_var){
+	    int mid_var=commid_varmap[com_var];
+	    int& dst_var=comdst_varmap[com_var];
+	    if(mid_var<0){
+		if(com_var<src_n_vars)dst_var=dst_n_vars++;
+	    }else{
+		dst_var=middst_varmap[mid_var];
+		if(dst_var<0)dst_var=hid_var++;
+	    };
+	};
+	assert(hid_var==mid_pat_n_vars);
     };
     if(!valid||dst_pat_n_vars<=0){
 	Release(dst);

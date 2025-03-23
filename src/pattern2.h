@@ -32,25 +32,12 @@ struct Pattern2{
     int ref_count;
     int n_vars;
     int n_tabs;
-//    PermutationGroup var_automorphisms;
     Pattern2Table tabs[];
     bool FindPredicate(Func*,const int*);
     bool ListPredicates(std::function<bool(Func*,const int*)>);
     int n_rows()const;
 };
 
-
-/*
-struct Pattern2Link{
-    Pattern2* src;
-    Pattern2* dst;
-    int ref_count;
-    int dst_new_n_vars;
-    bool surjection;
-    bool inverse_of_surjection;//perhaps obsolete
-    int varmap[];
-};
-*/
 
 struct Permutator{
     int n_vars;
@@ -98,56 +85,23 @@ Pattern2* CreatePattern2Common(int par_n_vars,int n_branches,const int** parbra_
 
 bool TestLink(Pattern2* src,const int* varmap,Pattern2* dst);
 
-/*
-Pattern2Link* CreateLink(Pattern2* src,const int* varmap,Pattern2* dst,bool match_rows=false);
-Pattern2Link* CreateLink(Pattern2Link* srcmid,Pattern2Link* middst);
-
-void CreateReverseLinks(Pattern2Link*,std::function<bool(Pattern2Link*)>);
-*/
 
 void Release(Pattern2* &pattern);
-//void Release(Pattern2Link* &link);
 
 inline Pattern2* AddRef(Pattern2* pattern){if(pattern)++pattern->ref_count;return pattern;}
-//inline Pattern2Link* AddRef(Pattern2Link* link){if(link)++link->ref_count;return link;}
 
-
-//void MatchPatterns(Pattern2* pat0,Pattern2* pat1,int sidemask,//obolete slow
-//		   std::function<bool(int side,const int* tabmap,const int* varmap)> validate,
-//		   std::function<bool(int side,Pattern2Link*)> callback);
-
-
-//void MatchChildPatterns(Pattern2* chi0,Pattern2Link* link0,//non-equatable
-//			Pattern2* chi1,Pattern2Link* link1,
-//			Pattern2* par,std::function<bool(Pattern2Link*)> cb01,std::function<bool(Pattern2Link*)> cb10);
 
 
 bool MatchSubpattern(Pattern2* key,Pattern2* pattern,int* keypat_varmap,std::function<bool(const int* keypat_varmap)>);
 
 
-//bool IsAutomorphism(Pattern2* src,const int* varmap);
-
 bool Compare(Pattern2*,Pattern2*);
 bool CompareTabs(Pattern2*,Pattern2*);
-//bool Compare(Pattern2Link*,Pattern2Link*,int* ret_src_vp=0);
-//bool Compare(Pattern2Link*,const int* varmap,int* ret_src_vp=0);
-
-//bool CompareTuples(Pattern2* src,int n_vars,const int*,const int*);
-//bool CompareVarmaps(Pattern2* src,const int*,const int*);
 
 void Print(Pattern2*);
-//void Print(Pattern2Link*,bool all=false);
 
 bool SavePattern2(char* &p,const char* end,Pattern2*);
 Pattern2* LoadPattern2(const char* &p,const char* end);
-
-//void Validate(Pattern2Link* link);
-
-//bool ListLinkLines(Pattern2Link* srcdst,std::function<bool(int,const int*)> cb_equation,
-//					std::function<bool(Func* func,const int* params)> cb_predicate);
-
-//Pattern2* Convert(Pattern2*,int new_n_vars,const int* oldnew);
-//Pattern2* AddAutomorphism(Pattern2*,const int* perm);
 
 void InitAutomorphisms(PermutationGroup* var_automorphisms,Pattern2* pattern);
 
@@ -159,13 +113,22 @@ inline int Pattern2::n_rows()const
     return res;
 }
 
-bool ParseLink(const char* &p,const char* end,int src_n_vars,int& dst_pat_n_vars,int& dst_n_vars,int* srcdst_varmap,
+bool ParseLink(const char* &p,const char* end,int src_n_vars,int max_com_n_vars,
+	       int& com_n_vars,int& dst_pat_n_vars,int& dst_n_vars,int* comdst_varmap,//varmap[unref]=-1
 	       std::function<int(const char*&,const char*)> cbParseVar,
-	       std::function<void(Func*,const int*)> cbPredicate);
+	       std::function<void(Func*,const int*)> cbPredicate);//called when n_vars and varmap already initialized
 
-bool ParseLink(const char* &p,const char* end,Pattern2* src,
-	       int& dst_n_vars,int* srcdst_varmap,Pattern2* &dst,
+//bool ParseLink(const char* &p,const char* end,int src_n_vars,int& dst_pat_n_vars,int& dst_n_vars,int* srcdst_varmap,
+//	       std::function<int(const char*&,const char*)> cbParseVar,
+//	       std::function<void(Func*,const int*)> cbPredicate);
+
+bool ParseLink(const char* &p,const char* end,Pattern2* src,int max_com_n_vars,
+	       int& com_n_vars,int& dst_n_vars,int* comdst_varmap,Pattern2* &dst,//varmap[unref]=-1
 	       std::function<int(const char*&,const char*)> cbParseVar);
+
+//bool ParseLink(const char* &p,const char* end,Pattern2* src,
+//	       int& dst_n_vars,int* srcdst_varmap,Pattern2* &dst,
+//	       std::function<int(const char*&,const char*)> cbParseVar);
 
 
 bool PrintLink(char* &p,const char* end,int src_n_vars,int dst_n_vars,const int* srcdst_varmap,Pattern2* dst,

@@ -203,7 +203,9 @@ AggregatorHistoryLink* AggregatorHistoryLink::Create(int inode,const char* &p,co
     bool valid=true;
     Pattern2* dst=CreatePattern2([&](std::function<void(Func*,const int*)> cbPredicate){
 	while(n_vars>0)ReleaseVar(vars[--n_vars]);
-	if(!ParseLink(p1,end,max_n_vars,dst_pat_n_vars,dst_n_vars,srcdst_varmap,[&](const char* &p,const char* end){
+	int com_n_vars;
+	if(!ParseLink(p1,end,max_n_vars,max_n_vars,
+		      com_n_vars,dst_pat_n_vars,dst_n_vars,srcdst_varmap,[&](const char* &p,const char* end){
 	    const char* p1=p;
 	    bool def=!ParseChar(p1,end,'?');
 	    Var* var=ParseVarText(p1,end);
@@ -525,32 +527,6 @@ AggregatorHistoryStep_Return* AggregatorHistory::AddStep_Return(int com_n_vars,V
     return step;
 }
 
-/*
-AggregatorHistoryStep_SrcLine* AggregatorHistory::AddStep_SrcLine(Func* func,int n_params,Var** params)
-{
-    if(!func){
-	if(n_params<2)return 0;
-	for(int i=0;i<n_params;++i)for(int j=0;j<i;++j)if(params[i]==params[j])return 0;
-    };
-
-    assert(func&&n_params==func->n_params()||!func&&n_params<=max_func_params);
-    AggregatorHistoryStep_SrcLine* step=(AggregatorHistoryStep_SrcLine*)
-	malloc(sizeof(AggregatorHistoryStep_SrcLine)+(sizeof(Var*)+sizeof(bool))*n_params);
-    assert(step);
-    step->type=AggregatorHistoryStep::typeSrcLine;
-    step->func=func;
-    step->n_params=n_params;
-    for(int i=0;i<n_params;++i){
-	assert(params[i]);
-	step->params[i]=params[i]->AddRef();
-	step->defs()[i]=true;
-    };
-    step->id=GetListSize(&steps);
-    InitItem(&step->from_history,&steps);
-    return step;
-}
-*/
-
 AggregatorHistoryStep_SrcUpgrade* AggregatorHistory::AddStep_SrcUpgrade(AggregatorHistoryLink* link)
 {
     assert(link->inode==-1);
@@ -659,13 +635,6 @@ void AggregatorHistory::DelStepsSince(AggregatorHistoryStep* step)
 	for(int i=0;i<tstep->com_n_vars;++i)ReleaseVar(tstep->vars[i]);
 	break;
       }
-/*
-    case AggregatorHistoryStep::typeSrcLine:{
-	AggregatorHistoryStep_SrcLine* tstep=(AggregatorHistoryStep_SrcLine*)step;
-	for(int i=0;i<tstep->n_params;++i)ReleaseVar(tstep->params[i]);
-	break;
-      }
-*/
     case AggregatorHistoryStep::typeSrcUpgrade:{
 	AggregatorHistoryStep_SrcUpgrade* tstep=(AggregatorHistoryStep_SrcUpgrade*)step;
 	tstep->link->Delete();
@@ -703,8 +672,6 @@ bool AggregatorHistory::Save(char* &p,const char* end)
 	    if(!Print_int32_Base10(p1,end,tstep->new_ifork))return false;
 	    if(!PrintString(p1,end," new_nodes="))return false;
 	    if(!SaveVarmap(p1,end,2,tstep->new_inodes))return false;
-//	    if(!PrintString(p1,end," n_vars="))return false;
-//	    if(!Print_int32_Base10(p1,end,tstep->link->n_vars))return false;
 	    if(!PrintString(p1,end," "))return false;
 	    if(!PrintLink(p1,end,tstep->link->n_vars,tstep->link->dst_n_vars,tstep->link->srcdst_varmap,tstep->link->dst,
 		[&](char* &p,const char* end,int ivar)
@@ -797,8 +764,6 @@ bool AggregatorHistory::Save(char* &p,const char* end)
 	    if(!Print_int32_Base10(p1,end,tstep->fork->id))return false;
 	    if(!PrintString(p1,end," branches="))return false;
 	    if(!SaveVarmap(p1,end,2,tstep->ibranches))return false;
-//	    if(!PrintString(p1,end," goal_only="))return false;
-//	    if(!SaveVarmap(p1,end,3,tstep->goal_only))return false;
 	    if(!PrintString(p1,end," ind_vars="))return false;
 	    if(!PrintVarmap(p1,end,tstep->fork->src->n_vars(),tstep->ind_vars))return false;
 	    if(!PrintString(p1,end," dst_vars={"))return false;
@@ -848,8 +813,6 @@ bool AggregatorHistory::Save(char* &p,const char* end)
 		if(!PrintString(p1,end," unref"))return false;
 	    };
 
-//	    Var* eq[2]={tstep->old_var,tstep->new_var};
-//	    if(!PrintEquation(p1,end,2,eq))return false;
 	    break;
 	  }
 	case AggregatorHistoryStep::typeReturn:{
@@ -860,17 +823,6 @@ bool AggregatorHistory::Save(char* &p,const char* end)
 	    if(!SaveVarmap(p1,end,tstep->n_branches,tstep->inodes()))return false;
 	    break;
 	  }
-/*
-	case AggregatorHistoryStep::typeSrcLine:{
-	    AggregatorHistoryStep_SrcLine* tstep=(AggregatorHistoryStep_SrcLine*)step;
-	    if(tstep->func){
-		if(!PrintPredicate(p1,end,tstep->func,tstep->params))return false;
-	    }else{
-		if(!PrintEquation(p1,end,tstep->n_params,tstep->params))return false;
-	    };
-	    break;
-	  }
-*/
 	case AggregatorHistoryStep::typeSrcUpgrade:{
 	    AggregatorHistoryStep_SrcUpgrade* tstep=(AggregatorHistoryStep_SrcUpgrade*)step;
 	    if(!PrintLink(p1,end,tstep->link->n_vars,tstep->link->dst_n_vars,tstep->link->srcdst_varmap,tstep->link->dst,
@@ -928,13 +880,6 @@ bool AggregatorHistory::Load(const char* &p,const char* end,Base* base)
 	port=base->FindPort(p_name,p1);
 	assert(port&&!port->proof);
 	port->proof=this;
-/*
-	uint32_t owner_id;
-	if(!Parse_uint32_Base10(p1,end,&owner_id))return false;
-	owner=base->GetForkById(owner_id);
-	assert(owner&&!owner->aggregator);
-	owner->aggregator=this;
-*/
     };
     ParseSpace(p1,end);
     if(!ParseString(p1,end,">"))assert(false);
@@ -960,7 +905,6 @@ int istep=-1;
 	};
 	switch(type){
 	case AggregatorHistoryStep::typeAssume:{
-//	    uint32_t inode,new_ifork,n_vars;
 	    uint32_t inode,new_ifork;
 	    int new_inodes[2];
 	    if(!ParseString(p1,end,"node="))return assert(false);
@@ -974,10 +918,6 @@ int istep=-1;
 	    if(!LoadSizedVarmap(p1,end,2,new_inodes))return assert(false);
 	    ParseSpace(p1,end);
 	    if(new_ifork>=0x1000000||new_inodes[0]>=0x1000000||new_inodes[1]>=0x1000000)return false;
-//	    if(!ParseString(p1,end,"n_vars="))return assert(false);
-//	    if(!Parse_uint32_Base10(p1,end,&n_vars))return assert(false);
-//	    ParseSpace(p1,end);
-//	    if(n_vars>max_pattern_vars)return assert(false);
 	    AggregatorHistoryLink* link=AggregatorHistoryLink::Create(inode,p1,end);
 	    if(!link)return assert(false);
 
@@ -989,8 +929,6 @@ int istep=-1;
 	    step->new_inodes[0]=new_inodes[0];
 	    step->new_inodes[1]=new_inodes[1];
 
-//	    int new_n_vars=0;
-//	    int dst_pat_n_vars;
 
 	    if(n_forks<=step->new_ifork)n_forks=step->new_ifork+1;
 	    for(int i=0;i<2;++i)if(n_nodes<=step->new_inodes[i])n_nodes=step->new_inodes[i]+1;
@@ -1249,25 +1187,6 @@ int istep=-1;
 	    for(int i=0;i<n_vars;++i)ReleaseVar(vars[i]);
 	    break;
 	  }
-/*
-	case AggregatorHistoryStep::typeSrcLine:{
-	    Var* params[max_func_params];
-	    Func* func;
-	    int eq_size=max_func_params;
-	    int n_params;
-	    if(ParsePredicate(p1,end,func,params,max_func_params)){
-		n_params=func->n_params();
-	    }else if(ParseEquation(p1,end,eq_size,params)){
-		func=0;
-		n_params=eq_size;
-	    }else{
-		return assert(false);
-	    };
-	    if(!AddStep_SrcLine(func,n_params,params))return assert(false);
-	    for(int i=0;i<n_params;++i)ReleaseVar(params[i]);
-	    break;
-	  }
-*/
 	case AggregatorHistoryStep::typeSrcUpgrade:{
 	    AggregatorHistoryLink* link=AggregatorHistoryLink::Create(-1,p1,end);
 	    if(!link)return assert(false);

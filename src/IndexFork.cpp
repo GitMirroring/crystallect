@@ -416,7 +416,6 @@ IndexFork* CreateFork(Index2* src,int n_branches,int com_n_vars,const int* dst_n
 	    midbra[mid_var]=dst_var;
 	};
     };
-
     if(!InitPermutations(fork,dst_n_vars,comdst,dst)){
 	DeleteFork(fork);
 	return 0;

@@ -269,7 +269,7 @@ bool AxiomEditor::Enter(const char* text)
 	    int dst_n_vars;
 	    int comdst_varmap[max_pattern_vars];
 
-	    if(!ParseLink(p,end,0,dst_n_vars,comdst_varmap,pattern,[&](const char* &p,const char* end){
+	    if(!ParseLink(p,end,0,max_pattern_vars,com_n_vars,dst_n_vars,comdst_varmap,pattern,[&](const char* &p,const char* end){
 		uint32_t id;
 		const char* p1=p;
 		if(!Parse_uint32(p1,end,&id)||id>=max_pattern_vars)return -1;
@@ -346,8 +346,9 @@ bool AxiomEditor::Enter(const char* text)
 
 	Pattern2* dst;
 	int inddst_varmap[index->n_vars()];
-
-	if(!ParseLink(p,end,index->pattern,bi->dst_n_vars,bi->comdst_varmap,dst,[&](const char* &p,const char* end){
+	int bra_com_n_vars;
+	if(!ParseLink(p,end,index->pattern,max_pattern_vars,
+		      bra_com_n_vars,bi->dst_n_vars,bi->comdst_varmap,dst,[&](const char* &p,const char* end){
 	    uint32_t id;
 	    const char* p1=p;
 	    if(!Parse_uint32(p1,end,&id)||id>=max_pattern_vars)return -1;
@@ -360,12 +361,18 @@ bool AxiomEditor::Enter(const char* text)
 	    break;
 	};
 
+	if(!dst&&IsPermutation(index->n_vars(),bi->comdst_varmap)){
+	    LOG("empty branch");
+	    valid=false;
+	    break;
+	};
+
 	int dst_patind[dst?dst->n_vars:0];
 	bi->dst=base->GetIndex(dst,dst_patind);
 	assert(bi->dst);
 	if(dst!=bi->dst->pattern){
 	    assert(IsPermutation(dst->n_vars,dst_patind));
-	    for(int com_var=0;com_var<com_n_vars;++com_var){
+	    for(int com_var=0;com_var<bra_com_n_vars;++com_var){
 		int& v=bi->comdst_varmap[com_var];
 		if(v>=0&&v<bi->dst->n_vars()){
 		    v=dst_patind[v];
