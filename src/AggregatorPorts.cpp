@@ -931,8 +931,6 @@ LOG("Aggregator::PrintCode")ENDL
 	AggregatorPortStep* port_step=GetAggregateByMember(AggregatorPortStep,from_aggregator,item);
 	if(port_step->type==AggregatorPortStep::typeFork){
 	    AggregatorPortFork* port_fork=(AggregatorPortFork*)(port_step);
-char tmp[256];snprintf(tmp,sizeof(tmp),"/""/port_fork %p\n",port_fork);
-PrintString(p1,end,tmp);
 	    IndexFork* fork=port_fork->port->owner;
 	    int single_ibranch=-1;
 	    for(int ibranch=0;ibranch<fork->n_branches;++ibranch){
@@ -952,11 +950,13 @@ PrintString(p1,end,tmp);
 	    if(!DefineNode(port_fork->src))return false;
 	    if(!PrintString(p1,end,"    if(nodes["))return false;
 	    if(!Print_int32_Base10(p1,end,port_fork->src->id))return false;
-	    if(!PrintString(p1,end,"]){\n"))return false;
-if(port_fork->src->anode){
-char tmp[256];snprintf(tmp,sizeof(tmp),"/""/anode->id=%d\n",port_fork->src->anode->id);
-PrintString(p1,end,tmp);
-};
+	    if(!PrintString(p1,end,"]){"))return false;
+	    if(port_fork->src->anode){
+		char tmp[256];snprintf(tmp,sizeof(tmp),"/""/anode->id=%d\n",port_fork->src->anode->id);
+		PrintString(p1,end,tmp);
+	    };
+	    if(!PrintString(p1,end,"\n"))return false;
+
 	    bool comma=false;
 	    for(int i=ind_n_vars;i<com_n_vars;++i){
 //	    for(int i=0;i<com_n_vars;++i){

@@ -50,9 +50,8 @@ void GetLastSided(size_t _side,size_t _tree,size_t* _item)
     bool defined_side=1,defined_tree=1,defined_item=0,defined_rt=0,defined_cmp=0;
     size_t unnamed_vars[1];
     bool defined_unnamed[1]={0};
-//port_fork 0x55bc12950e80
-    if(nodes[0]){
-//anode->id=1
+    if(nodes[0]){//anode->id=1
+
         size_t tmp2;
         assert(defined_side);
         assert(defined_tree);
@@ -61,9 +60,8 @@ void GetLastSided(size_t _side,size_t _tree,size_t* _item)
         _rt=tmp2;
         defined_rt=true;
     };
-//port_fork 0x55bc1286eb00
-    if(nodes[0]){
-//anode->id=1
+    if(nodes[0]){//anode->id=1
+
         assert(defined_rt);
         int ret=IsNotNull(_rt);
         switch(ret){
@@ -76,9 +74,8 @@ void GetLastSided(size_t _side,size_t _tree,size_t* _item)
         default: assert(!"Unexpected return value");
         };
     };
-//port_fork 0x55bc12871270
-    if(nodes[2]){
-//anode->id=10
+    if(nodes[2]){//anode->id=10
+
         size_t tmp2;
         assert(defined_side);
         assert(defined_rt);
@@ -123,9 +120,8 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
     bool defined_side=1,defined_old_tree=1,defined_cmp=1,defined_old_item=1,defined_new_tree=0,defined_new_item=0,defined_sub_side=0,defined_old_lt=0,defined_old_rt=0,defined_mid_lt=0,defined_mid_ll=0,defined_mid_lr=0,defined_new_rt=0,defined_mid_lrl=0,defined_mid_lrr=0,defined_new_lt=0;
     size_t unnamed_vars[18];
     bool defined_unnamed[18]={0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};
-//port_fork 0x55bc1291bc90
-    if(nodes[0]){
-//anode->id=0
+    if(nodes[0]){//anode->id=0
+
         assert(defined_old_tree);
         assert(defined_old_item);
         assert(defined_cmp);
@@ -144,9 +140,8 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
         default: assert(!"Unexpected return value");
         };
     };
-//port_fork 0x55bc128e3ac0
-    if(nodes[2]){
-//anode->id=8
+    if(nodes[2]){//anode->id=8
+
         size_t tmp1;
         assert(defined_side);
         InvertSide(_side,&tmp1);
@@ -163,7 +158,6 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
             defined_sub_side=true;
         };
     };
-//port_fork 0x55bc1291ba50
     if(nodes[4]){
         size_t tmp2,tmp3;
         assert(defined_sub_side);
@@ -188,7 +182,6 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
         default: assert(!"Unexpected return value");
         };
     };
-//port_fork 0x55bc12a9a530
     if(nodes[4]){
         assert(defined_old_lt);
         int ret=IsNotNull(_old_lt);
@@ -202,9 +195,8 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
         default: assert(!"Unexpected return value");
         };
     };
-//port_fork 0x55bc12871270
-    if(nodes[8]){
-//anode->id=31
+    if(nodes[8]){//anode->id=31
+
         size_t tmp2;
         assert(defined_old_item);
         InitLeaf(_old_item,&tmp2);
@@ -212,10 +204,9 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
         unnamed_vars[0]=tmp2;
         defined_unnamed[0]=true;
     };
-//port_fork 0x55bc12a1bc60
     nodes[10]=(nodes[5]&&nodes[8]);
-    if(nodes[10]){
-//anode->id=45
+    if(nodes[10]){//anode->id=45
+
         size_t tmp5;
         assert(defined_old_tree);
         assert(defined_unnamed[0]);
@@ -226,10 +217,9 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
         unnamed_vars[1]=tmp5;
         defined_unnamed[1]=true;
     };
-//port_fork 0x55bc12b04bb0
     nodes[11]=(nodes[7]&&nodes[8]);
-    if(nodes[11]){
-//anode->id=43
+    if(nodes[11]){//anode->id=43
+
         size_t tmp5;
         assert(defined_old_tree);
         assert(defined_unnamed[0]);
@@ -253,7 +243,6 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
             defined_new_tree=true;
         };
     };
-//port_fork 0x55bc12941a90
     if(nodes[9]){
         size_t tmp4,tmp5;
         assert(defined_old_lt);
@@ -286,10 +275,9 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
         default: assert(!"Unexpected return value");
         };
     };
-//port_fork 0x55bc12e28a60
     nodes[15]=(nodes[7]&&nodes[13]);
-    if(nodes[15]){
-//anode->id=69
+    if(nodes[15]){//anode->id=69
+
         size_t tmp5;
         assert(defined_old_tree);
         assert(defined_mid_lt);
@@ -300,10 +288,9 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
         unnamed_vars[4]=tmp5;
         defined_unnamed[4]=true;
     };
-//port_fork 0x55bc12e40110
     nodes[16]=(nodes[6]&&nodes[13]);
-    if(nodes[16]){
-//anode->id=68
+    if(nodes[16]){//anode->id=68
+
         size_t tmp5;
         assert(defined_old_tree);
         assert(defined_mid_lt);
@@ -314,10 +301,9 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
         unnamed_vars[5]=tmp5;
         defined_unnamed[5]=true;
     };
-//port_fork 0x55bc12e57dc0
     nodes[17]=(nodes[5]&&nodes[13]);
-    if(nodes[17]){
-//anode->id=67
+    if(nodes[17]){//anode->id=67
+
         size_t tmp5;
         assert(defined_old_tree);
         assert(defined_mid_lt);
@@ -346,10 +332,9 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
             defined_new_tree=true;
         };
     };
-//port_fork 0x55bc12eacf00
     nodes[18]=(nodes[5]&&nodes[14]);
-    if(nodes[18]){
-//anode->id=91
+    if(nodes[18]){//anode->id=91
+
         size_t tmp5;
         assert(defined_old_tree);
         assert(defined_mid_lt);
@@ -360,10 +345,9 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
         unnamed_vars[7]=tmp5;
         defined_unnamed[7]=true;
     };
-//port_fork 0x55bc12ec4b50
     nodes[19]=(nodes[7]&&nodes[14]);
-    if(nodes[19]){
-//anode->id=55
+    if(nodes[19]){//anode->id=55
+
         size_t tmp5;
         assert(defined_old_tree);
         assert(defined_mid_lt);
@@ -388,10 +372,9 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
             defined_new_tree=true;
         };
     };
-//port_fork 0x55bc12919840
     nodes[21]=(nodes[6]&&nodes[14]);
-    if(nodes[21]){
-//anode->id=54
+    if(nodes[21]){//anode->id=54
+
         size_t tmp2,tmp3;
         assert(defined_sub_side);
         assert(defined_mid_lt);
@@ -415,9 +398,8 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
         default: assert(!"Unexpected return value");
         };
     };
-//port_fork 0x55bc13582d80
-    if(nodes[22]){
-//anode->id=150
+    if(nodes[22]){//anode->id=150
+
         size_t tmp5;
         assert(defined_old_tree);
         assert(defined_mid_lr);
@@ -428,9 +410,8 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
         _new_rt=tmp5;
         defined_new_rt=true;
     };
-//port_fork 0x55bc13595b30
-    if(nodes[23]){
-//anode->id=148
+    if(nodes[23]){//anode->id=148
+
         size_t tmp5;
         assert(defined_old_tree);
         assert(defined_mid_lr);
@@ -450,9 +431,8 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
             defined_new_rt=true;
         };
     };
-//port_fork 0x55bc12919600
-    if(nodes[24]){
-//anode->id=206
+    if(nodes[24]){//anode->id=206
+
         size_t tmp2,tmp3;
         assert(defined_sub_side);
         assert(defined_mid_lr);
@@ -476,9 +456,8 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
         default: assert(!"Unexpected return value");
         };
     };
-//port_fork 0x55bc137209c0
-    if(nodes[22]){
-//anode->id=150
+    if(nodes[22]){//anode->id=150
+
         size_t tmp5;
         assert(defined_mid_lt);
         assert(defined_mid_ll);
@@ -489,9 +468,8 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
         unnamed_vars[10]=tmp5;
         defined_unnamed[10]=true;
     };
-//port_fork 0x55bc1380ae10
-    if(nodes[23]){
-//anode->id=148
+    if(nodes[23]){//anode->id=148
+
         size_t tmp5;
         assert(defined_mid_lt);
         assert(defined_mid_ll);
@@ -515,9 +493,8 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
             defined_new_tree=true;
         };
     };
-//port_fork 0x55bc1415a3a0
-    if(nodes[26]){
-//anode->id=113
+    if(nodes[26]){//anode->id=113
+
         size_t tmp5;
         assert(defined_old_tree);
         assert(defined_mid_lrr);
@@ -528,9 +505,8 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
         unnamed_vars[12]=tmp5;
         defined_unnamed[12]=true;
     };
-//port_fork 0x55bc14182b50
-    if(nodes[26]){
-//anode->id=113
+    if(nodes[26]){//anode->id=113
+
         size_t tmp5;
         assert(defined_mid_lt);
         assert(defined_mid_ll);
@@ -541,9 +517,8 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
         _new_lt=tmp5;
         defined_new_lt=true;
     };
-//port_fork 0x55bc141d51d0
-    if(nodes[27]){
-//anode->id=114
+    if(nodes[27]){//anode->id=114
+
         size_t tmp5;
         assert(defined_old_tree);
         assert(defined_mid_lrr);
@@ -554,9 +529,8 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
         unnamed_vars[13]=tmp5;
         defined_unnamed[13]=true;
     };
-//port_fork 0x55bc141fdde0
-    if(nodes[27]){
-//anode->id=114
+    if(nodes[27]){//anode->id=114
+
         size_t tmp5;
         assert(defined_mid_lt);
         assert(defined_mid_ll);
@@ -567,9 +541,8 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
         unnamed_vars[14]=tmp5;
         defined_unnamed[14]=true;
     };
-//port_fork 0x55bc14264e70
-    if(nodes[28]){
-//anode->id=115
+    if(nodes[28]){//anode->id=115
+
         size_t tmp5;
         assert(defined_old_tree);
         assert(defined_mid_lrr);
@@ -598,9 +571,8 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
             defined_new_rt=true;
         };
     };
-//port_fork 0x55bc1428e130
-    if(nodes[28]){
-//anode->id=115
+    if(nodes[28]){//anode->id=115
+
         size_t tmp5;
         assert(defined_mid_lt);
         assert(defined_mid_ll);
@@ -624,9 +596,8 @@ int Insert(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _n
             defined_new_lt=true;
         };
     };
-//port_fork 0x55bc147d3280
-    if(nodes[24]){
-//anode->id=206
+    if(nodes[24]){//anode->id=206
+
         size_t tmp5;
         assert(defined_mid_lr);
         assert(defined_new_lt);
@@ -748,9 +719,8 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
     bool defined_side=1,defined_old_tree=1,defined_cmp=1,defined_old_item=1,defined_new_tree=0,defined_new_item=0,defined_old_lt=0,defined_old_rt=0,defined_sub_side=0,defined_sided_lt=0,defined_sided_rt=0,defined_mid_lt=0,defined_mid_up=0,defined_2=0,defined_sided_rl=0,defined_sided_rr=0,defined_new_lt=0,defined_new_rt=0,defined_sided_rll=0,defined_sided_rlr=0;
     size_t unnamed_vars[20];
     bool defined_unnamed[20]={0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};
-//port_fork 0x55bc1291bc90
-    if(nodes[0]){
-//anode->id=0
+    if(nodes[0]){//anode->id=0
+
         size_t tmp2,tmp3;
         assert(defined_side);
         assert(defined_old_tree);
@@ -774,9 +744,8 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         default: assert(!"Unexpected return value");
         };
     };
-//port_fork 0x55bc1291ba50
-    if(nodes[0]){
-//anode->id=0
+    if(nodes[0]){//anode->id=0
+
         assert(defined_old_tree);
         assert(defined_old_item);
         assert(defined_cmp);
@@ -795,7 +764,6 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         default: assert(!"Unexpected return value");
         };
     };
-//port_fork 0x55bc160f85b0
     if(nodes[5]){
         size_t tmp1;
         assert(defined_side);
@@ -804,7 +772,6 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         _sub_side=tmp1;
         defined_sub_side=true;
     };
-//port_fork 0x55bc160f84e0
     nodes[7]=(nodes[3]&&nodes[4]);
     if(nodes[7]){
         size_t tmp1;
@@ -842,7 +809,7 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
             defined_sub_side=true;
         };
     };
-    nodes[10]=(nodes[6]||nodes[5]);
+    nodes[10]=(nodes[5]||nodes[6]);
     if(nodes[10]){
         if(nodes[5]){
             assert(defined_old_lt);
@@ -905,7 +872,6 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
             defined_sided_lt=true;
         };
     };
-//port_fork 0x55bc12a27720
     if(nodes[4]){
         assert(defined_sided_lt);
         int ret=IsNotNull(_sided_lt);
@@ -919,9 +885,8 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         default: assert(!"Unexpected return value");
         };
     };
-//port_fork 0x55bc12919840
-    if(nodes[12]){
-//anode->id=206
+    if(nodes[12]){//anode->id=206
+
         size_t tmp3,tmp4;
         assert(defined_sided_lt);
         assert(defined_cmp);
@@ -943,11 +908,10 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         default: assert(!"Unexpected return value");
         };
     };
-//port_fork 0x55bc1380ae10
     nodes[15]=(nodes[7]||nodes[9]);
     nodes[16]=(nodes[15]&&nodes[14]);
-    if(nodes[16]){
-//anode->id=225
+    if(nodes[16]){//anode->id=225
+
         size_t tmp5;
         assert(defined_mid_up);
         assert(defined_mid_lt);
@@ -958,7 +922,6 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         unnamed_vars[1]=tmp5;
         defined_unnamed[1]=true;
     };
-//port_fork 0x55bc13595b30
     nodes[17]=(nodes[8]&&nodes[14]);
     if(nodes[17]){
         size_t tmp5;
@@ -984,7 +947,6 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
             defined_new_tree=true;
         };
     };
-//port_fork 0x55bc137209c0
     nodes[18]=(nodes[13]&&nodes[8]);
     if(nodes[18]){
         size_t tmp5;
@@ -997,8 +959,7 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         unnamed_vars[3]=tmp5;
         defined_unnamed[3]=true;
     };
-//port_fork 0x55bc13582d80
-    nodes[19]=(nodes[15]&&nodes[13]);
+    nodes[19]=(nodes[13]&&nodes[15]);
     if(nodes[19]){
         size_t tmp5;
         assert(defined_mid_up);
@@ -1023,7 +984,6 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
             defined_new_tree=true;
         };
     };
-//port_fork 0x55bc159a8120
     if(nodes[10]){
         assert(defined_sided_lt);
         int ret=IsNotNull(_sided_lt);
@@ -1037,7 +997,6 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         default: assert(!"Unexpected return value");
         };
     };
-//port_fork 0x55bc12941a90
     if(nodes[21]){
         size_t tmp4,tmp5;
         assert(defined_sided_lt);
@@ -1070,13 +1029,12 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         default: assert(!"Unexpected return value");
         };
     };
-//port_fork 0x55bc12919600
     nodes[25]=(nodes[2]&&nodes[5]);
     nodes[26]=(nodes[3]&&nodes[6]);
     nodes[27]=(nodes[25]||nodes[26]);
     nodes[28]=(nodes[24]&&nodes[27]);
-    if(nodes[28]){
-//anode->id=244
+    if(nodes[28]){//anode->id=244
+
         size_t tmp2,tmp3;
         assert(defined_sub_side);
         assert(defined_sided_rt);
@@ -1100,9 +1058,8 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         default: assert(!"Unexpected return value");
         };
     };
-//port_fork 0x55bc12e57dc0
-    if(nodes[31]){
-//anode->id=346
+    if(nodes[31]){//anode->id=346
+
         size_t tmp5;
         assert(defined_old_tree);
         assert(defined_unnamed[5]);
@@ -1113,9 +1070,8 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         _new_lt=tmp5;
         defined_new_lt=true;
     };
-//port_fork 0x55bc12eacf00
-    if(nodes[29]){
-//anode->id=344
+    if(nodes[29]){//anode->id=344
+
         size_t tmp5;
         assert(defined_old_tree);
         assert(defined_unnamed[5]);
@@ -1135,9 +1091,8 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
             defined_new_lt=true;
         };
     };
-//port_fork 0x55bc12a1bc60
-    if(nodes[31]){
-//anode->id=346
+    if(nodes[31]){//anode->id=346
+
         size_t tmp5;
         assert(defined_sided_rt);
         assert(defined_new_lt);
@@ -1148,9 +1103,8 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         unnamed_vars[8]=tmp5;
         defined_unnamed[8]=true;
     };
-//port_fork 0x55bc1605fb00
-    if(nodes[29]){
-//anode->id=344
+    if(nodes[29]){//anode->id=344
+
         size_t tmp5;
         assert(defined_sided_rt);
         assert(defined_unnamed[7]);
@@ -1174,9 +1128,8 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
             defined_new_tree=true;
         };
     };
-//port_fork 0x55bc12916340
-    if(nodes[30]){
-//anode->id=348
+    if(nodes[30]){//anode->id=348
+
         size_t tmp2,tmp3;
         assert(defined_sub_side);
         assert(defined_sided_rl);
@@ -1200,9 +1153,8 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         default: assert(!"Unexpected return value");
         };
     };
-//port_fork 0x55bc162cab10
-    if(nodes[33]){
-//anode->id=154
+    if(nodes[33]){//anode->id=154
+
         size_t tmp5;
         assert(defined_sided_rt);
         assert(defined_sided_rlr);
@@ -1213,9 +1165,8 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         unnamed_vars[10]=tmp5;
         defined_unnamed[10]=true;
     };
-//port_fork 0x55bc162f62f0
-    if(nodes[34]){
-//anode->id=155
+    if(nodes[34]){//anode->id=155
+
         size_t tmp5;
         assert(defined_sided_rt);
         assert(defined_sided_rlr);
@@ -1226,9 +1177,8 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         unnamed_vars[11]=tmp5;
         defined_unnamed[11]=true;
     };
-//port_fork 0x55bc16321ee0
-    if(nodes[35]){
-//anode->id=156
+    if(nodes[35]){//anode->id=156
+
         size_t tmp5;
         assert(defined_sided_rt);
         assert(defined_sided_rlr);
@@ -1257,9 +1207,8 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
             defined_new_rt=true;
         };
     };
-//port_fork 0x55bc16392e90
-    if(nodes[33]){
-//anode->id=154
+    if(nodes[33]){//anode->id=154
+
         size_t tmp5;
         assert(defined_old_tree);
         assert(defined_unnamed[5]);
@@ -1270,9 +1219,8 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         unnamed_vars[13]=tmp5;
         defined_unnamed[13]=true;
     };
-//port_fork 0x55bc163bf780
-    if(nodes[34]){
-//anode->id=155
+    if(nodes[34]){//anode->id=155
+
         size_t tmp5;
         assert(defined_old_tree);
         assert(defined_unnamed[5]);
@@ -1283,9 +1231,8 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         unnamed_vars[14]=tmp5;
         defined_unnamed[14]=true;
     };
-//port_fork 0x55bc163ec050
-    if(nodes[35]){
-//anode->id=156
+    if(nodes[35]){//anode->id=156
+
         size_t tmp5;
         assert(defined_old_tree);
         assert(defined_unnamed[5]);
@@ -1314,9 +1261,8 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
             defined_new_lt=true;
         };
     };
-//port_fork 0x55bc1684af80
-    if(nodes[30]){
-//anode->id=348
+    if(nodes[30]){//anode->id=348
+
         size_t tmp5;
         assert(defined_sided_rl);
         assert(defined_new_lt);
@@ -1340,10 +1286,9 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
             defined_new_tree=true;
         };
     };
-//port_fork 0x55bc168ae810
     nodes[36]=(nodes[23]&&nodes[27]);
-    nodes[37]=(nodes[1]&&nodes[5]);
-    nodes[38]=(nodes[6]&&nodes[1]);
+    nodes[37]=(nodes[5]&&nodes[1]);
+    nodes[38]=(nodes[1]&&nodes[6]);
     nodes[39]=(nodes[37]||nodes[38]);
     nodes[40]=(nodes[24]&&nodes[39]);
     nodes[41]=(nodes[36]||nodes[40]);
@@ -1358,10 +1303,9 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         unnamed_vars[17]=tmp5;
         defined_unnamed[17]=true;
     };
-//port_fork 0x55bc168d02a0
     nodes[42]=(nodes[23]&&nodes[39]);
-    nodes[43]=(nodes[3]&&nodes[5]);
-    nodes[44]=(nodes[6]&&nodes[2]);
+    nodes[43]=(nodes[5]&&nodes[3]);
+    nodes[44]=(nodes[2]&&nodes[6]);
     nodes[45]=(nodes[43]||nodes[44]);
     nodes[46]=(nodes[45]&&nodes[24]);
     nodes[47]=(nodes[42]||nodes[46]);
@@ -1376,7 +1320,6 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
         unnamed_vars[18]=tmp5;
         defined_unnamed[18]=true;
     };
-//port_fork 0x55bc168f1e50
     nodes[48]=(nodes[45]&&nodes[23]);
     if(nodes[48]){
         size_t tmp5;
@@ -1408,7 +1351,7 @@ int Erase(size_t _old_tree,size_t _old_item,size_t _cmp,size_t _side,size_t* _ne
             defined_new_tree=true;
         };
     };
-    nodes[50]=(nodes[49]||nodes[12]);
+    nodes[50]=(nodes[12]||nodes[49]);
     if(nodes[50]){
         if(nodes[49]){
             assert(defined_unnamed[5]);
@@ -1567,9 +1510,8 @@ int EraseLast(size_t _old_tree,size_t _cmp,size_t _side,size_t* _new_tree,size_t
     bool defined_side=1,defined_old_tree=1,defined_cmp=1,defined_new_tree=0,defined_item=0,defined_5=0;
     size_t unnamed_vars[3];
     bool defined_unnamed[3]={0,0,0};
-//port_fork 0x55bc12871e30
-    if(nodes[0]){
-//anode->id=0
+    if(nodes[0]){//anode->id=0
+
         size_t tmp2;
         assert(defined_side);
         assert(defined_old_tree);
@@ -1578,9 +1520,8 @@ int EraseLast(size_t _old_tree,size_t _cmp,size_t _side,size_t* _new_tree,size_t
         unnamed_vars[0]=tmp2;
         defined_unnamed[0]=true;
     };
-//port_fork 0x55bc12941a90
-    if(nodes[0]){
-//anode->id=0
+    if(nodes[0]){//anode->id=0
+
         size_t tmp4,tmp5;
         assert(defined_old_tree);
         assert(defined_unnamed[0]);
