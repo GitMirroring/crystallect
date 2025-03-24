@@ -364,9 +364,9 @@
       current mode state until you choose the different mode.
 
       Apart from ordinary modes, there is a special entry
-      <strong|ChooseMaster>. After choosing this entry, your should
-      left-click with mouse on another tile. This will assign that tile as a
-      master of the current tile.
+      <strong|ChooseMaster>. After choosing this entry, you should left-click
+      with mouse on another tile. This will assign that tile as a master of
+      the current tile.
     </cell>|<\cell>
       <image|img/3.4.bmp|98pt|91pt||>
     </cell>>>>
@@ -1120,7 +1120,119 @@
 
   <new-page*><subsection|Matching and inconsistencies>
 
+  All consistent nodes have their patterns matched with indexes from
+  AxiomEditor to look for all possible surjections
+  <math|I\<twoheadrightarrow\>N> where <math|I> - an index and <math|N> -
+  node's pattern. Let us call such surjection a <strong|conind> and
+  combinations of conind with forks parented by the index - <strong|matches>.
+  For every match, node's pattern is being checked for all possible branch
+  merged surjections <math|I\<twoheadrightarrow\><around*|(|N,B<rsub|i>|)>\<twoheadrightarrow\>N>,
+  where <math|I\<twoheadrightarrow\>B<rsub|1>\<oplus\>\<ldots\>B<rsub|n>> is
+  the match's fork. Some matches may have no branch surjections, some may
+  have surjections from only one branch, and some may have surjections from
+  several branches.
+
+  If <math|I\<twoheadrightarrow\>B<rsub|1>\<oplus\>\<ldots\>B<rsub|n>> is the
+  fork and <math|\<exists\>i\<exists\>j\<neq\>i
+  I\<twoheadrightarrow\><around*|(|N,B<rsub|i>|)>\<twoheadrightarrow\>N\<wedge\>I\<twoheadrightarrow\><around*|(|N,B<rsub|j>|)>\<twoheadrightarrow\>N>
+  then <math|N> is a never-occuring pattern.
+
+  So, if a match has cases of merging surjections with different branches, it
+  becomes a candidate for inconsistency. Why not declare the node
+  inconsistent right away? The problem is in availability of
+  <strong|structural induction>: in the context of a proof we don't know if
+  the theorem being proven is correct as well as any other theorem depending
+  on it but sometimes they come very handy. It is an equivalent of halting
+  problem and has no general solution. Maybe future versions of Crystallect
+  will have some automation for solvable cases, but for now it's just up to
+  the user to decide whether there is a risk of an infinite recursion.
+
   <subsection|Navigating and applying available consequences>
+
+  <\wide-tabular>
+    <tformat|<table|<row|<\cell>
+      <image|img/5.8.1.bmp|191pt|65pt||>
+    </cell>|<cell|<image|img/5.8.2.bmp|191pt|65pt||>>>>>
+  </wide-tabular>
+
+  In the pictures above we have a simple theory with axioms that every human
+  is ether childless or a parent to one or more children but only as a father
+  or as a mother, and that every human have father and mother.
+
+  The selected node in aggregator has pattern <math|N=human<around*|(|x|)>>
+  and it has 1 conind with index <shell|human(0)> and 2 matches with its
+  forks with simple argmap <math|0\<rightarrow\>x>. AggregatorConseqs tile
+  allows to navigate those matches. As a first step, in the left picture, it
+  provides you with a list of lines that takes part in any of the branches of
+  the matches. The black color means that there is a single-branched match or
+  a match with already existing case so that this line can be added to the
+  existing node. If that fork also has a port line will be green. If the line
+  is blue - it means that it can be applied only as a part of a
+  multi-branched fork.
+
+  Lines are sorted and grouped by functors but no sorting between lines of
+  the same functor at this time, so when proving something bigger, like in
+  avl.cry, you may have to seek through several pages of unsorted lines.
+
+  When you have selected a line, it gets you to the second step, where you
+  are offered with a tree <hgroup|<shell|conind-\<gtr\>match-\<gtr\>branches>>,
+  as in the right picture above. Choosing a match either creates a new agfork
+  in the node or upgrade the node itself if the match is single-forked or
+  having existing case. In this case, we created a 3-branched agfork.
+
+  <\wide-tabular>
+    <tformat|<cwith|1|1|1|1|cell-valign|t>|<table|<row|<\cell>
+      When we select a branch where <math|x> is a father of 0, in the list of
+      available lines we don't see a possibility for it to be a mother and a
+      line <shell|father(1)=x> is colored black, meaning that there is a
+      direct implication available. Still there is a possibility for
+      <shell|childless(x)> but that's from another match. So, if you choose a
+      line <shell|father(x)=1>, this will take you again to choosing a match
+      to apply. And after applying this time it will only add the line to the
+      current node.
+    </cell>|<\cell>
+      <image|img/5.8.3.bmp|137pt|65pt||>
+    </cell>>>>
+  </wide-tabular>
+
+  <\wide-tabular>
+    <tformat|<cwith|1|1|1|1|cell-valign|t>|<table|<row|<\cell>
+      Let us do this twice, then upgrade the node with another implications
+      <math|father<around*|(|2|)>=x\<rightarrow\>parent<around*|(|2|)>=x> and
+      then delete the line <math|father<around*|(|2|)>=x>. So that we arrived
+      to the situation on the picture: <math|x> is the father of 0 and 1 and
+      also a parent of 2. There is again a blue-colored possibility of
+      <shell|mother(2)=x>. This comes from another match:
+      <hgroup|<math|parent<around*|(|2|)>=x\<twoheadrightarrow\>father<around*|(|2|)>=x\<oplus\>mather<around*|(|2|)>=x>>.
+    </cell>|<\cell>
+      <image|img/5.8.4.bmp|137pt|65pt||>
+    </cell>>>>
+  </wide-tabular>
+
+  <\wide-tabular>
+    <tformat|<cwith|1|1|1|1|cell-valign|t>|<table|<row|<\cell>
+      <image|img/5.8.5.bmp|137pt|65pt||>
+    </cell>|<\cell>
+      <image|img/5.8.6.bmp|137pt|65pt||>
+    </cell>|<\cell>
+      <image|img/5.8.7.bmp|137pt|65pt||>
+    </cell>>>>
+  </wide-tabular>
+
+  Choosing that match created another nested fork 1(4,5). And node 5 has
+  special line <with|color|red|<shell|inconsistency (+)>>, for which the
+  slave tile provided us with the choice of inconsistency candidates. First
+  branch of the match where there was <shell|childless(x)> is empty because
+  there were no cases found and the second branch contains two cases.
+
+  To confirm inconsistency, you must pick any two cases from different
+  branches of any match. Press <shell|Enter> on one case, this will toggle
+  it. Then press <shell|Enter> on any case of another branch of the same
+  match. Once inconsistency is confirmed, the special line turns
+  <with|color|red|<shell|inconsistency (-)>> and the node can be deleted by
+  pressing <shell|Delete> on it.
+
+  <page-break*>
 
   <subsection|Stages of variables and code generation>
 
