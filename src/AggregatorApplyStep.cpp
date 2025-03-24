@@ -19,15 +19,16 @@
 #include "parsing.h"
 #include "utils.h"
 
-bool AggregatorNode::CanApplyPort(const int* indpat_varmap,IndexPort* port)
+bool AggregatorNode::CanApplyPort(const int* indpat_varmap,IndexPort* inport)
 {
-    assert(port);
-    const int ind_n_vars=port->owner->src->n_vars();
+    if(!port)return false;
+    assert(inport);
+    const int ind_n_vars=inport->owner->src->n_vars();
     int allow_defunct_varset=(1<<ind_n_vars)-1;
     int allow_virtual_varset=(1<<ind_n_vars)-1;
-    for(int ibranch=0;ibranch<port->owner->n_branches;++ibranch){
-	allow_defunct_varset&=port->del_defunct_varsets()[ibranch];
-	allow_virtual_varset&=port->abstract_varsets()[ibranch];
+    for(int ibranch=0;ibranch<inport->owner->n_branches;++ibranch){
+	allow_defunct_varset&=inport->del_defunct_varsets()[ibranch];
+	allow_virtual_varset&=inport->abstract_varsets()[ibranch];
     };
 
     for(int ind_var=0;ind_var<ind_n_vars;++ind_var){
@@ -37,8 +38,6 @@ bool AggregatorNode::CanApplyPort(const int* indpat_varmap,IndexPort* port)
 	if(!upstage.defined()){
 	    if(0==(allow_virtual_varset&(1<<ind_var))){
 		if(0==(allow_defunct_varset&(1<<ind_var))||!upstage.deletable()){
-//LOG("allow_defunct_varset=%d upstage.deletable()=%d",allow_defunct_varset,upstage.deletable())ENDL
-//LOG("abstracting ind_var=%d pat_var=%d nam_var=%d upstage=%d",ind_var,pat_var,pat_vars[pat_var].nam_var,upstage.stage)ENDL
 		    return false;
 		};
 	    };
@@ -50,8 +49,8 @@ bool AggregatorNode::CanApplyPort(const int* indpat_varmap,IndexPort* port)
 bool AggregatorNode::CanApplyPort(const int* indpat_varmap,IndexFork* fork)
 {
     for(Item* item=fork->ports.next;item!=&fork->ports;item=item->next){
-	IndexPort* port=GetAggregateByMember(IndexPort,from_owner,item);
-	if(CanApplyPort(indpat_varmap,port))return true;
+	IndexPort* inport=GetAggregateByMember(IndexPort,from_owner,item);
+	if(CanApplyPort(indpat_varmap,inport))return true;
     };
     return false;
 }
