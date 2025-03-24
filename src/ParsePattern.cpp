@@ -47,7 +47,7 @@ bool ParseLink(const char* &p,const char* end,int src_n_vars,int max_com_n_vars,
     while(n_lines<max_n_lines){
 	Line* line=&lines[n_lines];
 	line->eq_size=src_n_vars;
-
+	int tmp_eq[max_func_params];
 	if(ParsePredicate(p1,end,line->func,line->params,cbParseVar)){
 	    for(int j=0;j<line->func->n_params();++j){
 		int v=line->params[j];
@@ -62,7 +62,9 @@ bool ParseLink(const char* &p,const char* end,int src_n_vars,int max_com_n_vars,
 		};
 		varref[v]=true;
 	    };
-	}else if(src_n_vars>1&&ParseEquation(p1,end,line->eq_size,line->params,cbParseVar)){
+	}else if(src_n_vars>1&&ParseEquation(p1,end,line->eq_size,tmp_eq,cbParseVar)){
+	    line->eq_size=SortTinyArray(line->eq_size,tmp_eq,line->params);
+	    if(line->eq_size<2){LOG()return false;}
 	    line->func=0;
 	    for(int i=0;i<line->eq_size;++i){
 		int v=line->params[i];
@@ -201,7 +203,10 @@ bool ParseLink(const char* &p,const char* end,Pattern2* src,int max_com_n_vars,
 		if(com_var<src_n_vars)dst_var=dst_n_vars++;
 	    }else{
 		dst_var=middst_varmap[mid_var];
-		if(dst_var<0)dst_var=hid_var++;
+		if(dst_var<0){
+		    if(mid_var<mid_pat_n_vars)dst_var=hid_var++;
+		    else dst_var=mid_var;
+		};
 	    };
 	};
 	assert(hid_var==mid_pat_n_vars);
