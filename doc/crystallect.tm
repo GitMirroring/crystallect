@@ -146,9 +146,21 @@
     generation <datoms|<macro|x|<repeat|<arg|x>|<with|font-series|medium|<with|font-size|1|<space|0.2fn>.<space|0.2fn>>>>>|<htab|5mm>>
     <no-break><pageref|auto-37>>
 
+    <with|par-left|2tab|5.9.1<space|2spc>Defined stage and portable nodes
+    <datoms|<macro|x|<repeat|<arg|x>|<with|font-series|medium|<with|font-size|1|<space|0.2fn>.<space|0.2fn>>>>>|<htab|5mm>>
+    <no-break><pageref|auto-38>>
+
+    <with|par-left|2tab|5.9.2<space|2spc>Defunct and deleted stages
+    <datoms|<macro|x|<repeat|<arg|x>|<with|font-series|medium|<with|font-size|1|<space|0.2fn>.<space|0.2fn>>>>>|<htab|5mm>>
+    <no-break><pageref|auto-39>>
+
+    <with|par-left|2tab|5.9.3<space|2spc>Error stage
+    <datoms|<macro|x|<repeat|<arg|x>|<with|font-series|medium|<with|font-size|1|<space|0.2fn>.<space|0.2fn>>>>>|<htab|5mm>>
+    <no-break><pageref|auto-40>>
+
     <vspace*|1fn><with|font-series|bold|math-font-series|bold|6<space|2spc>GNU
     Free Documentation License> <datoms|<macro|x|<repeat|<arg|x>|<with|font-series|medium|<with|font-size|1|<space|0.2fn>.<space|0.2fn>>>>>|<htab|5mm>>
-    <no-break><pageref|auto-38><vspace|0.5fn>
+    <no-break><pageref|auto-41><vspace|0.5fn>
   </table-of-contents>
 
   \;
@@ -204,8 +216,8 @@
   the project have reached the point of practical usability for smaller
   theories.
 
-  The next big milestone is to express the entire theory of the crystallect
-  in its own quarters, which again will take a lot of experimental work and
+  The next big milestone is to express the entire theory of Crystallect in
+  its own quarters, which again will take a lot of experimental work and
   refactorings to find an ergonomic representation for bigger theories.
 
   <section|Installing and launching>
@@ -413,16 +425,16 @@
       with keyboard arrows and choose an entry with <shell|Enter>.
 
       From the program point of view, there is no difference between
-      notations <scm|sum(0,1,2)> and <cpp|sum(0,1)=2>. In latter case it is
-      just more obvious where the sum argument is. Another implied meaning is
-      the uniqueness of the last argument, like in <cpp|zero()=0> vs
-      <cpp|natural(0)>.
+      notations <shell|sum(0,1,2)> and <shell|sum(0,1)=2>. In latter case it
+      is just more obvious where the sum argument is. Another implied meaning
+      is the uniqueness of the last argument, like in <shell|zero()=0> vs
+      <shell|natural(0)>.
 
       Overloading - having functors with the same name but different arity or
-      notation, like <cpp|f(0), f()=0, f(0,1)> is not allowed. Maybe in the
+      notation, like <shell|f(0), f()=0, f(0,1)> is not allowed. Maybe in the
       future there will be more diverse syntax, even latex expressions. But
       for now - only this. Like in <strong|C>, identificator must consist of
-      latin letters, digits and '_', and it cannot begin with a number.
+      latin letters, digits and '_', and it cannot begin with a digit.
 
       Also, everywhere in the axiom editor, arguments are always numeric, no
       renaming is allowed. The reason is that it was intended to have
@@ -434,7 +446,7 @@
       this: When any of the <strong|out> arguments passed defunct stage - all
       of the <strong|in> arguments achieved it as well. Try it: enter in the
       bottom line <superpose|<scm|defdeps rt(const,in)=out>> - the second
-      entry will appear at the right of <scm|rt(0,1)=2> . Enter
+      entry will appear at the right of <shell|rt(0,1)=2> . Enter
       <scm|<superpose|defdeps rt(in,in)=out>> and it will superseed previous
       two. Now select it and delete by pressing <shell|Delete>. Don't forget
       to restore old one, or better - restart Crystallect without saving.
@@ -564,9 +576,9 @@
 
   <subsubsection|Implications>
 
-  In case of positive correlation, when for every instance of the left, there
-  is an instance of the right - it is an implication. Here, some examples of
-  implication to illustrate argument mapping:
+  In case of positive correlation, when for every instance of the parent,
+  there is an instance of the child - it is an implication. Here, some
+  examples of implication to illustrate argument mapping:
 
   <\vgroup>
     <\itemize-dot>
@@ -577,21 +589,21 @@
 
       <item><math|natural<around*|(|a|)>\<twoheadrightarrow\>natural<around*|(|a|)>;natural<around*|(|b|)>;next<around*|(|a|)>=b>
 
-      For every natural <math|a> there is a natural <math|b=a+1>. The second
+      For every natural <math|a> there is a natural <math|b=a+1>. The child
       pattern has an unmapped argument. Basically, it can map to any object
       of the model. That's why it is a valid surjection in the initial
       meaning.
 
       <item><math|next<around*|(|a|)>=b;next<around*|(|a|)>=c\<twoheadrightarrow\>next<around*|(|a|)>=b;b<rsub|>=c>
 
-      Uniqueness of the incrementation result. Two arguments of the first
-      pattern map to the same argument of the second.
+      Uniqueness of the incrementation result. Two arguments of the parent
+      pattern map to the same argument of the child.
 
       <item><math|next<around*|(|a|)>=b;next<around*|(|a|)>=c\<twoheadrightarrow\>next<around*|(|a|)>=b;next<around*|(|a|)>=d;b=c>
 
       There is an unmapped argument and mapping two to one. This looks like a
       recursive surjection of pattern to itself. But the equation can be
-      considered as an implicit functor increasing arity of the pattern.
+      considered as an implicit functor thus increasing arity of the pattern.
     </itemize-dot>
   </vgroup>
 
@@ -600,12 +612,12 @@
   <subsubsection|Never occuring patterns>
 
   The negative correlation, opposition of implication - is when there is no
-  any instance of the right.
+  any instance of the child.
 
   For example: <math|next<around*|(|a|)>=b\<twoheadrightarrow\>next<around*|(|a|)>=b;next<around*|(|b|)>=a>.
   There are no such <math|a,b> that <math|a+1=b> and <math|b+1=a>.\ 
 
-  The left side doesn't matter, we can use the empty pattern to preserve the
+  The parent doesn't matter, we can use the empty pattern to preserve the
   form: <math|\<emptyset\>\<twoheadrightarrow\>next<around*|(|a|)>=b;next<around*|(|b|)>=a>.
 
   These two basic types of correlations can't give complete description of an
@@ -640,8 +652,8 @@
   branch of the fork, but it is implied here and later in the text as well.
 
   Implication is a special case of fork with one branch. And fork also
-  expresses never-occurence for merges of its branches. So, fork can be a
-  universal building block of a theory. In classical logic it is called
+  expresses never-occurence for all merges among its branches. So, fork can
+  be a universal building block of a theory. In classical logic it is called
   disjunctive syllogism.
 
   <subsubsection|Automorphisms>
@@ -696,7 +708,7 @@
 
   In general, every permutation from the parent pattern automorphism
   preserves the symmetry of some subset of the branches and is associated
-  with a certain permutation from the symmetric group acting on this set.
+  with a certain permutation from the symmetric group acting on this subset.
 
   When talking about reverse mapping, this time we consider a surjection
   <math|f\<twoheadrightarrow\>g<rsub|k>> from parent pattern to one of the
@@ -739,12 +751,12 @@
 
       Next index is somewhat more informative. This one isn't linked by any
       branch, but have many forks as a parent. Forks separated from each
-      other by a bit darker boundary than their branches, and functors inside
-      a branch aren't separated.
+      other by a bit darker boundary than their branches, and functor lines
+      inside a branch aren't separated.
 
       Many things in Crystallect are shown in such tree structure, and some
       branches remain hidden until you enter their parent node. Like on the
-      picture, you can see in selected fork appearing nodes \Pport\Q and
+      picture, you can see in selected fork appearing subtrees \Pport\Q and
       \Pused by 4\Q. And inside \Pused by 4\Q appeared the list of whom it is
       used by.
 
@@ -754,8 +766,8 @@
       argument 3 to be responsible for the side of comparision, so that one
       can swap left and right simultaneously with swapping less and more.
 
-      Basically, the first fork is about comparision
-      <math|f<around*|(|x<rsub|0>,x<rsub|1>|)>\<twoheadrightarrow\>same<around*|(|x<rsub|0>,x<rsub|1>|)><rsub|>\<oplus\>x<rsub|0>\<less\>x<rsub|1>\<oplus\>x<rsub|1>\<less\>x<rsub|0>>.
+      Basically, the first fork is about comparision:
+      <hgroup|<math|node<around*|(|x<rsub|0>|)>;node<around*|(|x<rsub|1>|)>\<twoheadrightarrow\>same<around*|(|x<rsub|0>,x<rsub|1>|)><rsub|>\<oplus\>x<rsub|0>\<less\>x<rsub|1>\<oplus\>x<rsub|1>\<less\>x<rsub|0>>>.
     </cell>|<\cell>
       <image|img/4.3.6.2.bmp|65pt|121pt||>
     </cell>>>>
@@ -875,7 +887,7 @@
   refer to former as <strong|agforks> sometimes.
 
   As every node can have several agforks, formally - this is a nested forest.
-  But for simplicity it is referredas tree.
+  But for simplicity it is referred as tree.
 
   <subsection|Proof histories>
 
@@ -1018,10 +1030,10 @@
   one subtree referring to the variable. Vars with more ancient birthnode
   have higher priority.
 
-  Variables have stages that differs from node to node and shown wtih
+  Variables have stages that differ from node to node and shown wtih
   different colors. They are mostly used for code generation, but the
-  earliest one - <strong|unassigned stage>, shown in gray color - will
-  discuss here.
+  earliest one - <strong|unassigned stage>, shown in gray color - will be
+  discussed here.
 
   The variable is in <strong|unassigned stage> in a node either if the var is
   not referred directly from the node's pattern or if the var was introduced
@@ -1109,9 +1121,9 @@
   9. Here, we are again about to move a node (1) to it's ancestor, but this
   time not to the ancestor agfork, but to its parent node (dst). This is
   quite similar, but instead of inserting the node as a branch of the
-  ancestor agfork, it only extract it from there and create a new agfork with
-  two branches - our extracted node and a new node, containing what was left
-  from the agfork.
+  ancestor agfork, this only extracts branch from there and creates a new
+  agfork with two branches - our extracted node and a new node, containing
+  what was left from the agfork.
 
   The result of last action you can see in the Figure 6: There was created a
   new agfork 5, which got branches containing node 1 and newly created node
@@ -1145,7 +1157,10 @@
   on it but sometimes they come very handy. It is an equivalent of halting
   problem and has no general solution. Maybe future versions of Crystallect
   will have some automation for solvable cases, but for now it's just up to
-  the user to decide whether there is a risk of an infinite recursion.
+  the user to decide whether there is a risk of an infinite recursion. After
+  all, current version doesn't and even couldn't register if a proof is
+  complete since it lacks the last step for proving the exclusivity of the
+  branches.
 
   <subsection|Navigating and applying available consequences>
 
@@ -1164,14 +1179,14 @@
   forks with simple argmap <math|0\<rightarrow\>x>. AggregatorConseqs tile
   allows to navigate those matches. As a first step, in the left picture, it
   provides you with a list of lines that takes part in any of the branches of
-  the matches. The black color means that there is a single-branched match or
-  a match with already existing case so that this line can be added to the
-  existing node. If that fork also has a port line will be green. If the line
-  is blue - it means that it can be applied only as a part of a
-  multi-branched fork.
+  the matches. The black color means that there is an implication - a
+  single-branched match or a match with already existing case so that this
+  line can be added to the existing node. If that fork also had a port, the
+  line would be green. If the line is blue - it means that it can be applied
+  only as a part of a multi-branched fork.
 
-  Lines are sorted and grouped by functors but no sorting between lines of
-  the same functor at this time, so when proving something bigger, like in
+  Lines are sorted and grouped by functor names but no sorting between lines
+  of the same functor at this time, so when proving something bigger, like in
   avl.cry, you may have to seek through several pages of unsorted lines.
 
   When you have selected a line, it gets you to the second step, where you
@@ -1183,13 +1198,13 @@
   <\wide-tabular>
     <tformat|<cwith|1|1|1|1|cell-valign|t>|<table|<row|<\cell>
       When we select a branch where <math|x> is a father of 0, in the list of
-      available lines we don't see a possibility for it to be a mother and a
-      line <shell|father(1)=x> is colored black, meaning that there is a
-      direct implication available. Still there is a possibility for
-      <shell|childless(x)> but that's from another match. So, if you choose a
-      line <shell|father(x)=1>, this will take you again to choosing a match
-      to apply. And after applying this time it will only add the line to the
-      current node.
+      available lines we don't see a possibility for <math|x> to be a mother
+      anymore and the line <shell|father(1)=x> is colored black, meaning that
+      there is a direct implication available. Still there is a possibility
+      for <shell|childless(x)> but that's from another match. So, if you
+      choose a line <shell|father(x)=1>, this will take you again to choosing
+      a match to apply. And after applying this time it will only add the
+      line to the current node.
     </cell>|<\cell>
       <image|img/5.8.3.bmp|137pt|65pt||>
     </cell>>>>
@@ -1198,11 +1213,11 @@
   <\wide-tabular>
     <tformat|<cwith|1|1|1|1|cell-valign|t>|<table|<row|<\cell>
       Let us do this twice, then upgrade the node with another implications
-      <math|father<around*|(|2|)>=x\<rightarrow\>parent<around*|(|2|)>=x> and
-      then delete the line <math|father<around*|(|2|)>=x>. So that we arrived
-      to the situation on the picture: <math|x> is the father of 0 and 1 and
-      also a parent of 2. There is again a blue-colored possibility of
-      <shell|mother(2)=x>. This comes from another match:
+      <math|<around*|(|father<around*|(|2|)>=x|)>\<rightarrow\><around*|(|parent<around*|(|2|)>=x|)>>
+      and then delete the line <math|father<around*|(|2|)>=x>. So that we
+      arrived to the situation on the picture: <math|x> is the father of 0
+      and 1 and <math|x >also is a parent of 2. There is again a blue-colored
+      possibility of <shell|mother(2)=x>. This comes from another match:
       <hgroup|<math|parent<around*|(|2|)>=x\<twoheadrightarrow\>father<around*|(|2|)>=x\<oplus\>mather<around*|(|2|)>=x>>.
     </cell>|<\cell>
       <image|img/5.8.4.bmp|137pt|65pt||>
@@ -1219,22 +1234,205 @@
     </cell>>>>
   </wide-tabular>
 
-  Choosing that match created another nested fork 1(4,5). And node 5 has
+  Choosing that match created another nested fork 3(8,9). And node 9 got
   special line <with|color|red|<shell|inconsistency (+)>>, for which the
-  slave tile provided us with the choice of inconsistency candidates. First
-  branch of the match where there was <shell|childless(x)> is empty because
-  there were no cases found and the second branch contains two cases.
+  slave tile has provided us with the choice of inconsistency candidates:
+  First branch of the match where there was <shell|childless(x)> is empty
+  because there were no cases found and the second branch contains two cases.
 
   To confirm inconsistency, you must pick any two cases from different
-  branches of any match. Press <shell|Enter> on one case, this will toggle
-  it. Then press <shell|Enter> on any case of another branch of the same
-  match. Once inconsistency is confirmed, the special line turns
-  <with|color|red|<shell|inconsistency (-)>> and the node can be deleted by
-  pressing <shell|Delete> on it.
+  branches of any match. Press <shell|Enter> on one case, this will toggle it
+  with darker background. Then press <shell|Enter> on any case of another
+  branch of the same match. Once inconsistency is confirmed, the special line
+  turns <with|color|red|<shell|inconsistency (-)>> and the node can be
+  deleted by pressing <shell|Delete> on it.
 
   <page-break*>
 
   <subsection|Stages of variables and code generation>
+
+  Before, we were dealing with abstract logic. But how to turn it into a real
+  program?
+
+  Let's say, we have an external library, which communicates with the
+  external world and/or calculate some things, and we want some extra
+  functionality based on this library. We can construct an abstract theory
+  which connects this desired functionality with the library interface, an
+  infinitely large model, representing all possible calls of the library
+  routines with all possible returns considering all possible states of the
+  external world. Every temporary variable passing some object received from
+  the library before sending it back - is to be considered as an individual
+  immutable object. Just like arithmetics - it deals with infinitely many
+  numbers but the theory itself is quite small, because it operates with
+  patterns, not numbers.
+
+  Let us distinguish between the data and enumerated responses of the library
+  that could be associated with the branches of a fork. If a response status
+  is encoded inside data then consider adding some extra routines e.g.
+  <shell|IsNotNull(0)> in section 3.5. So that we could treat data as uniform
+  objects being passed around regardless their type and structure.
+
+  Once we have such a theory, and received a user's request to do something
+  with some objects passed along, we know what pattern this situation
+  represents, what pattern's arguments are to be associated with the given
+  real objects, what library routines we have to call for a given pattern and
+  what new patterns will be represented by the following library responses
+  until we reached a pattern telling us to stop and return objects associated
+  with its arguments to the user.\ 
+
+  <subsubsection|Defined stage and portable nodes>
+
+  Those real objects that came along with the user's request change the
+  <strong|stage> of the associated patterns's arguments from <with|color|dark
+  magenta|<strong|virtual>> to <strong|<with|color|dark green|defined>>. Some
+  external library routine's arguments may be required to be defined and
+  others may get defined by the call. This is what happens in aggregator,
+  when you pick a specific port for a given match.
+
+  <\wide-tabular>
+    <tformat|<cwith|1|1|1|1|cell-valign|t>|<table|<row|<\cell>
+      Let's look for example at the proof for port <shell|GetLastSided> in
+      examples/avl/avl.cry. As follows from it's name, it returns the last
+      node of a tree. It takes two defined arguments and is expected to
+      define the third one. Defined variables colored <with|color|dark
+      green|dark-green>, while virtual - with <with|color|dark
+      magenta|dark-magenta>.
+
+      After giving appropriate names to initial variables, at step 6 I've
+      applied port GetSidedRt, which upgraded dst with the line
+      <shell|rt(<with|color|dark green|tree>,<with|color|dark
+      green|side>)=<with|color|dark green|0>>. If I applied match without a
+      port the new varaible would remain <with|color|dark magenta|virtual>,
+      but now it is <with|color|dark green|defined>.
+    </cell>|<\cell>
+      <image|img/5.9.1.bmp|197pt|95pt||>
+    </cell>>>>
+  </wide-tabular>
+
+  <\wide-tabular>
+    <tformat|<cwith|1|1|1|1|cell-valign|t>|<table|<row|<\cell>
+      At step 9 I've applied port IsNotNull, which didn't define any new
+      variable but produced an agfork 1, and what is important - with
+      portable nodes as its branches. In previous examples, all agforks had
+      bluish-gray functor identificators in its branches. That's because they
+      all were abstract nodes. If I called the same match without a port, new
+      branch nodes would also be abstract. It would mean that sometimes it is
+      one branch or another but we could't tell for a particular case which
+      branch it is. But when the agfork is generated by applying a port, the
+      actual library call says what branch it is, so the process can go
+      further in the new context.
+
+      In case if rt is null - it means that the tree itself is the last node,
+      and if not - <shell|GetLastSided(<with|color|dark
+      green|side>,<with|color|dark green|rt>,<with|color|dark magenta|0>)>
+      invoked recursively. And in both branches set alias <with|color|dark
+      green|rt> and <with|color|dark green|0> to unassigned <with|color|dark
+      grey|item>, which makes that <with|color|dark green|defined> too. The
+      rest is about proving that in both cases <with|color|dark green|item>
+      indeed is the last node, involving several abstract forks loosing
+      inconsistent branches.
+    </cell>|<\cell>
+      <image|img/5.9.2.bmp|156pt|135pt||>
+    </cell>>>>
+  </wide-tabular>
+
+  <subsubsection|Defunct and deleted stages>
+
+  Abstract objects are immutable not as just some constant. The entire model
+  is static. When we refer to some object, it means immutability of all
+  relations however far they expand. If you have an abstract object
+  representing a linked list, you can't just add an item to that list - it
+  will be different object with all elements of new list being different
+  objects, while the only difference between the lists - an extra item
+  hanging somewhere.
+
+  So, when we translate that into a real world program - it would be
+  extremely impractical creating a new list for every operation and keeping
+  every copy of them in the memory. We would like to be able to safely forget
+  about old objects and to reuse the memory used to store them, preferrably
+  seamlessly for non-involved parts.
+
+  <\wide-tabular>
+    <tformat|<cwith|1|1|1|1|cell-valign|t>|<table|<row|<\cell>
+      Take for example port <shell|Insert> in the picture. The fork basically
+      says that if there are 2 comparable nodes <shell|old_tree> and
+      <shell|old_item>, then either <shell|old_tree> contains equivalent of
+      <shell|old_item> or there are such <shell|new_tree> and
+      <shell|new_item>, so that <shell|new_tree> consist of equivalents of
+      items from <shell|old_tree> plus <shell|new_item> - equivalent to
+      <shell|old_item>. Without the concept of deleted variables a port for
+      this fork would have to create a copy of the tree.
+
+      The first branch, when <shell|old_tree> already contains
+      <shell|old_item>, doesn't need to define nor deletes any objects, but
+      second and third might need to. As in the picture, the second branch
+      has entry <shell|undefs Insert{0,1}>, meaning that it destroys
+      mentioned variables (<shell|old_tree> and <shell|old_item>) while
+      demanding for them to be defined before. (Third branch has the same
+      thing but that remains hidden until you navigate there.)
+    </cell>|<\cell>
+      <image|img/5.9.3.bmp|86pt|128pt||>
+    </cell>>>>
+  </wide-tabular>
+
+  Now consider a situation, you have <shell|lt(<with|color|dark
+  green|node>)=<with|color|dark green|lt>> and you did something with
+  <strong|<with|color|#a080c0|lt>> so that it got
+  <strong|<with|color|#a080c0|deleted>>. Obviously, you can't use
+  <strong|<with|color|#80c080|node>> anymore nor any of the ancestor nodes
+  but they still occupy resources. For this purpose, there is an intermediate
+  stage <with|color|#80c080|<strong|defunct>>. It has some rudimentary
+  tracking on the level of functors and their <strong|defdeps> as shown in
+  subsection 4.1. E.g. whenever there is <shell|lt(<with|color|dark
+  green|x>)=<with|color|#80c080|y>> with defined x and deleted or defunct y,
+  then x also gets defunct. It would be quite easy to cheat around that so,
+  as always, it's all up to the user's goodwill and caution.
+
+  <\wide-tabular>
+    <tformat|<cwith|1|1|1|1|cell-valign|t>|<table|<row|<\cell>
+      To properly deal with defunct variables there must be some ports which
+      delete variables but allow them to be either in defined or defunct
+      stage. For example, port RenodeEq in the picture. It is an implication,
+      which, regarding its <shell|undefs RenodeEq{&0,?3}> entry, doesn't care
+      about argument 3 (comparision function) and deletes argument 0 while
+      allowing it to be in the defunct state.
+
+      In short, the fork says that if there are two trees, such that all
+      one's items are less than the <shell|old_node>, and all other's items
+      are more than <shell|old_node>, and these trees has the same depth -
+      than there exists such a <shell|new_node> equivalent to
+      <shell|old_node>, that it has these trees as subtrees. The port code
+      basically ignores the old content of the given object, initializes its
+      memory and returns as a new defined object.
+    </cell>|<\cell>
+      <image|img/5.9.4.bmp|103pt|99pt||>
+    </cell>>>>
+  </wide-tabular>
+
+  <subsubsection|Error stage>
+
+  As follows from the name, stages have to come in certain order. You aren't
+  allowed to send virtual variable as a port's argument. You aren't allowed
+  to use it after it was deleted nor try to redefine it. And aggregator
+  wouldn't propose you the ports for this. But things can always go sideways.
+
+  For example, you had defined <shell|lt(x)=lt0>, then you get
+  <shell|lt(x)=lt1>. Then you get <shell|lt0> deleted and after that, used
+  still defined <shell|lt1><shell|> for some port. That definitely is an
+  error, which wouldn't reveal itself until you derive
+  <hgroup|<math|lt<around*|(|x|)>=lt0;lt<around*|(|x|)>=lt1\<twoheadrightarrow\>lt0=lt1>>.
+  Then you'll get a variable which had been in use after reaching the defunct
+  stage. This will move the var to the red-colored
+  <with|color|red|<strong|error>> stage.
+
+  In another such example, you can have a var deleted in one branch and after
+  that used in another - this is absolutely valid case because the branches
+  are exclusive. However, if you have several forks with portable nodes,
+  there is a possibility of pair-wise merges. So, even if you've cloned that
+  same fork, this would trigger an error for that variable in the parent
+  node's <strong|upstage>.
+
+  \;
 
   <new-page*><section|GNU Free Documentation License>
 
@@ -1931,9 +2129,12 @@
     <associate|auto-34|<tuple|6|11>>
     <associate|auto-35|<tuple|5.7|12>>
     <associate|auto-36|<tuple|5.8|12>>
-    <associate|auto-37|<tuple|5.9|12>>
-    <associate|auto-38|<tuple|6|13>>
+    <associate|auto-37|<tuple|5.9|13>>
+    <associate|auto-38|<tuple|5.9.1|13>>
+    <associate|auto-39|<tuple|5.9.2|13>>
     <associate|auto-4|<tuple|3|3>>
+    <associate|auto-40|<tuple|5.9.3|14>>
+    <associate|auto-41|<tuple|6|15>>
     <associate|auto-5|<tuple|3.1|3>>
     <associate|auto-6|<tuple|3.2|3>>
     <associate|auto-7|<tuple|3.3|4>>
@@ -2082,9 +2283,21 @@
       generation <datoms|<macro|x|<repeat|<arg|x>|<with|font-series|medium|<with|font-size|1|<space|0.2fn>.<space|0.2fn>>>>>|<htab|5mm>>
       <no-break><pageref|auto-37>>
 
+      <with|par-left|<quote|2tab>|5.9.1<space|2spc>Defined stage and portable
+      nodes <datoms|<macro|x|<repeat|<arg|x>|<with|font-series|medium|<with|font-size|1|<space|0.2fn>.<space|0.2fn>>>>>|<htab|5mm>>
+      <no-break><pageref|auto-38>>
+
+      <with|par-left|<quote|2tab>|5.9.2<space|2spc>Defunct and deleted stages
+      <datoms|<macro|x|<repeat|<arg|x>|<with|font-series|medium|<with|font-size|1|<space|0.2fn>.<space|0.2fn>>>>>|<htab|5mm>>
+      <no-break><pageref|auto-39>>
+
+      <with|par-left|<quote|2tab>|5.9.3<space|2spc>Error stage
+      <datoms|<macro|x|<repeat|<arg|x>|<with|font-series|medium|<with|font-size|1|<space|0.2fn>.<space|0.2fn>>>>>|<htab|5mm>>
+      <no-break><pageref|auto-40>>
+
       <vspace*|1fn><with|font-series|<quote|bold>|math-font-series|<quote|bold>|6<space|2spc>GNU
       Free Documentation License> <datoms|<macro|x|<repeat|<arg|x>|<with|font-series|medium|<with|font-size|1|<space|0.2fn>.<space|0.2fn>>>>>|<htab|5mm>>
-      <no-break><pageref|auto-38><vspace|0.5fn>
+      <no-break><pageref|auto-41><vspace|0.5fn>
     </associate>
   </collection>
 </auxiliary>
