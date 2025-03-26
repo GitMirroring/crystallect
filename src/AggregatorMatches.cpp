@@ -723,8 +723,9 @@ void Aggregator::LoadPaintConseqs()
 
 	    cofunc->paint=fnode;
 	    fnode->user_data=(AggregatorPaintable*)cofunc;
-	    for(Item* item=cofunc->lines.next;item!=&cofunc->lines;item=item->next){
+	    for(int step=0;step<2;++step)for(Item* item=cofunc->lines.next;item!=&cofunc->lines;item=item->next){
 		AggregatorColine* coline=GetAggregateByMember(AggregatorColine,from_cofunc,item);
+		if(coline->direct!=(step==0))continue;
 		int nam_params[coline->n_params()];
 		int param_colors[coline->n_params()];
 		for(int i=0;i<coline->n_params();++i){
