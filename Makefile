@@ -152,8 +152,8 @@ RELEASE_NAME= crystallect-$(VERSION).tar.xz
 arch: $(ARCH_NAME)
 release: $(RELEASE_NAME)
 
-$(ARCH_NAME): Makefile src/* examples/* doc/crystallect.tm
-	tar --xz -cf $(ARCH_NAME) Makefile src examples doc/crystallect.tm
+$(ARCH_NAME): Makefile src/* examples/* doc/crystallect.tm doc/img/*
+	tar --xz -cf $(ARCH_NAME) Makefile src examples doc/crystallect.tm doc/img/*
 $(RELEASE_NAME): Makefile src/* examples/* doc/* LICENSE fonts/*
 	tar --xz -cf $(RELEASE_NAME) Makefile src examples doc LICENSE fonts
 
