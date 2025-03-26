@@ -499,7 +499,7 @@
     <tformat|<twith|table-valign|T>|<cwith|1|1|1|1|cell-valign|t>|<cwith|1|1|1|1|cell-row-span|3>|<cwith|1|1|1|1|cell-col-span|1>|<table|<row|<\cell>
       Back to the application, if you press <shell|Enter> on a functor entry,
       you will get to the list of indexes (patterns) that uses it. In the
-      picture you casn see the indexes that use functor
+      picture you can see the indexes that use functor
       <shell|enum_side_invert(0)=1> that I used to swap left with right and
       less with more. Pressing <shell|Enter> on a specific pattern will bring
       you to the pattern relations page. To get back press <shell|Escape> or
