@@ -180,45 +180,40 @@
 
   <section|About>
 
-  What constitutes scientific fields? Some substantional theories, which are
-  well-recognized by the scientific community and believed to be consistent.
-
-  In modern mathematics, you may find a plenty of very narrow fields, known
+  In modern mathematics, you may find a plenty of very narrow theories, known
   to few mathematicians, but developped in thorough research papers sometimes
   without a single practical application in mind.
 
   Yet, not often realized, every software project has it's own underlying
-  theory, rarely formalized in documentation. More often, a programmer has
-  this non-formal theory somewhere in the back of his mind and tries to
-  compose his program in accordance with this theory. When a theory needs a
+  theory, rarely formalized in documentation. More often, programmers have
+  these non-formal theories somewhere in the back of their minds and try to
+  compose programs in accordance with those theories. When a theory needs a
   slight modification, a skilled programmer may have to change many lines of
-  the code but succeed without generating a single bug if the theory is good.
-  Without a better alternative, the code itself becomes an external memory
-  for programmer to hold the theory.
+  the code but succeeds without generating a single bug if the theory is
+  good. Without a better alternative, the code itself becomes an external
+  memory for programmer to hold the theory.
 
-  The purpose of this project is to provide a tool to express theories, to
-  prove their consistency and to generate the program code based on those
-  proves.
+  The purpose of this project is to provide a tool to express and validate
+  theories, which proofs will be used for the generation of the \ C code.
 
   Hopefully, in the future, advanced versions of the crystallect will be able
-  for automatic proves and users will only have to express their ideas to get
-  working code. Current version is fully manual, user have to use
-  \PAggregator\Q to assist with every step of the proof, choose which of the
-  proposed rules to apply.
+  for automatic proves and user's experience will be focused on synchronizing
+  the ideas. Current version is fully manual, user have to assist with every
+  step of the proof, choosing which of the proposed rules to apply.
 
   As an example of practically useful case, see an example AVL theory
   (balanced trees, as in std::map). It took about 4 days to compose as a
-  first such experience (not including the time spent refactoring the
-  crystallect itself). The effort is quite the similar to what it would take
+  first such experience (not including the time spent debugging the
+  crystallect itself). The effort is somewhat similar to what it would take
   to write and debug in C with not much experience. The code generated is 3
-  times slower than STL's, but there wasn't most optimal proof used and there
-  is a plenty of space to optimize the code generation itself. So, I believe,
-  the project have reached the point of practical usability for smaller
-  theories.
+  times slower than STL's, which is of no surprise because not the most
+  optimal proof was used and there is a plenty of space for optimization. So,
+  I believe, the project have reached the point of practical usability for
+  smaller theories.
 
-  The next big milestone is to express the entire theory of Crystallect in
-  its own quarters, which again will take a lot of experimental work and
-  refactorings to find an ergonomic representation for bigger theories.
+  The next big milestone is to express the entire theory of the crystallect
+  in its own quarters, which again will take a lot of experimental work and
+  refurbishment to find an ergonomic representation for bigger theories.
 
   <section|Installing and launching>
 
@@ -1432,7 +1427,11 @@
   same fork, this would trigger an error for that variable in the parent
   node's <strong|upstage>.
 
-  \;
+  Long story short, as this was intended as a user's guide and not a
+  full-fledged documentation, just press <shell|Ctrl+P> to generate the code.
+
+  Feel free to ask questions - this way I will know which details deserve
+  better explanation. Thanks.
 
   <new-page*><section|GNU Free Documentation License>
 
