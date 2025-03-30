@@ -21,7 +21,6 @@
 
 #include <iconv.h>
 #include <SDL2/SDL.h>
-#include <SDL2/SDL_ttf.h>
 
 static const int cursor_space=3;
 

@@ -33,7 +33,6 @@
 #include <SDL2/SDL.h>
 //#include <SDL2/SDL_image.h>
 #include <SDL2/SDL_syswm.h>
-#include <SDL2/SDL_ttf.h>
 
 #include "utils.h"
 
@@ -63,7 +62,6 @@ char loaded_notice[0x1000]="";
 
 int prev_font_height=32;
 int _font_height=32;
-TTF_Font* font_subsystem=0;
 
 int line_height_sans=0;
 int line_height_mono=0;
@@ -103,13 +101,6 @@ FT_Face GetFontMono()
 
 void RefreshFont()
 {
-    if(TTF_WasInit()){
-	if(font_subsystem){
-	    TTF_CloseFont(font_subsystem);
-	    font_subsystem=0;
-	};
-    };
-
     FT_Face face=GetFontSans();
     if(!SetFontSize(face,_font_height,_font_height))assert(0);
     line_height_sans=face->size->metrics.height/64;
@@ -600,7 +591,7 @@ bool WorkspaceTile::cbMove(SDL_Surface* surface,SDL_Rect* rect)
 
 
 	if(0!=SDL_BlitSurface(tile->surface,&srcrect,surface,&dstrect)){//SDL DOESN'T CROP the rect despite the docs!!!!!!!!!!!!
-	    fprintf(stderr,"%s %d: %s\n",__FILE__,__LINE__,TTF_GetError());
+	    fprintf(stderr,"%s %d: %s\n",__FILE__,__LINE__,SDL_GetError());
 	    return false;
 	};
 	tile->surface=surface;

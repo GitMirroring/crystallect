@@ -79,7 +79,7 @@ src/workspace.cpp/uses = SDL2
 #externals = SDL2 ginac png
 
 SDL2/gcc = -ISDL2 -DUSE_SDL
-SDL2/ld  = -lSDL2 -lSDL2_ttf
+SDL2/ld  = -lSDL2
 
 freetype/gcc = -I/usr/include/freetype2
 freetype/ld = -lfreetype

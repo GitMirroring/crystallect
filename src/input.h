@@ -13,11 +13,10 @@
 # You should have received a copy of the GNU General Public License along
 # with Crystallect. If not, see <https://www.gnu.org/licenses/>.
 */
-#ifndef Graniar_Compositor_Input_H
-#define Graniar_Compositor_Input_H
+#ifndef Graniar_Crystallect_Input_H
+#define Graniar_Crystallect_Input_H
 
 #include <SDL2/SDL.h>
-#include <SDL2/SDL_ttf.h>
 
 //extern int line_height;
 
