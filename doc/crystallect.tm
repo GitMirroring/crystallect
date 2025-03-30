@@ -1,4 +1,4 @@
-<TeXmacs|1.99.19>
+<TeXmacs|2.1>
 
 <style|generic>
 
@@ -304,7 +304,7 @@
 
   <subsection|Create, delete and adjust tiles>
 
-  <image|img/3.1.bmp|400pt|260pt||>
+  <image|img/3.1.png|400pt|260pt||>
 
   As you may see, Crystallect has somewhat excessive tile management
   capability. It is a spinoff from another my project (wayland compositor,
@@ -380,7 +380,7 @@
       with mouse on another tile. This will assign that tile as a master of
       the current tile.
     </cell>|<\cell>
-      <image|img/3.4.bmp|98pt|91pt||>
+      <image|img/3.4.png|98pt|91pt||>
     </cell>>>>
   </wide-tabular>
 
@@ -388,7 +388,7 @@
 
   <subsection|Master-slave tile relation>
 
-  <image|img/3.5.bmp|359pt|195pt||>
+  <image|img/3.5.png|359pt|195pt||>
 
   Content of the slave tile depends on the state of the master. In the
   screenshot above, bottom tile in <strong|PortCode> mode is editing the code
@@ -451,7 +451,7 @@
       two. Now select it and delete by pressing <shell|Delete>. Don't forget
       to restore old one, or better - restart Crystallect without saving.
     </cell>|<\cell>
-      <image|img/4.1.bmp|154pt|255pt||>
+      <image|img/4.1.png|154pt|255pt||>
     </cell>>>>
   </wide-tabular>
 
@@ -527,11 +527,11 @@
       There is also the root index for empty pattern <math|\<emptyset\>>,
       represented with slash <shell|"/">.
     </cell>|<\cell>
-      <image|img/4.2.1.bmp|130pt|119pt||>
+      <image|img/4.2.1.png|130pt|119pt||>
     </cell>>|<row|<\cell>
       \;
     </cell>|<\cell>
-      <image|img/4.2.2.bmp|130pt|59pt||>
+      <image|img/4.2.2.png|130pt|59pt||>
     </cell>>>>
   </wide-tabular>
 
@@ -745,7 +745,7 @@
       And below the index you can see a single-branched fork for
       <math|\<emptyset\>\<twoheadrightarrow\>null<around*|(||)>=x>.
     </cell>|<\cell>
-      <image|img/4.3.6.1.bmp|49pt|76pt||>
+      <image|img/4.3.6.1.png|49pt|76pt||>
     </cell>>|<row|<\cell>
       \;
 
@@ -769,7 +769,7 @@
       Basically, the first fork is about comparision:
       <hgroup|<math|node<around*|(|x<rsub|0>|)>;node<around*|(|x<rsub|1>|)>\<twoheadrightarrow\>same<around*|(|x<rsub|0>,x<rsub|1>|)><rsub|>\<oplus\>x<rsub|0>\<less\>x<rsub|1>\<oplus\>x<rsub|1>\<less\>x<rsub|0>>>.
     </cell>|<\cell>
-      <image|img/4.3.6.2.bmp|65pt|121pt||>
+      <image|img/4.3.6.2.png|65pt|121pt||>
     </cell>>>>
   </wide-tabular>
 
@@ -808,7 +808,7 @@
       the fork was single-branched, the generated function would be returning
       nothing (void instead of int).
     </cell>|<\cell>
-      <image|img/4.4.1.bmp|180pt|90pt||>
+      <image|img/4.4.1.png|180pt|90pt||>
     </cell>>>>
   </wide-tabular>
 
@@ -832,7 +832,7 @@
       More on this later when describing the concept of stages of the
       variables.
     </cell>|<\cell>
-      <image|img/4.4.2.bmp|100pt|100pt||>
+      <image|img/4.4.2.png|100pt|100pt||>
     </cell>>>>
   </wide-tabular>
 
@@ -879,7 +879,7 @@
       being the id of the fork and 5,6 - the ids of its branch nodes. This is
       useful when replaying proof history.
     </cell>|<\cell>
-      <image|img/5.0.bmp|58pt|68pt||>
+      <image|img/5.0.png|58pt|68pt||>
     </cell>>>>
   </wide-tabular>
 
@@ -934,8 +934,8 @@
 
   When you upgrade src pattern, this creates some surjection
   <math|OldSrc\<twoheadrightarrow\>NewSrc>. There was also implication
-  <math|OldSrc\<twoheadrightarrow\>>OldDst. Crystallect creates merge
-  surjection <math|OldSrc\<twoheadrightarrow\><around*|(|NewSrc,OldDst|)>\<twoheadrightarrow\>NewDst>.
+  <hgroup|<math|OldSrc\<twoheadrightarrow\>>OldDst>. Crystallect creates
+  merge surjection <math|OldSrc\<twoheadrightarrow\><around*|(|NewSrc,OldDst|)>\<twoheadrightarrow\>NewDst>.
 
   As will be shown later, <math|NewSrc\<twoheadrightarrow\>NewDst> is also an
   implication. Similar mergings follow down all forks of the tree.
@@ -1007,7 +1007,7 @@
       any of them matches the node's pattern - the node becomes inconsistent
       and the branch is marked for deletion.
     </cell>|<\cell>
-      <image|img/5.4.bmp|112pt|115pt||>
+      <image|img/5.4.png|112pt|115pt||>
     </cell>>>>
   </wide-tabular>
 
@@ -1065,7 +1065,7 @@
       thorough theoretical research for all possible scenarios, so use it
       with caution.
     </cell>|<\cell>
-      <image|img/5.5.bmp|83pt|114pt||>
+      <image|img/5.5.png|83pt|114pt||>
     </cell>>>>
   </wide-tabular>
 
@@ -1086,9 +1086,9 @@
   involving these two entries available. Once you've released the
   <shell|Shift>, the action takes place.
 
-  <small-figure|<image|img/5.6.1.bmp|88pt|149pt||>|>
-  <small-figure|<image|img/5.6.2.bmp|88pt|149pt||>|>
-  <small-figure|<image|img/5.6.3.bmp|88pt|149pt||>|>
+  <small-figure|<image|img/5.6.1.png|88pt|149pt||>|>
+  <small-figure|<image|img/5.6.2.png|88pt|149pt||>|>
+  <small-figure|<image|img/5.6.3.png|88pt|149pt||>|>
 
   You can clone an agfork to its parent, creating it's exact copy as a
   sibling, or to a descendant node of an existing sibling agfork. In the
@@ -1108,9 +1108,9 @@
   could undo the move with <shell|Ctrl+U> and manually inherit antigoals to
   node 7 as well.
 
-  <small-figure|<image|img/5.6.4.bmp|88pt|149pt||>|>
-  <small-figure|<image|img/5.6.5.bmp|88pt|149pt||>|>
-  <small-figure|<image|img/5.6.6.bmp|88pt|149pt||>|>
+  <small-figure|<image|img/5.6.4.png|88pt|149pt||>|>
+  <small-figure|<image|img/5.6.5.png|88pt|149pt||>|>
+  <small-figure|<image|img/5.6.6.png|88pt|149pt||>|>
 
   In the Figure 4 you can see the result of node upmove, which produced a
   3-branched agfork. This time we select-targeted two sibling nodes and that
@@ -1166,8 +1166,8 @@
 
   <\wide-tabular>
     <tformat|<table|<row|<\cell>
-      <image|img/5.8.1.bmp|191pt|65pt||>
-    </cell>|<cell|<image|img/5.8.2.bmp|191pt|65pt||>>>>>
+      <image|img/5.8.1.png|191pt|65pt||>
+    </cell>|<cell|<image|img/5.8.2.png|191pt|65pt||>>>>>
   </wide-tabular>
 
   In the pictures above we have a simple theory with axioms that every human
@@ -1206,7 +1206,7 @@
       a match to apply. And after applying this time it will only add the
       line to the current node.
     </cell>|<\cell>
-      <image|img/5.8.3.bmp|137pt|65pt||>
+      <image|img/5.8.3.png|137pt|65pt||>
     </cell>>>>
   </wide-tabular>
 
@@ -1220,17 +1220,17 @@
       possibility of <shell|mother(2)=x>. This comes from another match:
       <hgroup|<math|parent<around*|(|2|)>=x\<twoheadrightarrow\>father<around*|(|2|)>=x\<oplus\>mather<around*|(|2|)>=x>>.
     </cell>|<\cell>
-      <image|img/5.8.4.bmp|137pt|65pt||>
+      <image|img/5.8.4.png|137pt|65pt||>
     </cell>>>>
   </wide-tabular>
 
   <\wide-tabular>
     <tformat|<cwith|1|1|1|1|cell-valign|t>|<table|<row|<\cell>
-      <image|img/5.8.5.bmp|137pt|65pt||>
+      <image|img/5.8.5.png|137pt|65pt||>
     </cell>|<\cell>
-      <image|img/5.8.6.bmp|137pt|65pt||>
+      <image|img/5.8.6.png|137pt|65pt||>
     </cell>|<\cell>
-      <image|img/5.8.7.bmp|137pt|65pt||>
+      <image|img/5.8.7.png|137pt|65pt||>
     </cell>>>>
   </wide-tabular>
 
@@ -1305,7 +1305,7 @@
       port the new varaible would remain <with|color|dark magenta|virtual>,
       but now it is <with|color|dark green|defined>.
     </cell>|<\cell>
-      <image|img/5.9.1.bmp|197pt|95pt||>
+      <image|img/5.9.1.png|197pt|95pt||>
     </cell>>>>
   </wide-tabular>
 
@@ -1332,7 +1332,7 @@
       indeed is the last node, involving several abstract forks loosing
       inconsistent branches.
     </cell>|<\cell>
-      <image|img/5.9.2.bmp|156pt|135pt||>
+      <image|img/5.9.2.png|156pt|135pt||>
     </cell>>>>
   </wide-tabular>
 
@@ -1371,7 +1371,7 @@
       demanding for them to be defined before. (Third branch has the same
       thing but that remains hidden until you navigate there.)
     </cell>|<\cell>
-      <image|img/5.9.3.bmp|86pt|128pt||>
+      <image|img/5.9.3.png|86pt|128pt||>
     </cell>>>>
   </wide-tabular>
 
@@ -1405,7 +1405,7 @@
       basically ignores the old content of the given object, initializes its
       memory and returns as a new defined object.
     </cell>|<\cell>
-      <image|img/5.9.4.bmp|103pt|99pt||>
+      <image|img/5.9.4.png|103pt|99pt||>
     </cell>>>>
   </wide-tabular>
 
